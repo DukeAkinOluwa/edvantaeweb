@@ -24,6 +24,8 @@ import type {
   LegalContent,
   MediaAssetReference,
   NavigationContent,
+  PortfolioCatalogContent,
+  PortfolioPageContent,
   PortfolioProject,
   Service,
   ServicePageLabels,
@@ -102,6 +104,7 @@ interface RawServicesCatalog extends Omit<ServicesCatalogContent, "services"> {
 
 const rawIndustriesCatalog: IndustriesCatalogContent = industriesJson;
 const rawLeadershipCatalog: LeadershipCatalogContent = leadershipJson;
+const rawPortfolioCatalog: PortfolioCatalogContent = portfolioJson;
 const rawServicesCatalog: RawServicesCatalog = servicesJson;
 
 export const approach: ApproachContent = approachJson;
@@ -156,7 +159,8 @@ export const navigation: NavigationContent = {
     ),
   },
 };
-export const portfolio: readonly PortfolioProject[] = portfolioJson;
+export const portfolioPage: PortfolioPageContent = rawPortfolioCatalog.page;
+export const portfolio: readonly PortfolioProject[] = rawPortfolioCatalog.projects;
 export const serviceOverview: ServicesOverviewContent =
   rawServicesCatalog.overview;
 export const servicePageLabels: ServicePageLabels =
@@ -238,6 +242,7 @@ assertUniqueIdentifiers("service offering", services.flatMap((service) => servic
 assertUniqueIdentifiers("industry", industries);
 assertUniqueIdentifiers("core value", values);
 assertUniqueIdentifiers("portfolio project", portfolio);
+assertUniqueValues("portfolio slug", portfolio.map((project) => project.slug));
 assertUniqueIdentifiers("FAQ category", faqs.categories);
 assertUniqueIdentifiers("FAQ entry", faqs.entries);
 assertUniqueIdentifiers("leader", leadership);
@@ -313,6 +318,14 @@ for (const industry of industries) {
   assertKnownIds(
     `industry ${industry.slug} related content`,
     industry.relatedContentIds,
+    portfolio,
+  );
+}
+
+for (const project of portfolio) {
+  assertKnownIds(
+    `portfolio project ${project.slug} related entry`,
+    project.relatedProjectIds,
     portfolio,
   );
 }
@@ -405,6 +418,7 @@ export const content = {
   media,
   navigation,
   portfolio,
+  portfolioPage,
   serviceOverview,
   servicePageLabels,
   services,

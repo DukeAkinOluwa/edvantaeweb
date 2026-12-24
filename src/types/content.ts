@@ -460,12 +460,50 @@ export interface PortfolioProject {
   imageReferences: MediaAssetReference[];
   screenshotReferences: MediaAssetReference[];
   capabilities: string[];
+  verifiedOutcomes: string[];
+  relatedProjectIds: string[];
   relevantServiceSlugs: string[];
   externalUrl: string | null;
   featured: boolean;
   publicationDate: string | null;
   completionDate: string | null;
   seo: SeoPageMetadata;
+}
+
+export interface PortfolioPageContent {
+  eyebrow: string;
+  heading: string;
+  introduction: string;
+  labels: {
+    breadcrumbHome: string;
+    breadcrumbPortfolio: string;
+    breadcrumbCurrent: string;
+    categoryFilter: string;
+    allCategories: string;
+    featured: string;
+    entrySingular: string;
+    entryPlural: string;
+    showing: string;
+    entriesHeading: string;
+    mediaUnavailable: string;
+    placeholderDisclosure: string;
+    viewDetails: string;
+    officialWebsite: string;
+    capabilities: string;
+    client: string;
+    screenshots: string;
+    screenshotsUnavailable: string;
+    outcomes: string;
+    services: string;
+    relatedEntries: string;
+    backToPortfolio: string;
+    emptyResults: string;
+  };
+}
+
+export interface PortfolioCatalogContent {
+  page: PortfolioPageContent;
+  projects: PortfolioProject[];
 }
 
 export interface FaqCategory {

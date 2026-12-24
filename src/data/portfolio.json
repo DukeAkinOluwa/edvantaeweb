@@ -1,4 +1,35 @@
-[
+{
+  "page": {
+    "eyebrow": "Portfolio",
+    "heading": "Digital products and technology work.",
+    "introduction": "Explore the verified products and technology work currently included in Edvantae's portfolio. Each entry is presented with the information and media available for it.",
+    "labels": {
+      "breadcrumbHome": "Home",
+      "breadcrumbPortfolio": "Portfolio",
+      "breadcrumbCurrent": "Portfolio",
+      "categoryFilter": "Filter by category",
+      "allCategories": "All categories",
+      "featured": "Featured",
+      "entrySingular": "portfolio entry",
+      "entryPlural": "portfolio entries",
+      "showing": "Showing",
+      "entriesHeading": "Portfolio entries",
+      "mediaUnavailable": "Authentic project imagery will be added when approved assets are available.",
+      "placeholderDisclosure": "Temporary placeholder — not genuine project imagery.",
+      "viewDetails": "Explore entry",
+      "officialWebsite": "Visit the official website",
+      "capabilities": "Verified capabilities",
+      "client": "Client",
+      "screenshots": "Project imagery",
+      "screenshotsUnavailable": "Verified product screenshots are not currently available.",
+      "outcomes": "Verified outcomes",
+      "services": "Relevant services",
+      "relatedEntries": "Related portfolio entries",
+      "backToPortfolio": "All portfolio entries",
+      "emptyResults": "No entries currently match this category."
+    }
+  },
+  "projects": [
   {
     "id": "onecampus",
     "title": "OneCampus",
@@ -30,6 +61,8 @@
       "Communication",
       "Institutional operations"
     ],
+    "verifiedOutcomes": [],
+    "relatedProjectIds": [],
     "relevantServiceSlugs": [
       "digital-products-software-development",
       "technology-solutions-systems-integration"
@@ -47,4 +80,5 @@
       "structuredData": null
     }
   }
-]
+  ]
+}
