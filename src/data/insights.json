@@ -74,6 +74,6 @@
   "articles": [],
   "defaultCoverImage": {
     "assetId": "insights.default-cover",
-    "isPlaceholder": true
+    "isPlaceholder": false
   }
 }

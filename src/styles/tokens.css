@@ -4,7 +4,7 @@
   --brand-primary: #2a53be;
   --brand-navy: #10234a;
   --brand-dark-blue: #18366f;
-  --brand-secondary: #426ccb;
+  --brand-secondary: #5b82df;
   --brand-pale: #eaf1ff;
   --brand-wash: #f3f7ff;
 
@@ -24,8 +24,8 @@
   --focus-ring: var(--brand-primary);
 
   --interactive-primary: var(--brand-primary);
-  --interactive-primary-hover: var(--brand-dark-blue);
-  --interactive-primary-active: var(--brand-navy);
+  --interactive-primary-hover: #426ccb;
+  --interactive-primary-active: var(--brand-primary);
   --interactive-subtle-hover: var(--brand-pale);
   --interactive-disabled: #aab7ce;
 
@@ -35,8 +35,8 @@
 
   --gradient-brand: linear-gradient(
     125deg,
-    var(--brand-navy) 0%,
-    var(--brand-dark-blue) 54%,
+    #78a0f4 0%,
+    #5b82df 52%,
     var(--brand-primary) 100%
   );
   --gradient-surface: linear-gradient(
@@ -46,8 +46,8 @@
   );
   --lighting-blue: radial-gradient(
     ellipse at 14% 10%,
-    rgb(66 108 203 / 14%) 0%,
-    transparent 48%
+    rgb(91 130 223 / 18%) 0%,
+    transparent 52%
   );
   --lighting-white: radial-gradient(
     ellipse at 82% 18%,

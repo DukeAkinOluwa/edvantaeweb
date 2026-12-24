@@ -1,6 +1,6 @@
 # Edvantae
 
-A corporate website foundation built with Next.js App Router, TypeScript, and Tailwind CSS v4. The home route is intentionally empty until page design begins.
+A corporate website built with Next.js App Router, TypeScript, and Tailwind CSS v4. Public content and media are maintained as static, typed data.
 
 ## Development
 
@@ -47,8 +47,10 @@ Import from the relevant directory barrel (for example, `@/components/ui` or `@/
 
 ## Media assets
 
-`public/brand/`, `public/images/`, `public/documents/`, and `public/placeholders/` separate brand files, editorial imagery, downloads, and temporary assets. `src/data/media.json` is the authoritative media catalog; content JSON refers to stable asset IDs and declares whether each reference is a placeholder. Resolve references with `getMediaAsset()` from `src/data/media.ts` rather than duplicating public paths. The build runs `npm run validate:media`, which checks IDs, reference flags, public-file existence, image dimensions, and PDF headers.
+`public/brand/`, `public/images/`, and `public/documents/` contain the site's local assets. `public/images/generated/` contains original generated dummy imagery for editorial cards, portfolio concepts, homepage posters, and social previews. `public/images/heroes/` contains locally hosted page-specific hero backgrounds. The homepage intentionally uses its own poster imagery and is excluded from the inner-page hero background treatment.
 
-Replace placeholders by adding approved files under the corresponding public directory and changing the matching catalog record's `src`, MIME type, dimensions, alt text, source, license, and `isPlaceholder` value. Update content references only when the asset identity changes. Keep original assets intact until their provenance and licensing are confirmed. The homepage hero currently has no video file; its configured CSS-animated SVG fallback and poster images are explicit placeholders, with a static poster configured for reduced motion. Use `MediaFrame`/Next.js `Image` for editorial images, provide intrinsic layout ratios, preload only above-the-fold media, and leave below-the-fold images lazy-loaded.
+`src/data/media.json` is the authoritative media catalog; content JSON refers to stable asset IDs and declares whether each reference is a placeholder. Resolve references with `getMediaAsset()` from `src/data/media.ts` rather than duplicating public paths. The build runs `npm run validate:media`, which checks IDs, reference flags, public-file existence, image dimensions, and PDF headers.
+
+The generated OneCampus portfolio visuals are illustrative concepts, not verified screenshots of the live product. Replace them with approved captures before describing them as actual product UI. The company-profile download remains a clearly labeled PDF placeholder pending an approved publication. Use `MediaFrame`/Next.js `Image` for editorial images, provide intrinsic layout ratios, preload only above-the-fold media, and leave below-the-fold images lazy-loaded.
 
 Content is limited to verified company information and the stated positioning, services, mission, vision, audiences, and values. OneCampus is the initial verified portfolio entry and remains an Edvantae product. Leadership biographies, published insights, vacancies, social URLs, approved privacy-policy copy, business hours, map coordinates, and integration endpoints remain unpopulated or unconfigured until verified. The company-profile download is a clearly labeled PDF placeholder, not an approved publication. Forms are disabled and have no submission endpoint until privacy language and an integration are approved.

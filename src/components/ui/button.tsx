@@ -39,8 +39,13 @@ export function Button({
   variant = "primary",
   ...props
 }: ButtonProps) {
+  const circleTreatment =
+    variant === "primary"
+      ? "relative isolate overflow-hidden before:absolute before:-left-4 before:-top-7 before:z-0 before:h-20 before:w-20 before:rounded-full before:border before:border-white/25 before:bg-white/10 before:content-[''] after:absolute after:-bottom-8 after:-right-3 after:z-0 after:h-16 after:w-16 after:rounded-full after:border after:border-white/20 after:bg-white/5 after:content-['']"
+      : "";
   const classes = [
     "inline-flex items-center justify-center gap-2 rounded-control text-button font-medium transition-colors duration-[var(--motion-duration-fast)] ease-standard disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none",
+    circleTreatment,
     variantClasses[variant],
     sizeClasses[size],
     className,
@@ -56,13 +61,13 @@ export function Button({
       type={type}
     >
       {leadingIcon ? (
-        <span aria-hidden="true" className="shrink-0">
+        <span aria-hidden="true" className="relative z-10 shrink-0">
           {leadingIcon}
         </span>
       ) : null}
-      {children}
+      <span className="relative z-10">{children}</span>
       {trailingIcon ? (
-        <span aria-hidden="true" className="shrink-0">
+        <span aria-hidden="true" className="relative z-10 shrink-0">
           {trailingIcon}
         </span>
       ) : null}

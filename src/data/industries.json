@@ -20,313 +20,313 @@
     }
   },
   "industries": [
-  {
-    "id": "education-and-educational-institutions",
-    "slug": "education-and-educational-institutions",
-    "title": "Education and Educational Institutions",
-    "introduction": "Technology needs in education can involve academic engagement, communication and institutional operations.",
-    "audienceSlugs": [
-      "educational-institutions"
-    ],
-    "relevantNeeds": [
-      "Support academic engagement and communication.",
-      "Consider technology aligned with institutional operations."
-    ],
-    "typicalChallenges": [
-      "Keeping academic communication and institutional processes connected.",
-      "Selecting technology that reflects an institution's requirements."
-    ],
-    "technologyOpportunities": [
-      "Institutional digital platforms.",
-      "Technology supporting academic engagement and communication.",
-      "Systems integration and institutional technology solutions."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "technology-solutions-systems-integration",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [
-      "onecampus"
-    ],
-    "contentReferences": [
-      "portfolio:onecampus"
-    ],
-    "imageryReferences": [
-      {
-        "assetId": "industry.education-and-educational-institutions.image",
-        "isPlaceholder": true
+    {
+      "id": "education-and-educational-institutions",
+      "slug": "education-and-educational-institutions",
+      "title": "Education and Educational Institutions",
+      "introduction": "Technology needs in education can involve academic engagement, communication and institutional operations.",
+      "audienceSlugs": [
+        "educational-institutions"
+      ],
+      "relevantNeeds": [
+        "Support academic engagement and communication.",
+        "Consider technology aligned with institutional operations."
+      ],
+      "typicalChallenges": [
+        "Keeping academic communication and institutional processes connected.",
+        "Selecting technology that reflects an institution's requirements."
+      ],
+      "technologyOpportunities": [
+        "Institutional digital platforms.",
+        "Technology supporting academic engagement and communication.",
+        "Systems integration and institutional technology solutions."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [
+        "onecampus"
+      ],
+      "contentReferences": [
+        "portfolio:onecampus"
+      ],
+      "imageryReferences": [
+        {
+          "assetId": "industry.education-and-educational-institutions.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology for Education and Institutions | Edvantae",
+        "description": "Explore technology solutions for educational institutions, including digital platforms, academic engagement, communication and institutional operations.",
+        "canonicalPath": "/industries/education-and-educational-institutions",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology for Education and Institutions | Edvantae",
-      "description": "Explore technology solutions for educational institutions, including digital platforms, academic engagement, communication and institutional operations.",
-      "canonicalPath": "/industries/education-and-educational-institutions",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
-    }
-  },
-  {
-    "id": "businesses-and-enterprises",
-    "slug": "businesses-and-enterprises",
-    "title": "Businesses and Enterprises",
-    "introduction": "Businesses and enterprises can work with Edvantae on software, systems and technical needs shaped around their operations.",
-    "audienceSlugs": [
-      "businesses"
-    ],
-    "relevantNeeds": [
-      "Develop software or digital tools around business requirements.",
-      "Connect systems and consider workflow automation.",
-      "Access technology advice and technical services."
-    ],
-    "typicalChallenges": [
-      "Aligning technology with changing operational needs.",
-      "Connecting existing systems and workflows."
-    ],
-    "technologyOpportunities": [
-      "Custom software and digital products.",
-      "Systems integration and workflow automation.",
-      "Technology assessments and advisory."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "technology-solutions-systems-integration",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [],
-    "contentReferences": [],
-    "imageryReferences": [
-      {
-        "assetId": "industry.businesses-and-enterprises.image",
-        "isPlaceholder": true
+    },
+    {
+      "id": "businesses-and-enterprises",
+      "slug": "businesses-and-enterprises",
+      "title": "Businesses and Enterprises",
+      "introduction": "Businesses and enterprises can work with Edvantae on software, systems and technical needs shaped around their operations.",
+      "audienceSlugs": [
+        "businesses"
+      ],
+      "relevantNeeds": [
+        "Develop software or digital tools around business requirements.",
+        "Connect systems and consider workflow automation.",
+        "Access technology advice and technical services."
+      ],
+      "typicalChallenges": [
+        "Aligning technology with changing operational needs.",
+        "Connecting existing systems and workflows."
+      ],
+      "technologyOpportunities": [
+        "Custom software and digital products.",
+        "Systems integration and workflow automation.",
+        "Technology assessments and advisory."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [],
+      "contentReferences": [],
+      "imageryReferences": [
+        {
+          "assetId": "industry.businesses-and-enterprises.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology Solutions for Businesses | Edvantae",
+        "description": "Software development, systems integration and IT consultancy for business technology needs in Nigeria.",
+        "canonicalPath": "/industries/businesses-and-enterprises",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology Solutions for Businesses | Edvantae",
-      "description": "Software development, systems integration and IT consultancy for business technology needs in Nigeria.",
-      "canonicalPath": "/industries/businesses-and-enterprises",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
-    }
-  },
-  {
-    "id": "startups-and-entrepreneurs",
-    "slug": "startups-and-entrepreneurs",
-    "title": "Startups and Entrepreneurs",
-    "introduction": "Startups and entrepreneurs can explore product development and technical guidance around their defined needs.",
-    "audienceSlugs": [
-      "startups"
-    ],
-    "relevantNeeds": [
-      "Shape an idea into a defined digital product.",
-      "Consider software, platform and implementation requirements.",
-      "Access technology adoption guidance and technical expertise."
-    ],
-    "typicalChallenges": [
-      "Clarifying product scope and requirements.",
-      "Choosing practical technology options for a defined need."
-    ],
-    "technologyOpportunities": [
-      "Product design and development.",
-      "Web and mobile application development.",
-      "Technology consultancy and implementation guidance."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "technology-solutions-systems-integration",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [],
-    "contentReferences": [],
-    "imageryReferences": [
-      {
-        "assetId": "industry.startups-and-entrepreneurs.image",
-        "isPlaceholder": true
+    },
+    {
+      "id": "startups-and-entrepreneurs",
+      "slug": "startups-and-entrepreneurs",
+      "title": "Startups and Entrepreneurs",
+      "introduction": "Startups and entrepreneurs can explore product development and technical guidance around their defined needs.",
+      "audienceSlugs": [
+        "startups"
+      ],
+      "relevantNeeds": [
+        "Shape an idea into a defined digital product.",
+        "Consider software, platform and implementation requirements.",
+        "Access technology adoption guidance and technical expertise."
+      ],
+      "typicalChallenges": [
+        "Clarifying product scope and requirements.",
+        "Choosing practical technology options for a defined need."
+      ],
+      "technologyOpportunities": [
+        "Product design and development.",
+        "Web and mobile application development.",
+        "Technology consultancy and implementation guidance."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [],
+      "contentReferences": [],
+      "imageryReferences": [
+        {
+          "assetId": "industry.startups-and-entrepreneurs.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology for Startups and Entrepreneurs | Edvantae",
+        "description": "Explore product development, software and technology guidance for startups and entrepreneurs in Nigeria.",
+        "canonicalPath": "/industries/startups-and-entrepreneurs",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology for Startups and Entrepreneurs | Edvantae",
-      "description": "Explore product development, software and technology guidance for startups and entrepreneurs in Nigeria.",
-      "canonicalPath": "/industries/startups-and-entrepreneurs",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
-    }
-  },
-  {
-    "id": "government-and-public-institutions",
-    "slug": "government-and-public-institutions",
-    "title": "Government and Public Institutions",
-    "introduction": "Government agencies and public institutions may have technology requirements related to systems, services and institutional operations.",
-    "audienceSlugs": [
-      "government-agencies",
-      "public-institutions"
-    ],
-    "relevantNeeds": [
-      "Consider institutional technology solutions.",
-      "Implement or connect systems around defined requirements.",
-      "Access technology assessments and advisory."
-    ],
-    "typicalChallenges": [
-      "Aligning technology implementation with institutional requirements.",
-      "Connecting systems and processes across operational contexts."
-    ],
-    "technologyOpportunities": [
-      "Institutional technology solutions.",
-      "Systems integration and implementation.",
-      "Digital transformation and workflow automation."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "technology-solutions-systems-integration",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [],
-    "contentReferences": [],
-    "imageryReferences": [
-      {
-        "assetId": "industry.government-and-public-institutions.image",
-        "isPlaceholder": true
+    },
+    {
+      "id": "government-and-public-institutions",
+      "slug": "government-and-public-institutions",
+      "title": "Government and Public Institutions",
+      "introduction": "Government agencies and public institutions may have technology requirements related to systems, services and institutional operations.",
+      "audienceSlugs": [
+        "government-agencies",
+        "public-institutions"
+      ],
+      "relevantNeeds": [
+        "Consider institutional technology solutions.",
+        "Implement or connect systems around defined requirements.",
+        "Access technology assessments and advisory."
+      ],
+      "typicalChallenges": [
+        "Aligning technology implementation with institutional requirements.",
+        "Connecting systems and processes across operational contexts."
+      ],
+      "technologyOpportunities": [
+        "Institutional technology solutions.",
+        "Systems integration and implementation.",
+        "Digital transformation and workflow automation."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [],
+      "contentReferences": [],
+      "imageryReferences": [
+        {
+          "assetId": "industry.government-and-public-institutions.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology for Government and Public Institutions | Edvantae",
+        "description": "Technology solutions, systems integration and IT consultancy for government agencies and public institutions in Nigeria.",
+        "canonicalPath": "/industries/government-and-public-institutions",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology for Government and Public Institutions | Edvantae",
-      "description": "Technology solutions, systems integration and IT consultancy for government agencies and public institutions in Nigeria.",
-      "canonicalPath": "/industries/government-and-public-institutions",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
-    }
-  },
-  {
-    "id": "associations-and-student-bodies",
-    "slug": "associations-and-student-bodies",
-    "title": "Associations and Student Bodies",
-    "introduction": "Associations and student bodies can consider digital products and technology solutions for communication and organisational needs.",
-    "audienceSlugs": [
-      "associations"
-    ],
-    "relevantNeeds": [
-      "Support communication and engagement.",
-      "Consider digital tools for organisational processes."
-    ],
-    "typicalChallenges": [
-      "Coordinating communication and information across a membership.",
-      "Identifying technology that fits organisational requirements."
-    ],
-    "technologyOpportunities": [
-      "Digital platforms and custom software.",
-      "Technology implementation and integration.",
-      "Technology adoption guidance."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "technology-solutions-systems-integration",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [],
-    "contentReferences": [],
-    "imageryReferences": [
-      {
-        "assetId": "industry.associations-and-student-bodies.image",
-        "isPlaceholder": true
+    },
+    {
+      "id": "associations-and-student-bodies",
+      "slug": "associations-and-student-bodies",
+      "title": "Associations and Student Bodies",
+      "introduction": "Associations and student bodies can consider digital products and technology solutions for communication and organisational needs.",
+      "audienceSlugs": [
+        "associations"
+      ],
+      "relevantNeeds": [
+        "Support communication and engagement.",
+        "Consider digital tools for organisational processes."
+      ],
+      "typicalChallenges": [
+        "Coordinating communication and information across a membership.",
+        "Identifying technology that fits organisational requirements."
+      ],
+      "technologyOpportunities": [
+        "Digital platforms and custom software.",
+        "Technology implementation and integration.",
+        "Technology adoption guidance."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [],
+      "contentReferences": [],
+      "imageryReferences": [
+        {
+          "assetId": "industry.associations-and-student-bodies.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology for Associations and Student Bodies | Edvantae",
+        "description": "Digital products, systems integration and technical guidance for associations and student bodies.",
+        "canonicalPath": "/industries/associations-and-student-bodies",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology for Associations and Student Bodies | Edvantae",
-      "description": "Digital products, systems integration and technical guidance for associations and student bodies.",
-      "canonicalPath": "/industries/associations-and-student-bodies",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
-    }
-  },
-  {
-    "id": "ngos-and-development-organisations",
-    "slug": "ngos-and-development-organisations",
-    "title": "NGOs and Development Organisations",
-    "introduction": "NGOs and development organisations can explore technology that responds to their stated operational and communication needs.",
-    "audienceSlugs": [
-      "ngos"
-    ],
-    "relevantNeeds": [
-      "Consider technology aligned with organisational processes.",
-      "Support communication, coordination and productivity."
-    ],
-    "typicalChallenges": [
-      "Finding technology approaches suited to a specific organisational context.",
-      "Connecting tools and processes that support day-to-day work."
-    ],
-    "technologyOpportunities": [
-      "Custom software and digital tools.",
-      "Systems integration and workflow automation.",
-      "Technology assessments and implementation guidance."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "technology-solutions-systems-integration",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [],
-    "contentReferences": [],
-    "imageryReferences": [
-      {
-        "assetId": "industry.ngos-and-development-organisations.image",
-        "isPlaceholder": true
+    },
+    {
+      "id": "ngos-and-development-organisations",
+      "slug": "ngos-and-development-organisations",
+      "title": "NGOs and Development Organisations",
+      "introduction": "NGOs and development organisations can explore technology that responds to their stated operational and communication needs.",
+      "audienceSlugs": [
+        "ngos"
+      ],
+      "relevantNeeds": [
+        "Consider technology aligned with organisational processes.",
+        "Support communication, coordination and productivity."
+      ],
+      "typicalChallenges": [
+        "Finding technology approaches suited to a specific organisational context.",
+        "Connecting tools and processes that support day-to-day work."
+      ],
+      "technologyOpportunities": [
+        "Custom software and digital tools.",
+        "Systems integration and workflow automation.",
+        "Technology assessments and implementation guidance."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [],
+      "contentReferences": [],
+      "imageryReferences": [
+        {
+          "assetId": "industry.ngos-and-development-organisations.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology for NGOs and Development Organisations | Edvantae",
+        "description": "Explore practical software, technology solutions and IT consultancy for NGOs and development organisations.",
+        "canonicalPath": "/industries/ngos-and-development-organisations",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology for NGOs and Development Organisations | Edvantae",
-      "description": "Explore practical software, technology solutions and IT consultancy for NGOs and development organisations.",
-      "canonicalPath": "/industries/ngos-and-development-organisations",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
-    }
-  },
-  {
-    "id": "individuals-and-professionals",
-    "slug": "individuals-and-professionals",
-    "title": "Individuals and Professionals",
-    "introduction": "Individuals and professionals can access technology expertise and explore digital solutions for defined needs.",
-    "audienceSlugs": [
-      "individuals"
-    ],
-    "relevantNeeds": [
-      "Clarify a technology requirement or product idea.",
-      "Access relevant technical expertise or guidance."
-    ],
-    "typicalChallenges": [
-      "Identifying practical technology options for a specific need.",
-      "Understanding the requirements involved in software or technology work."
-    ],
-    "technologyOpportunities": [
-      "Custom software and digital product development.",
-      "Technology assessments and consultancy.",
-      "Technical support and adoption guidance."
-    ],
-    "relevantServiceSlugs": [
-      "digital-products-software-development",
-      "it-consultancy-technical-services"
-    ],
-    "relatedContentIds": [],
-    "contentReferences": [],
-    "imageryReferences": [
-      {
-        "assetId": "industry.individuals-and-professionals.image",
-        "isPlaceholder": true
+    },
+    {
+      "id": "individuals-and-professionals",
+      "slug": "individuals-and-professionals",
+      "title": "Individuals and Professionals",
+      "introduction": "Individuals and professionals can access technology expertise and explore digital solutions for defined needs.",
+      "audienceSlugs": [
+        "individuals"
+      ],
+      "relevantNeeds": [
+        "Clarify a technology requirement or product idea.",
+        "Access relevant technical expertise or guidance."
+      ],
+      "typicalChallenges": [
+        "Identifying practical technology options for a specific need.",
+        "Understanding the requirements involved in software or technology work."
+      ],
+      "technologyOpportunities": [
+        "Custom software and digital product development.",
+        "Technology assessments and consultancy.",
+        "Technical support and adoption guidance."
+      ],
+      "relevantServiceSlugs": [
+        "digital-products-software-development",
+        "it-consultancy-technical-services"
+      ],
+      "relatedContentIds": [],
+      "contentReferences": [],
+      "imageryReferences": [
+        {
+          "assetId": "industry.individuals-and-professionals.image",
+          "isPlaceholder": false
+        }
+      ],
+      "seo": {
+        "title": "Technology Services for Individuals and Professionals | Edvantae",
+        "description": "Software development, IT consultancy and technical expertise for individuals and professionals in Nigeria.",
+        "canonicalPath": "/industries/individuals-and-professionals",
+        "socialImage": null,
+        "indexable": true,
+        "structuredData": null
       }
-    ],
-    "seo": {
-      "title": "Technology Services for Individuals and Professionals | Edvantae",
-      "description": "Software development, IT consultancy and technical expertise for individuals and professionals in Nigeria.",
-      "canonicalPath": "/industries/individuals-and-professionals",
-      "socialImage": null,
-      "indexable": true,
-      "structuredData": null
     }
-  }
   ]
 }

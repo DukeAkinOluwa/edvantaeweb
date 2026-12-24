@@ -1,18 +1,15 @@
 {
   "hero": {
     "order": 1,
-    "videoAsset": {
-      "assetId": "homepage.hero-background-video",
-      "isPlaceholder": true
-    },
+    "videoAsset": null,
     "posterImage": {
       "assetId": "homepage.hero-poster",
-      "isPlaceholder": true
+      "isPlaceholder": false
     },
     "mobileVideoAsset": null,
     "mobilePosterImage": {
       "assetId": "homepage.hero-mobile-poster",
-      "isPlaceholder": true
+      "isPlaceholder": false
     },
     "loopDurationSeconds": 30,
     "headlineStates": [
@@ -51,14 +48,14 @@
       "label": null
     },
     "fallback": {
-      "strategy": "css-animated-svg-placeholder",
+      "strategy": "static-image",
       "image": {
-        "assetId": "homepage.hero-css-motion-placeholder",
-        "isPlaceholder": true
+        "assetId": "homepage.hero-poster",
+        "isPlaceholder": false
       },
       "reducedMotionImage": {
         "assetId": "homepage.hero-poster",
-        "isPlaceholder": true
+        "isPlaceholder": false
       }
     },
     "timing": {

@@ -19,11 +19,11 @@
   ],
   "defaultOpenGraphImage": {
     "assetId": "seo.default-social-preview",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   "defaultTwitterImage": {
     "assetId": "seo.default-social-preview",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   "language": "en",
   "locale": "en_NG",

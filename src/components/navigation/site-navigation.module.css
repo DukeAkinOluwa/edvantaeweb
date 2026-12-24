@@ -35,10 +35,10 @@
   padding: 0.5rem clamp(0.875rem, 2vw, 1.75rem);
   border: 1px solid rgb(255 255 255 / 34%);
   border-radius: var(--radius-xl);
-  background: rgb(255 255 255 / 68%);
+  background: rgb(255 255 255 / 62%);
   box-shadow: 0 14px 42px rgb(7 24 58 / 12%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
   transition:
     background-color var(--motion-duration-standard) var(--motion-easing-standard),
     box-shadow var(--motion-duration-standard) var(--motion-easing-standard),
@@ -47,10 +47,10 @@
 
 .navigation[data-scrolled="true"] .bar {
   border-color: rgb(255 255 255 / 48%);
-  background: rgb(255 255 255 / 78%);
+  background: rgb(255 255 255 / 74%);
   box-shadow: 0 18px 48px rgb(7 24 58 / 16%);
-  -webkit-backdrop-filter: blur(28px) saturate(175%);
-  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
 }
 
 .brand {
@@ -186,10 +186,30 @@
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    background var(--motion-duration-fast) var(--motion-easing-standard),
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
     box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
+
+.projectCta::before,
+.projectCta::after,
+.mobileCta::before,
+.mobileCta::after {
+  position: absolute;
+  z-index: -1;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 20%), transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+
+.projectCta::before,
+.mobileCta::before { top: -1.5rem; left: 0.35rem; }
+.projectCta::after,
+.mobileCta::after { right: 0.25rem; bottom: -1.7rem; width: 3.6rem; }
 
 .projectCta:hover,
 .mobileCta:hover {
@@ -200,7 +220,7 @@
 
 .projectCta:active,
 .mobileCta:active {
-  background: var(--brand-navy);
+  background: var(--brand-primary);
 }
 
 .projectCta .arrow,

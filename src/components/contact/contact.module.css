@@ -1,7 +1,15 @@
 .hero {
-  background:
-    var(--lighting-white),
-    var(--surface-secondary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background-color: #18366f;
+  background-image:
+    linear-gradient(100deg, rgb(9 27 61 / 91%) 0%, rgb(15 43 91 / 78%) 52%, rgb(18 48 99 / 48%) 100%),
+    url("/images/heroes/contact.jpg");
+  background-position: center;
+  background-size: cover;
+
 }
 
 .breadcrumbs {
@@ -294,4 +302,38 @@
   .heroTitle {
     max-width: 11ch;
   }
+}
+
+
+/* Photo-led inner hero: the dark blue wash protects contrast over every image. */
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1,
+.hero h2 {
+  color: #fff;
+}
+
+.hero p,
+.hero small,
+.hero dt,
+.hero dd {
+  color: rgb(255 255 255 / 88%);
+}
+
+.hero .eyebrow,
+.hero .articleEyebrow,
+.hero .categoryLabel,
+.hero .asideLabel {
+  color: rgb(255 255 255 / 82%);
+}
+
+.hero a:not([class*="Action"]):not([class*="Link"]) {
+  color: rgb(255 255 255 / 92%);
+}
+
+.hero a:not([class*="Action"]):not([class*="Link"]):hover {
+  color: #fff;
 }

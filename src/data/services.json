@@ -33,7 +33,7 @@
       "description": "Edvantae develops software and digital products around defined requirements, with a focus on useful applications, considered product design and ongoing improvement.",
       "imageReference": {
         "assetId": "service.digital-products-software-development.image",
-        "isPlaceholder": true
+        "isPlaceholder": false
       },
       "customerNeeds": [
         "Develop custom software, web applications, mobile applications or digital platforms.",
@@ -141,7 +141,7 @@
       "description": "Edvantae provides technology solutions and systems integration, including implementation, institutional technology and work to connect or improve existing systems.",
       "imageReference": {
         "assetId": "service.technology-solutions-systems-integration.image",
-        "isPlaceholder": true
+        "isPlaceholder": false
       },
       "customerNeeds": [
         "Connect or improve existing technology systems.",
@@ -249,7 +249,7 @@
       "description": "Edvantae provides IT consultancy and technical services to help organisations and individuals consider technology options, adoption and implementation needs.",
       "imageReference": {
         "assetId": "service.it-consultancy-technical-services.image",
-        "isPlaceholder": true
+        "isPlaceholder": false
       },
       "customerNeeds": [
         "Assess technology needs and options.",
