@@ -1,3 +1,5 @@
+
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailPage } from "@/components/services/service-detail";
@@ -41,7 +43,23 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServiceRoute({ params }: ServicePageProps) {
+export default function ServiceRoute({ params }: ServicePageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div
+          className="min-h-[50vh]"
+          role="status"
+          aria-label="Loading service details"
+        />
+      }
+    >
+      <ServiceRouteContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceRouteContent({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = findService(slug);
 

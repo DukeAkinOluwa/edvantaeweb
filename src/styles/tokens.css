@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
 
-  --brand-primary: #2a53be;
+  --brand-primary: #2a52be;
   --brand-navy: #10234a;
   --brand-dark-blue: #18366f;
-  --brand-secondary: #5b82df;
+  --brand-secondary: #78a0f4;
   --brand-pale: #eaf1ff;
   --brand-wash: #f3f7ff;
 
@@ -24,7 +24,7 @@
   --focus-ring: var(--brand-primary);
 
   --interactive-primary: var(--brand-primary);
-  --interactive-primary-hover: #426ccb;
+  --interactive-primary-hover: #426fce;
   --interactive-primary-active: var(--brand-primary);
   --interactive-subtle-hover: var(--brand-pale);
   --interactive-disabled: #aab7ce;
@@ -35,8 +35,8 @@
 
   --gradient-brand: linear-gradient(
     125deg,
-    #78a0f4 0%,
-    #5b82df 52%,
+    #5f8fe8 0%,
+    #3e6fd2 48%,
     var(--brand-primary) 100%
   );
   --gradient-surface: linear-gradient(
@@ -45,9 +45,9 @@
     var(--surface-tertiary) 100%
   );
   --lighting-blue: radial-gradient(
-    ellipse at 14% 10%,
-    rgb(91 130 223 / 18%) 0%,
-    transparent 52%
+    ellipse at 14% 8%,
+    rgb(157 190 255 / 24%) 0%,
+    transparent 56%
   );
   --lighting-white: radial-gradient(
     ellipse at 82% 18%,

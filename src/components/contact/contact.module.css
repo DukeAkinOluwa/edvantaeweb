@@ -337,3 +337,37 @@
 .hero a:not([class*="Action"]):not([class*="Link"]):hover {
   color: #fff;
 }
+
+
+/* Inner-page hero: fit the complete introduction within one viewport. */
+.hero {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100svh;
+  min-height: 100dvh;
+  max-height: 100svh;
+  max-height: 100dvh;
+  align-items: center;
+  padding-block: clamp(7.25rem, 13vh, 9rem) clamp(1.25rem, 3vh, 2.25rem) !important;
+}
+
+.hero > div {
+  width: 100%;
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(1rem, 2.5vh, 2rem);
+}
+
+@media (max-height: 760px) {
+  .hero { padding-block: 6.75rem 1rem !important; }
+  .heroTitle { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+  .heroIntroduction, .heroSummary, .excerpt { margin-top: 0.875rem; }
+}
+
+@media (max-width: 48rem) {
+  .hero { padding-block: 7rem 1.25rem !important; }
+}
+
+.hero .eyebrow { color: #dce8ff; }
+.hero .heroIntroduction, .hero .heroSummary, .hero .heroDescription, .hero .heroDetail, .hero .projectIntroduction, .hero .projectDescription, .hero .excerpt, .hero .description, .hero .heroIntroduction { color: rgb(255 255 255 / 90%); }

@@ -11,7 +11,7 @@ export type BreadcrumbsProps = Readonly<{
 
 export function Breadcrumbs({ className, items }: BreadcrumbsProps) {
   const classes = [
-    "text-supporting text-text-secondary",
+    "text-supporting text-white/85 drop-shadow-sm",
     className,
   ]
     .filter(Boolean)
@@ -26,7 +26,7 @@ export function Breadcrumbs({ className, items }: BreadcrumbsProps) {
             key={`${item.label}-${index}`}
           >
             {item.current ? (
-              <span aria-current="page" className="font-medium text-text-primary">
+              <span aria-current="page" className="font-semibold text-white drop-shadow-sm">
                 {item.label}
               </span>
             ) : (
@@ -38,7 +38,7 @@ export function Breadcrumbs({ className, items }: BreadcrumbsProps) {
               </Link>
             )}
             {index < items.length - 1 ? (
-              <span aria-hidden="true" className="text-border-strong">
+              <span aria-hidden="true" className="text-white/65">
                 /
               </span>
             ) : null}

@@ -18,7 +18,7 @@
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(2.5rem, 7vw, 7rem);
 }
@@ -30,7 +30,7 @@
 
 .eyebrow {
   margin-bottom: 1rem;
-  color: var(--brand-primary);
+  color: #dce8ff;
   font-size: var(--type-label);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-label);
@@ -47,7 +47,7 @@
 .heroIntroduction {
   max-width: 46rem;
   margin-top: clamp(1.5rem, 2.5vw, 2rem);
-  color: var(--text-primary);
+  color: rgb(255 255 255 / 92%);
   font-size: var(--type-body-large);
   line-height: var(--leading-body);
 }
@@ -55,12 +55,26 @@
 .heroDetail {
   max-width: 43rem;
   margin-top: 1rem;
-  color: var(--text-secondary);
+  color: rgb(255 255 255 / 84%);
 }
 
 .leadershipLink {
-  margin-top: 1rem;
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--brand-primary);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgb(5 18 43 / 16%);
 }
+
+.leadershipLink:hover { background: #eaf1ff; color: var(--brand-primary); }
 
 .heroVisual {
   position: relative;
@@ -227,9 +241,7 @@
 }
 
 .purpose {
-  background:
-    var(--lighting-blue),
-    var(--gradient-brand);
+  background: var(--lighting-blue), var(--surface-tertiary);
 }
 
 .purposeGrid {
@@ -240,15 +252,15 @@
 
 .purposeTitle h2,
 .purposeStatement h3 {
-  color: var(--text-inverse);
+  color: var(--text-primary);
 }
 
 .purpose .eyebrow {
-  color: rgb(255 255 255 / 76%);
+  color: var(--brand-primary);
 }
 
 .purposeStatements {
-  border-top: 1px solid rgb(255 255 255 / 30%);
+  border-top: 1px solid var(--border-strong);
 }
 
 .purposeStatement {
@@ -256,7 +268,7 @@
   grid-template-columns: minmax(6rem, 0.35fr) minmax(0, 1fr);
   gap: 1.5rem;
   padding-block: clamp(1.5rem, 3vw, 2.25rem);
-  border-bottom: 1px solid rgb(255 255 255 / 30%);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .purposeStatement h3 {
@@ -265,7 +277,7 @@
 
 .purposeStatement p {
   max-width: 42rem;
-  color: rgb(255 255 255 / 84%);
+  color: var(--text-secondary);
 }
 
 .valuesGrid {
@@ -442,10 +454,27 @@
 }
 
 .contactCta {
-  background:
-    var(--lighting-blue),
-    var(--gradient-brand);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--lighting-blue), var(--gradient-brand);
+  box-shadow: 0 22px 56px rgb(16 35 74 / 18%), 0 0 34px rgb(120 160 244 / 16%);
 }
+
+.contactCta::before, .contactCta::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(16rem, 30vw, 27rem);
+  aspect-ratio: 1;
+  border: 4px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+}
+.contactCta::before { top: -68%; left: -7%; }
+.contactCta::after { right: -9%; bottom: -76%; width: clamp(19rem, 38vw, 34rem); }
 
 .contactLayout {
   display: grid;
@@ -649,3 +678,46 @@
 .hero a:not([class*="Action"]):not([class*="Link"]):hover {
   color: #fff;
 }
+
+
+/* Inner-page hero: fit the complete introduction within one viewport. */
+.hero {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100svh;
+  min-height: 100dvh;
+  max-height: 100svh;
+  max-height: 100dvh;
+  align-items: center;
+  padding-block: clamp(7.25rem, 13vh, 9rem) clamp(1.25rem, 3vh, 2.25rem) !important;
+}
+
+.hero > div {
+  width: 100%;
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(1rem, 2.5vh, 2rem);
+}
+
+@media (max-height: 760px) {
+  .hero { padding-block: 6.75rem 1rem !important; }
+  .heroTitle { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+  .heroIntroduction, .heroSummary, .excerpt { margin-top: 0.875rem; }
+}
+
+@media (max-width: 48rem) {
+  .hero { padding-block: 7rem 1.25rem !important; }
+}
+
+.hero .eyebrow { color: #dce8ff; }
+.hero .heroIntroduction, .hero .heroSummary, .hero .heroDescription, .hero .heroDetail, .hero .projectIntroduction, .hero .projectDescription, .hero .excerpt, .hero .description, .hero .heroIntroduction { color: rgb(255 255 255 / 90%); }
+
+.contactCta .primaryAction {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 24%);
+  background: linear-gradient(125deg, #5f8fe8 0%, #3e6fd2 48%, #2a52be 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(8 32 88 / 24%), 0 0 18px rgb(175 205 255 / 18%);
+}
+.contactCta .primaryAction:hover { background: linear-gradient(125deg, #78a5f4, #2a52be); color: #fff; }

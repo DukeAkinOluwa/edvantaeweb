@@ -27,7 +27,7 @@
 
 .button:active {
   transform: translateY(0);
-  background: linear-gradient(125deg, var(--brand-dark-blue), var(--brand-primary));
+  background: linear-gradient(125deg, #5f8fe8, #2a52be);
 }
 
 .icon {

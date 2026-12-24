@@ -78,13 +78,7 @@ export function AboutPage() {
                 {leadershipPage.labels.aboutLinkLabel}
               </TextLink>
             </div>
-            <div className={styles.heroVisual}>
-              <div aria-hidden="true" className={styles.orbit}>
-                <span className={styles.orbitInner} />
-                <span className={styles.orbitCore} />
-              </div>
-              <p className={styles.tagline}>{company.tagline}</p>
-            </div>
+
           </div>
         </PageContainer>
       </Section>

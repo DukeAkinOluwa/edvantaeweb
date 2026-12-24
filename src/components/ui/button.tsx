@@ -17,7 +17,7 @@ export type ButtonProps = Omit<
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border border-transparent bg-gradient-to-br from-brand-navy via-brand-dark-blue to-brand-primary text-text-inverse shadow-soft hover:brightness-110 active:brightness-95 disabled:bg-interactive-disabled disabled:hover:brightness-100",
+    "border border-white/15 bg-gradient-to-br from-[#5f8fe8] via-[#3e6fd2] to-[#2a52be] text-white shadow-[0_8px_24px_rgba(42,82,190,0.22)] hover:brightness-110 active:brightness-95 disabled:bg-interactive-disabled disabled:hover:brightness-100",
   secondary:
     "border border-border-default bg-surface-secondary text-text-primary hover:border-brand-secondary hover:bg-surface-tertiary active:bg-surface-accent disabled:border-border-default disabled:bg-surface-tertiary disabled:hover:border-border-default disabled:hover:bg-surface-tertiary",
 };
@@ -41,7 +41,7 @@ export function Button({
 }: ButtonProps) {
   const circleTreatment =
     variant === "primary"
-      ? "relative isolate overflow-hidden before:absolute before:-left-4 before:-top-7 before:z-0 before:h-20 before:w-20 before:rounded-full before:border before:border-white/25 before:bg-white/10 before:content-[''] after:absolute after:-bottom-8 after:-right-3 after:z-0 after:h-16 after:w-16 after:rounded-full after:border after:border-white/20 after:bg-white/5 after:content-['']"
+      ? "relative isolate overflow-hidden before:absolute before:-left-4 before:-top-7 before:z-0 before:h-36 before:w-36 before:rounded-full before:border-[3px] before:border-white/35 before:bg-transparent before:content-[''] after:absolute after:-bottom-8 after:-right-3 after:z-0 after:h-32 after:w-32 after:rounded-full after:border-[3px] after:border-white/25 after:bg-transparent after:content-['']"
       : "";
   const classes = [
     "inline-flex items-center justify-center gap-2 rounded-control text-button font-medium transition-colors duration-[var(--motion-duration-fast)] ease-standard disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none",

@@ -148,3 +148,28 @@ Visual checks:
 ## 9. Suggested commit
 
 `feat(media): replace placeholders with local imagery and refine blue visual accents`
+
+
+## Full-viewport hero, CTA lighting and footer refinement (2026-12-24)
+
+- Inner-page hero sections are constrained to one dynamic viewport height, with reserved space for the fixed glass navigation and responsive spacing.
+- Breadcrumbs now use high-contrast white text and separators over image-backed heroes.
+- Removed the decorative About hero orbit artwork; the page now uses its background image and a single-column text layout. The Leadership link is a white rounded button.
+- Removed the full-bleed blue treatment from the About purpose section; the inset contact CTA remains blue.
+- Refined the brand primary to #2a52be and adjusted the secondary gradient stop toward a lighter blue, with subtle lighting and shadows.
+- CTA cards use oversized, partially cropped circular outline rings with transparent fills. Their containers clip the rings to their own rounded boundaries.
+- Footer now uses primary blue as its base, paired with a darker blue gradient stop and subtle radial lighting.
+- Shared button primary variant now uses the lighter-to-primary blue gradient and transparent outlined circle accents.
+
+Validation: source edits and CSS brace balance are checked in this update. Run the project's media validation, typecheck, lint and production build locally before deployment.
+
+
+### Follow-up: viewport hero and CTA treatment
+
+- Homepage and inner-page heroes now use border-box viewport sizing and responsive vertical padding so the intended hero content stays within a single dynamic viewport.
+- Image-backed hero breadcrumbs use white text and separators for contrast.
+- Removed decorative About hero artwork and the service-detail hero artwork; hero backgrounds remain the sole hero imagery.
+- About Leadership navigation is a white rounded button; the About purpose section is no longer a full-bleed blue field.
+- Updated primary blue to `#2a52be`; CTA and button gradients now move from a lighter blue toward the primary.
+- CTA cards use oversized outline-only circular arcs, clipped by their own rounded containers.
+- Footer uses primary blue with a darker blue gradient partner and soft radial light.
