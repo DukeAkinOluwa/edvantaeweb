@@ -17,7 +17,13 @@ npm run lint
 npm run build
 ```
 
-The root layout provides the global stylesheet, Geist font, and site metadata. Tailwind is loaded from `src/app/globals.css`; the `@/*` import alias points to `src/*`.
+The root layout provides the global stylesheet, Manrope and Inter through `next/font`, and site metadata. Tailwind CSS v4 is loaded from `src/app/globals.css`; the `@/*` import alias points to `src/*`.
+
+## Design system
+
+Design tokens live in `src/styles/tokens.css`. Semantic colour, typography, spacing, container, radius, shadow and easing tokens are exposed to Tailwind v4 utilities; responsive breakpoints are defined in the Tailwind theme. Use `font-heading`/`font-display` for headings, `font-sans` for body and UI, `text-hero`/`text-page-heading`/`text-section-heading` for the type scale, `px-page-gutter` for page margins, and `py-section` or `py-section-compact` for section spacing. Prefer the semantic `bg-surface-*`, `text-text-*`, `text-brand-*` and `border-border-*` utilities over literal colours.
+
+The shared scale uses 40rem, 48rem, 64rem, 80rem and 96rem breakpoints, with fluid page gutters, section spacing and heading sizes between them. Global focus-visible styles and reduced-motion overrides are in `src/app/globals.css`. Keep future page compositions editorial and responsive; the tokens do not prescribe a card-based layout or require decorative effects.
 
 ## Source structure
 
