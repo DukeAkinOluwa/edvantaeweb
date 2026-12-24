@@ -123,8 +123,8 @@
     },
     "featuredPortfolio": {
       "order": 6,
-      "heading": "A product developed by Edvantae.",
-      "summary": "OneCampus is an institutional digital platform supporting academic engagement, communication and institutional operations.",
+      "heading": "Technology work in practice.",
+      "summary": "Explore an Edvantae-developed product and the capabilities it represents.",
       "projectIds": [
         "onecampus"
       ]

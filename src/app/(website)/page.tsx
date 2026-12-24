@@ -7,6 +7,7 @@ import {
   HomepageApproach,
   HomepageIndustries,
 } from "@/components/homepage/homepage-audience-approach-sections";
+import { HomepageFeaturedPortfolio } from "@/components/homepage/homepage-featured-portfolio";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <HomepageCapabilities />
       <HomepageIndustries />
       <HomepageApproach />
+      <HomepageFeaturedPortfolio />
     </>
   );
 }
