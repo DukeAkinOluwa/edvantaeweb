@@ -1,0 +1,282 @@
+.introduction {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.introductionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  align-items: end;
+  gap: var(--space-content-gap);
+}
+
+.sectionNumber {
+  margin-bottom: 1rem;
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+}
+
+.introductionTitle,
+.capabilitiesTitle {
+  max-width: 100%;
+}
+
+.introductionTitle h2,
+.capabilitiesTitle h2 {
+  max-width: 19ch;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: var(--leading-heading);
+}
+
+.introductionCopy {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 0.375rem;
+}
+
+.introductionSummary {
+  color: var(--text-primary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+  line-height: var(--leading-subheading);
+}
+
+.introductionVision {
+  max-width: 38rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--brand-secondary);
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+}
+
+.capabilities {
+  background:
+    var(--lighting-white),
+    var(--surface-tertiary);
+}
+
+.capabilitiesHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  align-items: end;
+  gap: var(--space-content-gap);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.capabilitiesSummary {
+  max-width: 36rem;
+  padding-bottom: 0.375rem;
+  color: var(--text-secondary);
+  font-size: var(--type-body-large);
+}
+
+.capability {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.88fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 5.5vw, 5rem);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.capability:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.capability:nth-child(even) .capabilityCopy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.capability:nth-child(even) .capabilityVisual {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.capabilityCopy {
+  min-width: 0;
+}
+
+.capabilityHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.capabilityNumber {
+  flex: 0 0 auto;
+  padding-top: 0.375rem;
+  color: var(--brand-primary);
+  font-family: var(--typeface-heading);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-semibold);
+}
+
+.capabilityTitle {
+  max-width: 19ch;
+  color: var(--text-primary);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: var(--leading-heading);
+}
+
+.capabilitySummary {
+  margin-top: 1rem;
+  color: var(--text-primary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-subheading);
+}
+
+.capabilityDescription {
+  max-width: 42rem;
+  margin-top: 0.625rem;
+  color: var(--text-secondary);
+}
+
+.relevance,
+.offerings {
+  margin-top: 1.375rem;
+}
+
+.detailLabel {
+  margin-bottom: 0.375rem;
+  color: var(--text-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+  text-transform: uppercase;
+}
+
+.relevance > p:last-child {
+  max-width: 40rem;
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+}
+
+.applicationList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.applicationList li {
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+  line-height: var(--leading-supporting);
+}
+
+.applicationList li + li::before {
+  margin-right: 0.625rem;
+  color: var(--brand-secondary);
+  content: "/";
+}
+
+.serviceLink {
+  margin-top: 1.125rem;
+}
+
+.serviceLink svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.capabilityVisual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-accent);
+}
+
+.capabilityImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 64rem) {
+  .introductionGrid,
+  .capabilitiesHeader {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+
+  .capability {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.8fr);
+    gap: var(--space-content-gap);
+  }
+}
+
+@media (max-width: 48rem) {
+  .introductionGrid,
+  .capabilitiesHeader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .introductionCopy {
+    max-width: 42rem;
+    padding-left: 0;
+  }
+
+  .capabilitiesSummary {
+    max-width: 42rem;
+    padding-bottom: 0;
+  }
+
+  .capability,
+  .capability:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .capability:nth-child(even) .capabilityCopy,
+  .capability:nth-child(even) .capabilityVisual {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .capabilityVisual {
+    width: min(100%, 42rem);
+  }
+}
+
+@media (max-width: 30rem) {
+  .introductionTitle h2,
+  .capabilitiesTitle h2 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .capabilityTitle {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .capability {
+    gap: 1.25rem;
+    padding-block: 2.25rem;
+  }
+
+  .capability:last-child {
+    padding-bottom: 0;
+  }
+}
