@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">Temporary company wordmark placeholder</title>
+  <desc id="description">A clearly marked placeholder awaiting the approved Edvantae wordmark.</desc>
+  <rect width="1200" height="320" rx="24" fill="#fafbfd"/>
+  <rect x="24" y="24" width="1152" height="272" rx="18" fill="#f3f7ff" stroke="#e3eaf5" stroke-width="2"/>
+  <text x="600" y="146" fill="#2a53be" font-family="Arial, sans-serif" font-size="38" font-weight="700" text-anchor="middle">LOGO PLACEHOLDER</text>
+  <text x="600" y="198" fill="#66738a" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">Replace with the approved company wordmark</text>
+</svg>

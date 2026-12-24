@@ -1,0 +1,393 @@
+{
+  "assets": [
+    {
+      "id": "brand.logo-mark",
+      "src": "/brand/edvantae-logo-mark.png",
+      "kind": "image",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "alt": "Edvantae logo mark",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "brand.wordmark-placeholder",
+      "src": "/placeholders/brand/placeholder-wordmark.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1200,
+      "height": 320,
+      "alt": "Temporary placeholder for the approved Edvantae wordmark",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "brand.favicon-32",
+      "src": "/brand/icons/edvantae-icon-32x32.png",
+      "kind": "image",
+      "mimeType": "image/png",
+      "width": 32,
+      "height": 32,
+      "alt": "Edvantae logo mark",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "brand.favicon-48",
+      "src": "/brand/icons/edvantae-icon-48x48.png",
+      "kind": "image",
+      "mimeType": "image/png",
+      "width": 48,
+      "height": 48,
+      "alt": "Edvantae logo mark",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "brand.apple-touch-icon",
+      "src": "/brand/icons/edvantae-icon-180x180.png",
+      "kind": "image",
+      "mimeType": "image/png",
+      "width": 180,
+      "height": 180,
+      "alt": "Edvantae logo mark",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "brand.application-icon-192",
+      "src": "/brand/icons/edvantae-icon-192x192.png",
+      "kind": "image",
+      "mimeType": "image/png",
+      "width": 192,
+      "height": 192,
+      "alt": "Edvantae logo mark",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "leadership.akinoluwa-akinduko.portrait",
+      "src": "/images/leadership/akinoluwa-akinduko.jpg",
+      "kind": "image",
+      "mimeType": "image/jpeg",
+      "width": 1475,
+      "height": 1869,
+      "alt": "Portrait of AkinOluwa Akinduko, Managing Director",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "leadership.owolabi-titilayo.portrait",
+      "src": "/images/leadership/owolabi-titilayo.jpg",
+      "kind": "image",
+      "mimeType": "image/jpeg",
+      "width": 1985,
+      "height": 1579,
+      "alt": "Portrait of Owolabi Titilayo, Executive Director",
+      "isPlaceholder": false,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "service.digital-products-software-development.image",
+      "src": "/placeholders/services/placeholder-service-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for digital products and software development imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "service.technology-solutions-systems-integration.image",
+      "src": "/placeholders/services/placeholder-service-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for technology solutions and systems integration imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "service.it-consultancy-technical-services.image",
+      "src": "/placeholders/services/placeholder-service-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for IT consultancy and technical services imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.education-and-educational-institutions.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for education and educational institutions imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.businesses-and-enterprises.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for businesses and enterprises imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.startups-and-entrepreneurs.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for startups and entrepreneurs imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.government-and-public-institutions.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for government and public institutions imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.associations-and-student-bodies.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for associations and student bodies imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.ngos-and-development-organisations.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for NGOs and development organisations imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "industry.individuals-and-professionals.image",
+      "src": "/placeholders/industries/placeholder-industry-image.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Temporary placeholder for individuals and professionals imagery",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "portfolio.onecampus.cover",
+      "src": "/placeholders/portfolio/placeholder-portfolio-cover.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 900,
+      "alt": "Temporary placeholder for the OneCampus portfolio image",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "portfolio.onecampus.screenshot-1",
+      "src": "/placeholders/portfolio/placeholder-onecampus-screenshot.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 900,
+      "alt": "Temporary OneCampus screenshot placeholder; not a product interface",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "portfolio.onecampus.screenshot-2",
+      "src": "/placeholders/portfolio/placeholder-onecampus-screenshot.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1600,
+      "height": 900,
+      "alt": "Temporary OneCampus screenshot placeholder; not a product interface",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "insights.default-cover",
+      "src": "/placeholders/insights/placeholder-insight-cover.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1200,
+      "height": 630,
+      "alt": "Temporary placeholder for an insights cover image",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "homepage.hero-poster",
+      "src": "/placeholders/homepage/placeholder-hero-poster.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Temporary placeholder for the homepage hero poster",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "homepage.hero-mobile-poster",
+      "src": "/placeholders/homepage/placeholder-mobile-hero-poster.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 900,
+      "height": 1600,
+      "alt": "Temporary placeholder for the mobile homepage hero poster",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "homepage.hero-css-motion-placeholder",
+      "src": "/placeholders/homepage/placeholder-hero-motion.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Temporary CSS-animated homepage hero media placeholder",
+      "isPlaceholder": true,
+      "animation": "css",
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "seo.default-social-preview",
+      "src": "/placeholders/social/placeholder-open-graph.svg",
+      "kind": "image",
+      "mimeType": "image/svg+xml",
+      "width": 1200,
+      "height": 630,
+      "alt": "Temporary placeholder for Edvantae social sharing artwork",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
+      "id": "document.company-profile-placeholder",
+      "src": "/documents/placeholder-company-profile.pdf",
+      "kind": "document",
+      "mimeType": "application/pdf",
+      "width": null,
+      "height": null,
+      "alt": null,
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    }
+  ],
+  "brand": {
+    "logo": {
+      "assetId": "brand.logo-mark",
+      "isPlaceholder": false
+    },
+    "wordmark": {
+      "assetId": "brand.wordmark-placeholder",
+      "isPlaceholder": true
+    },
+    "icon": {
+      "assetId": "brand.logo-mark",
+      "isPlaceholder": false
+    },
+    "favicon": [
+      {
+        "assetId": "brand.favicon-32",
+        "isPlaceholder": false
+      },
+      {
+        "assetId": "brand.favicon-48",
+        "isPlaceholder": false
+      }
+    ],
+    "appleTouchIcon": {
+      "assetId": "brand.apple-touch-icon",
+      "isPlaceholder": false
+    },
+    "applicationIcons": [
+      {
+        "assetId": "brand.application-icon-192",
+        "isPlaceholder": false
+      },
+      {
+        "assetId": "brand.logo-mark",
+        "isPlaceholder": false
+      }
+    ]
+  }
+}

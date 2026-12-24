@@ -14,6 +14,7 @@ npm run dev
 ```bash
 npm run typecheck
 npm run lint
+npm run validate:media
 npm run build
 ```
 
@@ -38,10 +39,16 @@ Import from the relevant directory barrel (for example, `@/components/ui` or `@/
 - `src/app/` contains App Router conventions. Public corporate routes live in `src/app/(website)/`; the route group does not add a URL segment. The root layout owns document metadata, fonts, and global styles.
 - `src/app/robots.ts` permits public crawling. `src/app/sitemap.ts` lists the homepage when `SITE_URL` is configured before the build; no production domain is assumed.
 - `src/components/layout/` contains shared page shells. `src/components/navigation/` is reserved for site navigation; `src/components/ui/` for reusable primitives; `src/components/sections/` for page-specific editorial sections; and `src/components/forms/` for form UI.
-- `src/data/` contains static JSON collections for company details, navigation, homepage, services, industries, leadership, values, delivery approach, portfolio, FAQs, contact, socials, insights, careers, legal, SEO, forms, and downloads. `src/data/index.ts` is the typed access point; it normalizes form-field variants and checks cross-file references.
+- `src/data/` contains static JSON collections for company details, navigation, homepage, services, industries, leadership, values, delivery approach, portfolio, FAQs, contact, socials, insights, careers, legal, SEO, forms, downloads, and the media catalog. `src/data/index.ts` is the typed access point; it normalizes form-field variants and checks cross-file references.
 - `src/types/content.ts` defines the content models. Company identity and audiences are centralized in `company.json`; other collections refer to stable IDs or slugs instead of copying those records. Service and industry entries carry their own needs, opportunities, related-content references, and SEO metadata.
 - `src/types/` holds shared domain models. `src/config/` holds application configuration, while `src/constants/` is for shared fixed values when they are needed.
 - `src/styles/` holds global design tokens. `src/lib/` is for shared pure utilities, and `src/hooks/` for reusable client-side behavior.
 - `src/services/` is reserved for future external integrations. Keep it empty until an actual provider or backend contract is selected; the current project has no backend integration.
 
-Content is limited to verified company information and the stated positioning, services, mission, vision, audiences, and values. OneCampus is the initial verified portfolio entry and remains an Edvantae product. Leadership biographies, published insights, vacancies, social URLs, approved privacy-policy copy, media assets, business hours, map coordinates, and integration endpoints remain unpopulated or unconfigured until verified. The company-profile PDF path is an expected reference only; its availability is unverified. Forms are disabled and have no submission endpoint until privacy language and an integration are approved.
+## Media assets
+
+`public/brand/`, `public/images/`, `public/documents/`, and `public/placeholders/` separate brand files, editorial imagery, downloads, and temporary assets. `src/data/media.json` is the authoritative media catalog; content JSON refers to stable asset IDs and declares whether each reference is a placeholder. Resolve references with `getMediaAsset()` from `src/data/media.ts` rather than duplicating public paths. The build runs `npm run validate:media`, which checks IDs, reference flags, public-file existence, image dimensions, and PDF headers.
+
+Replace placeholders by adding approved files under the corresponding public directory and changing the matching catalog record's `src`, MIME type, dimensions, alt text, source, license, and `isPlaceholder` value. Update content references only when the asset identity changes. Keep original assets intact until their provenance and licensing are confirmed. The homepage hero currently has no video file; its configured CSS-animated SVG fallback and poster images are explicit placeholders, with a static poster configured for reduced motion. Use `MediaFrame`/Next.js `Image` for editorial images, provide intrinsic layout ratios, preload only above-the-fold media, and leave below-the-fold images lazy-loaded.
+
+Content is limited to verified company information and the stated positioning, services, mission, vision, audiences, and values. OneCampus is the initial verified portfolio entry and remains an Edvantae product. Leadership biographies, published insights, vacancies, social URLs, approved privacy-policy copy, business hours, map coordinates, and integration endpoints remain unpopulated or unconfigured until verified. The company-profile download is a clearly labeled PDF placeholder, not an approved publication. Forms are disabled and have no submission endpoint until privacy language and an integration are approved.

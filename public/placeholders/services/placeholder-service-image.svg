@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title description">
+  <title id="title">Temporary service imagery placeholder</title>
+  <desc id="description">Abstract Edvantae-colour artwork marked as a temporary service image placeholder.</desc>
+  <rect width="1600" height="1200" fill="#fafbfd"/>
+  <path d="M0 850 480 350l290 310 250-240 580 520v260H0Z" fill="#eaf1ff"/>
+  <circle cx="1240" cy="260" r="190" fill="#426ccb" fill-opacity=".12"/>
+  <rect x="270" y="440" width="1060" height="320" rx="24" fill="#fff" stroke="#e3eaf5" stroke-width="3"/>
+  <text x="800" y="570" fill="#2a53be" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="4" text-anchor="middle">TEMPORARY PLACEHOLDER</text>
+  <text x="800" y="635" fill="#17243b" font-family="Arial, sans-serif" font-size="48" font-weight="600" text-anchor="middle">Service imagery</text>
+  <text x="800" y="695" fill="#66738a" font-family="Arial, sans-serif" font-size="25" text-anchor="middle">Replace with approved, relevant photography</text>
+</svg>

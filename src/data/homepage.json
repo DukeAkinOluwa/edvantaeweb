@@ -2,9 +2,15 @@
   "hero": {
     "order": 1,
     "videoAsset": null,
-    "posterImage": null,
+    "posterImage": {
+      "assetId": "homepage.hero-poster",
+      "isPlaceholder": true
+    },
     "mobileVideoAsset": null,
-    "mobilePosterImage": null,
+    "mobilePosterImage": {
+      "assetId": "homepage.hero-mobile-poster",
+      "isPlaceholder": true
+    },
     "loopDurationSeconds": 30,
     "headlineStates": [
       {
@@ -42,8 +48,15 @@
       "label": null
     },
     "fallback": {
-      "strategy": "static-content",
-      "image": null
+      "strategy": "css-animated-svg-placeholder",
+      "image": {
+        "assetId": "homepage.hero-css-motion-placeholder",
+        "isPlaceholder": true
+      },
+      "reducedMotionImage": {
+        "assetId": "homepage.hero-poster",
+        "isPlaceholder": true
+      }
     },
     "timing": {
       "transitionDurationMilliseconds": 500,

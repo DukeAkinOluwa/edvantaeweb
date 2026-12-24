@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Temporary insights cover placeholder</title>
+  <desc id="description">Abstract artwork marked as a temporary insights cover placeholder.</desc>
+  <rect width="1200" height="630" fill="#fafbfd"/>
+  <path d="M0 500 270 300l170 120 250-235 510 335v110H0Z" fill="#eaf1ff"/>
+  <circle cx="1000" cy="110" r="170" fill="#426ccb" fill-opacity=".13"/>
+  <text x="600" y="270" fill="#2a53be" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" text-anchor="middle">TEMPORARY PLACEHOLDER</text>
+  <text x="600" y="330" fill="#17243b" font-family="Arial, sans-serif" font-size="42" font-weight="600" text-anchor="middle">Insights cover</text>
+  <text x="600" y="385" fill="#66738a" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">Replace with approved editorial imagery</text>
+</svg>

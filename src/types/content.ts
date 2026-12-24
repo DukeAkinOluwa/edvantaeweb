@@ -9,6 +9,37 @@ export interface CallToAction {
   href: string;
 }
 
+export interface MediaAssetReference {
+  assetId: string;
+  isPlaceholder: boolean;
+}
+
+export interface MediaAsset {
+  id: string;
+  src: string;
+  kind: "image" | "video" | "document";
+  mimeType: string;
+  width: number | null;
+  height: number | null;
+  alt: string | null;
+  isPlaceholder: boolean;
+  animation: "css" | null;
+  source: string | null;
+  license: string | null;
+}
+
+export interface MediaContent {
+  assets: MediaAsset[];
+  brand: {
+    logo: MediaAssetReference;
+    wordmark: MediaAssetReference;
+    icon: MediaAssetReference;
+    favicon: MediaAssetReference[];
+    appleTouchIcon: MediaAssetReference;
+    applicationIcons: MediaAssetReference[];
+  };
+}
+
 export interface StructuredDataReference {
   type: string;
   sourceReferences: string[];
@@ -18,7 +49,7 @@ export interface SeoPageMetadata {
   title: string;
   description: string | null;
   canonicalPath: string | null;
-  socialImage: string | null;
+  socialImage: MediaAssetReference | null;
   indexable: boolean;
   structuredData: StructuredDataReference | null;
 }
@@ -93,10 +124,10 @@ export interface HeroHeadlineState {
 
 export interface HomepageHero {
   order: number;
-  videoAsset: string | null;
-  posterImage: string | null;
-  mobileVideoAsset: string | null;
-  mobilePosterImage: string | null;
+  videoAsset: MediaAssetReference | null;
+  posterImage: MediaAssetReference | null;
+  mobileVideoAsset: MediaAssetReference | null;
+  mobilePosterImage: MediaAssetReference | null;
   loopDurationSeconds: number;
   headlineStates: HeroHeadlineState[];
   supportingCopy: string;
@@ -107,8 +138,9 @@ export interface HomepageHero {
     label: string | null;
   };
   fallback: {
-    strategy: string;
-    image: string | null;
+    strategy: "css-animated-svg-placeholder" | "static-image";
+    image: MediaAssetReference | null;
+    reducedMotionImage: MediaAssetReference | null;
   };
   timing: {
     transitionDurationMilliseconds: number;
@@ -198,6 +230,7 @@ export interface Service {
   title: string;
   summary: string;
   description: string;
+  imageReference: MediaAssetReference | null;
   customerNeeds: string[];
   typicalChallenges: string[];
   offerings: ServiceOffering[];
@@ -221,7 +254,7 @@ export interface Industry {
   relevantServiceSlugs: string[];
   relatedContentIds: string[];
   contentReferences: string[];
-  imageryReferences: string[];
+  imageryReferences: MediaAssetReference[];
   seo: SeoPageMetadata;
 }
 
@@ -230,7 +263,7 @@ export interface Leader {
   slug: string;
   name: string;
   position: string;
-  portraitReference: string | null;
+  portraitReference: MediaAssetReference | null;
   shortBiography: string | null;
   fullBiography: string | null;
   professionalBackground: string | null;
@@ -251,8 +284,8 @@ export interface ApproachStage {
   name: string;
   shortDescription: string;
   detailedExplanation: string;
-  visualReference: string | null;
-  iconReference: string | null;
+  visualReference: MediaAssetReference | null;
+  iconReference: MediaAssetReference | null;
   order: number;
 }
 
@@ -270,8 +303,8 @@ export interface PortfolioProject {
   category: string;
   projectType: string;
   clientName: string | null;
-  imageReferences: string[];
-  screenshotReferences: string[];
+  imageReferences: MediaAssetReference[];
+  screenshotReferences: MediaAssetReference[];
   capabilities: string[];
   relevantServiceSlugs: string[];
   externalUrl: string | null;
@@ -354,7 +387,7 @@ export interface InsightArticle {
   author: string | null;
   publicationDate: string | null;
   updatedDate: string | null;
-  coverImage: string | null;
+  coverImage: MediaAssetReference | null;
   coverImageAlt: string | null;
   estimatedReadingTimeMinutes: number | null;
   tags: string[];
@@ -365,6 +398,7 @@ export interface InsightArticle {
 export interface InsightContent {
   categories: InsightCategory[];
   articles: InsightArticle[];
+  defaultCoverImage: MediaAssetReference;
 }
 
 export interface CareerOpening {
@@ -427,8 +461,8 @@ export interface SeoContent {
   titleTemplate: string;
   defaultDescription: string;
   defaultKeywords: string[];
-  defaultOpenGraphImage: string | null;
-  defaultTwitterImage: string | null;
+  defaultOpenGraphImage: MediaAssetReference | null;
+  defaultTwitterImage: MediaAssetReference | null;
   language: string;
   locale: string;
   indexabilityDefault: boolean;
@@ -527,7 +561,7 @@ export interface DownloadDocument {
   id: string;
   title: string;
   description: string;
-  path: string;
+  assetReference: MediaAssetReference;
   fileType: string;
   downloadFilename: string;
   availability: string;

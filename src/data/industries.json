@@ -31,7 +31,12 @@
     "contentReferences": [
       "portfolio:onecampus"
     ],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.education-and-educational-institutions.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology for Education and Institutions | Edvantae",
       "description": "Explore technology solutions for educational institutions, including digital platforms, academic engagement, communication and institutional operations.",
@@ -70,7 +75,12 @@
     ],
     "relatedContentIds": [],
     "contentReferences": [],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.businesses-and-enterprises.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology Solutions for Businesses | Edvantae",
       "description": "Software development, systems integration and IT consultancy for business technology needs in Nigeria.",
@@ -109,7 +119,12 @@
     ],
     "relatedContentIds": [],
     "contentReferences": [],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.startups-and-entrepreneurs.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology for Startups and Entrepreneurs | Edvantae",
       "description": "Explore product development, software and technology guidance for startups and entrepreneurs in Nigeria.",
@@ -149,7 +164,12 @@
     ],
     "relatedContentIds": [],
     "contentReferences": [],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.government-and-public-institutions.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology for Government and Public Institutions | Edvantae",
       "description": "Technology solutions, systems integration and IT consultancy for government agencies and public institutions in Nigeria.",
@@ -187,7 +207,12 @@
     ],
     "relatedContentIds": [],
     "contentReferences": [],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.associations-and-student-bodies.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology for Associations and Student Bodies | Edvantae",
       "description": "Digital products, systems integration and technical guidance for associations and student bodies.",
@@ -225,7 +250,12 @@
     ],
     "relatedContentIds": [],
     "contentReferences": [],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.ngos-and-development-organisations.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology for NGOs and Development Organisations | Edvantae",
       "description": "Explore practical software, technology solutions and IT consultancy for NGOs and development organisations.",
@@ -262,7 +292,12 @@
     ],
     "relatedContentIds": [],
     "contentReferences": [],
-    "imageryReferences": [],
+    "imageryReferences": [
+      {
+        "assetId": "industry.individuals-and-professionals.image",
+        "isPlaceholder": true
+      }
+    ],
     "seo": {
       "title": "Technology Services for Individuals and Professionals | Edvantae",
       "description": "Software development, IT consultancy and technical expertise for individuals and professionals in Nigeria.",

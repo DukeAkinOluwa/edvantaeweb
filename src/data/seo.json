@@ -17,8 +17,14 @@
     "institutional technology",
     "educational technology"
   ],
-  "defaultOpenGraphImage": null,
-  "defaultTwitterImage": null,
+  "defaultOpenGraphImage": {
+    "assetId": "seo.default-social-preview",
+    "isPlaceholder": true
+  },
+  "defaultTwitterImage": {
+    "assetId": "seo.default-social-preview",
+    "isPlaceholder": true
+  },
   "language": "en",
   "locale": "en_NG",
   "indexabilityDefault": false,

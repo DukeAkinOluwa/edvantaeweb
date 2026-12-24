@@ -2,12 +2,15 @@
   "documents": [
     {
       "id": "edvantae-company-profile",
-      "title": "Company profile",
-      "description": "Reference for the Edvantae Digital Hub Limited company profile document.",
-      "path": "public/documents/edvantae-company-profile.pdf",
+      "title": "Company profile placeholder",
+      "description": "Temporary placeholder only. Replace with an approved company profile PDF before publication.",
+      "assetReference": {
+        "assetId": "document.company-profile-placeholder",
+        "isPlaceholder": true
+      },
       "fileType": "application/pdf",
-      "downloadFilename": "edvantae-company-profile.pdf",
-      "availability": "unverified"
+      "downloadFilename": "placeholder-company-profile.pdf",
+      "availability": "placeholder"
     }
   ]
 }

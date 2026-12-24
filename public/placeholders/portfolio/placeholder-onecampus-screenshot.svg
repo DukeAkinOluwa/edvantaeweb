@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Temporary OneCampus screenshot placeholder</title>
+  <desc id="description">A neutral placeholder graphic, not a screenshot or representation of the OneCampus interface.</desc>
+  <rect width="1600" height="900" fill="#f3f7ff"/>
+  <rect x="115" y="105" width="1370" height="690" rx="28" fill="#fafbfd" stroke="#cbd6e8" stroke-width="3"/>
+  <rect x="115" y="105" width="1370" height="70" rx="28" fill="#eaf1ff"/>
+  <rect x="115" y="145" width="1370" height="30" fill="#eaf1ff"/>
+  <circle cx="165" cy="140" r="10" fill="#426ccb" fill-opacity=".5"/>
+  <circle cx="200" cy="140" r="10" fill="#426ccb" fill-opacity=".35"/>
+  <circle cx="235" cy="140" r="10" fill="#426ccb" fill-opacity=".2"/>
+  <text x="800" y="405" fill="#2a53be" font-family="Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="4" text-anchor="middle">TEMPORARY PLACEHOLDER</text>
+  <text x="800" y="470" fill="#17243b" font-family="Arial, sans-serif" font-size="48" font-weight="600" text-anchor="middle">OneCampus screenshot</text>
+  <text x="800" y="530" fill="#66738a" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Not product UI; replace with an approved capture</text>
+</svg>

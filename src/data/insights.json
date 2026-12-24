@@ -36,5 +36,9 @@
       "title": "Research and Perspectives"
     }
   ],
-  "articles": []
+  "articles": [],
+  "defaultCoverImage": {
+    "assetId": "insights.default-cover",
+    "isPlaceholder": true
+  }
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" role="img" aria-labelledby="title description">
+  <title id="title">Temporary mobile hero poster placeholder</title>
+  <desc id="description">An abstract blue poster graphic for mobile layouts, clearly labeled as a temporary placeholder.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10234a"/>
+      <stop offset="1" stop-color="#2a53be"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1600" fill="url(#bg)"/>
+  <circle cx="690" cy="400" r="300" fill="#fff" fill-opacity=".07"/>
+  <circle cx="160" cy="1280" r="340" fill="#426ccb" fill-opacity=".2"/>
+  <path d="M0 1110 240 900l155 125 195-270 310 250v595H0Z" fill="#fff" fill-opacity=".08"/>
+  <text x="450" y="695" fill="#fff" font-family="Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="3" text-anchor="middle">TEMPORARY PLACEHOLDER</text>
+  <text x="450" y="755" fill="#fff" font-family="Arial, sans-serif" font-size="42" font-weight="600" text-anchor="middle">Mobile hero poster</text>
+  <text x="450" y="813" fill="#fff" fill-opacity=".78" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">Replace with approved media</text>
+</svg>

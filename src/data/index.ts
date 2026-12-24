@@ -17,6 +17,7 @@ import type {
   InsightContent,
   Leader,
   LegalContent,
+  MediaAssetReference,
   NavigationContent,
   PortfolioProject,
   Service,
@@ -49,6 +50,7 @@ import servicesJson from "./services.json";
 import seoJson from "./seo.json";
 import socialsJson from "./socials.json";
 import valuesJson from "./values.json";
+import { getMediaAsset, media } from "./media";
 
 interface RawFormField {
   id: string;
@@ -95,7 +97,16 @@ export const forms: FormsContent = {
   careers: parseFormConfiguration(formsJson.careers),
   newsletter: parseFormConfiguration(formsJson.newsletter),
 };
-export const homepage: HomepageContent = homepageJson;
+export const homepage: HomepageContent = {
+  ...homepageJson,
+  hero: {
+    ...homepageJson.hero,
+    fallback: {
+      ...homepageJson.hero.fallback,
+      strategy: parseHeroFallbackStrategy(homepageJson.hero.fallback.strategy),
+    },
+  },
+};
 export const industries: readonly Industry[] = industriesJson;
 export const insights: InsightContent = insightsJson;
 export const leadership: readonly Leader[] = leadershipJson;
@@ -108,6 +119,7 @@ export const legal: LegalContent = {
     ),
   },
 };
+export { getMediaAsset, media };
 export const navigation: NavigationContent = {
   ...navigationJson,
   footer: {
@@ -175,6 +187,59 @@ assertUniqueIdentifiers("insight category", insights.categories);
 assertUniqueIdentifiers("insight article", insights.articles);
 assertUniqueIdentifiers("social link", socials.links);
 assertUniqueIdentifiers("download document", downloads.documents);
+assertUniqueIdentifiers("media asset", media.assets);
+
+assertMediaReferences("homepage hero", [
+  homepage.hero.videoAsset,
+  homepage.hero.posterImage,
+  homepage.hero.mobileVideoAsset,
+  homepage.hero.mobilePosterImage,
+  homepage.hero.fallback.image,
+  homepage.hero.fallback.reducedMotionImage,
+]);
+assertMediaReferences(
+  "service image",
+  services.map((service) => service.imageReference),
+);
+assertMediaReferences(
+  "industry imagery",
+  industries.flatMap((industry) => industry.imageryReferences),
+);
+assertMediaReferences(
+  "leadership portrait",
+  leadership.map((leader) => leader.portraitReference),
+);
+assertMediaReferences(
+  "portfolio image",
+  portfolio.flatMap((project) => [
+    ...project.imageReferences,
+    ...project.screenshotReferences,
+  ]),
+);
+assertMediaReferences("insights default cover", [insights.defaultCoverImage]);
+assertMediaReferences(
+  "insight cover",
+  insights.articles.map((article) => article.coverImage),
+);
+assertMediaReferences(
+  "company profile download",
+  downloads.documents.map((document) => document.assetReference),
+);
+assertMediaReferences("default social image", [
+  seo.defaultOpenGraphImage,
+  seo.defaultTwitterImage,
+]);
+assertMediaReferences(
+  "page social image",
+  Object.values(seo.pages).map((page) => page.socialImage),
+);
+assertMediaReferences(
+  "approach visual",
+  approach.stages.flatMap((stage) => [
+    stage.visualReference,
+    stage.iconReference,
+  ]),
+);
 
 for (const form of Object.values(forms)) {
   assertUniqueIdentifiers(`form ${form.id} field`, form.fields);
@@ -276,6 +341,7 @@ export const content = {
   insights,
   leadership,
   legal,
+  media,
   navigation,
   portfolio,
   services,
@@ -289,6 +355,16 @@ function parseFormConfiguration(raw: RawFormConfiguration): FormConfiguration {
     ...raw,
     fields: raw.fields.map(parseFormField),
   };
+}
+
+function parseHeroFallbackStrategy(
+  value: string,
+): HomepageContent["hero"]["fallback"]["strategy"] {
+  if (value === "css-animated-svg-placeholder" || value === "static-image") {
+    return value;
+  }
+
+  throw new Error(`Unsupported homepage hero fallback strategy: ${value}`);
 }
 
 function parseFormField(raw: RawFormField): FormField {
@@ -427,6 +503,17 @@ function assertReference(
     throw new Error(
       `Invalid ${relationship} reference: expected ${expectedReference}, received ${actualReference}`,
     );
+  }
+}
+
+function assertMediaReferences(
+  context: string,
+  references: readonly (MediaAssetReference | null)[],
+): void {
+  for (const reference of references) {
+    if (reference) {
+      getMediaAsset(reference, context);
+    }
   }
 }
 

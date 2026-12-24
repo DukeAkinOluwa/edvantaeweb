@@ -8,8 +8,22 @@
     "category": "Institutional technology",
     "projectType": "digital-product",
     "clientName": null,
-    "imageReferences": [],
-    "screenshotReferences": [],
+    "imageReferences": [
+      {
+        "assetId": "portfolio.onecampus.cover",
+        "isPlaceholder": true
+      }
+    ],
+    "screenshotReferences": [
+      {
+        "assetId": "portfolio.onecampus.screenshot-1",
+        "isPlaceholder": true
+      },
+      {
+        "assetId": "portfolio.onecampus.screenshot-2",
+        "isPlaceholder": true
+      }
+    ],
     "capabilities": [
       "Institutional digital platform",
       "Academic engagement",
