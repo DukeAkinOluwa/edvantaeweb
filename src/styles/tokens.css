@@ -29,6 +29,10 @@
   --interactive-subtle-hover: var(--brand-pale);
   --interactive-disabled: #aab7ce;
 
+  --status-error: #b42318;
+  --surface-error: #fef3f2;
+  --border-error: #fecdca;
+
   --gradient-brand: linear-gradient(
     125deg,
     var(--brand-navy) 0%,
@@ -144,6 +148,9 @@
   --color-interactive-primary-active: var(--interactive-primary-active);
   --color-interactive-subtle-hover: var(--interactive-subtle-hover);
   --color-interactive-disabled: var(--interactive-disabled);
+  --color-status-error: var(--status-error);
+  --color-surface-error: var(--surface-error);
+  --color-border-error: var(--border-error);
 
   --font-sans: var(--typeface-body);
   --font-heading: var(--typeface-heading);

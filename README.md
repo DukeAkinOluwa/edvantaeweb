@@ -25,6 +25,14 @@ Design tokens live in `src/styles/tokens.css`. Semantic colour, typography, spac
 
 The shared scale uses 40rem, 48rem, 64rem, 80rem and 96rem breakpoints, with fluid page gutters, section spacing and heading sizes between them. Global focus-visible styles and reduced-motion overrides are in `src/app/globals.css`. Keep future page compositions editorial and responsive; the tokens do not prescribe a card-based layout or require decorative effects.
 
+## Foundational components
+
+- `src/components/ui/` exports buttons, text/icon links, section headings, containers, sections, breadcrumbs, dividers, media frames, and a native `<details>` accordion. Buttons use `primary`/`secondary` variants and `small`/`medium`/`large` sizes; containers and sections expose width, spacing, and surface variants. Media frames support optimized images and user-controlled video with optional caption tracks.
+- `src/components/forms/` exports labelled input, textarea, select, checkbox, and radio controls. Each field associates its label, hint, and error with the native control and accepts native input props; select and radio choices are typed option arrays.
+- `src/components/feedback/` exports loading, empty, and error states. Actions are caller-provided content so the states do not assume a submission or retry integration.
+
+Import from the relevant directory barrel (for example, `@/components/ui` or `@/components/forms`). These are reusable primitives only; page layouts and section compositions remain the responsibility of route-specific code.
+
 ## Source structure
 
 - `src/app/` contains App Router conventions. Public corporate routes live in `src/app/(website)/`; the route group does not add a URL segment. The root layout owns document metadata, fonts, and global styles.
