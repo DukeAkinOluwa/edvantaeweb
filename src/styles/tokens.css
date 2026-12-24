@@ -1,0 +1,12 @@
+:root {
+  --background: #fafbfd;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: #2a53be;
+  --color-brand-surface: #fafbfd;
+  --font-sans: var(--font-geist-sans);
+}

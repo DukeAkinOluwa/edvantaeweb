@@ -1,0 +1,47 @@
+{
+  "name": "Edvantae Digital Hub Limited",
+  "tagline": "Empowering Collaborative Success",
+  "registrationNumber": "RC 8887277",
+  "description": "An integrated technology partner offering digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
+  "products": [
+    {
+      "slug": "onecampus",
+      "name": "OneCampus",
+      "url": "https://onecampus.edvantae.com"
+    }
+  ],
+  "audiences": [
+    {
+      "slug": "businesses",
+      "name": "Businesses"
+    },
+    {
+      "slug": "startups",
+      "name": "Startups"
+    },
+    {
+      "slug": "educational-institutions",
+      "name": "Educational institutions"
+    },
+    {
+      "slug": "government-agencies",
+      "name": "Government agencies"
+    },
+    {
+      "slug": "public-institutions",
+      "name": "Public institutions"
+    },
+    {
+      "slug": "associations",
+      "name": "Associations"
+    },
+    {
+      "slug": "ngos",
+      "name": "NGOs"
+    },
+    {
+      "slug": "individuals",
+      "name": "Individuals"
+    }
+  ]
+}

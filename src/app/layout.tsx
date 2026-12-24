@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -9,8 +10,11 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Edvantae",
-  description: "Corporate website.",
+  title: {
+    default: siteConfig.title,
+    template: siteConfig.titleTemplate,
+  },
+  description: siteConfig.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

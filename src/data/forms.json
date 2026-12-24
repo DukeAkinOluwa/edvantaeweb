@@ -1,0 +1,34 @@
+{
+  "contact": {
+    "title": "Contact Edvantae",
+    "submitLabel": "Send enquiry",
+    "recipientPurpose": "general",
+    "deliveryConfigured": false,
+    "fields": [
+      {
+        "name": "fullName",
+        "label": "Full name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": "Email address",
+        "type": "email",
+        "required": true
+      },
+      {
+        "name": "telephone",
+        "label": "Telephone number",
+        "type": "tel",
+        "required": false
+      },
+      {
+        "name": "message",
+        "label": "How can we help?",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  }
+}

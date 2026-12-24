@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "Integrated technology partner",
+    "title": "Empowering Collaborative Success",
+    "summary": "An integrated technology partner offering digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
+    "primaryAction": {
+      "label": "Explore services",
+      "href": "/services"
+    },
+    "secondaryAction": {
+      "label": "Contact us",
+      "href": "/contact"
+    }
+  },
+  "featuredServiceSlugs": [
+    "digital-products-software-development",
+    "technology-solutions-systems-integration",
+    "it-consultancy-technical-services"
+  ],
+  "audienceSlugs": [
+    "businesses",
+    "startups",
+    "educational-institutions",
+    "government-agencies",
+    "public-institutions",
+    "associations",
+    "ngos",
+    "individuals"
+  ]
+}
