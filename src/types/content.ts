@@ -574,7 +574,7 @@ export interface InsightArticle {
   title: string;
   slug: string;
   excerpt: string;
-  content: string | null;
+  content: InsightArticleBlock[] | null;
   categoryId: string;
   author: string | null;
   publicationDate: string | null;
@@ -582,12 +582,67 @@ export interface InsightArticle {
   coverImage: MediaAssetReference | null;
   coverImageAlt: string | null;
   estimatedReadingTimeMinutes: number | null;
+  featured: boolean;
+  displayOrder: number;
   tags: string[];
   relatedArticleIds: string[];
   seo: SeoPageMetadata;
 }
 
+export type InsightArticleBlock =
+  | Readonly<{ id: string; type: "paragraph"; text: string }>
+  | Readonly<{ id: string; type: "heading"; level: 2 | 3; text: string }>
+  | Readonly<{
+      id: string;
+      type: "list";
+      ordered: boolean;
+      items: string[];
+    }>
+  | Readonly<{
+      id: string;
+      type: "quote";
+      text: string;
+      attribution: string | null;
+    }>;
+
+export interface InsightsPageContent {
+  eyebrow: string;
+  heading: string;
+  introduction: string;
+  labels: {
+    breadcrumbHome: string;
+    breadcrumbInsights: string;
+    breadcrumbCurrent: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    categoryNavigation: string;
+    allCategories: string;
+    articlesHeading: string;
+    showing: string;
+    articleSingular: string;
+    articlePlural: string;
+    featured: string;
+    published: string;
+    updated: string;
+    readingTimeSuffix: string;
+    emptyArticles: string;
+    emptySearch: string;
+    placeholderDisclosure: string;
+    articleBodyUnavailable: string;
+    shareHeading: string;
+    shareLinkedIn: string;
+    shareX: string;
+    copyLink: string;
+    linkCopied: string;
+    copyFailed: string;
+    relatedHeading: string;
+    backToInsights: string;
+    category: string;
+  };
+}
+
 export interface InsightContent {
+  page: InsightsPageContent;
   categories: InsightCategory[];
   articles: InsightArticle[];
   defaultCoverImage: MediaAssetReference;
@@ -604,13 +659,47 @@ export interface CareerOpening {
   location: string | null;
   applicationInstructions: string | null;
   applicationDeadline: string | null;
+  seo: SeoPageMetadata;
 }
 
 export interface CareersContent {
   introduction: string;
   valueSlugs: string[];
+  workingPrincipleSlugs: string[];
   vacancies: CareerOpening[];
   noCurrentVacanciesMessage: string;
+  page: {
+    eyebrow: string;
+    heading: string;
+    valuesHeading: string;
+    principlesHeading: string;
+    principlesIntroduction: string;
+    vacanciesHeading: string;
+    vacancyLinkLabel: string;
+    noVacanciesHeading: string;
+    opportunityDetailsHeading: string;
+    employmentTypeLabel: string;
+    locationLabel: string;
+    applicationDeadlineLabel: string;
+    responsibilitiesLabel: string;
+    requirementsLabel: string;
+    applicationInstructionsLabel: string;
+    positionPlaceholder: string;
+    positionRequiredMessage: string;
+    applicationFormHeading: string;
+    applicationUnavailableMessage: string;
+    expressionOfInterestHeading: string;
+    expressionOfInterestUnavailableMessage: string;
+    formUnavailableMessage: string;
+    fileValidationNote: string;
+    selectedFileLabel: string;
+    submitSuccessMessage: string;
+    submitErrorMessage: string;
+    fileTypeError: string;
+    fileSizeError: string;
+    privacyLinkLabel: string;
+    submittingLabel: string;
+  };
   expressionOfInterest: {
     enabled: boolean;
     formId: string | null;

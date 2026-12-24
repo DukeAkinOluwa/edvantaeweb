@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { portfolio, seo, services } from "@/data";
+import { siteConfig } from "@/config/site";
+import { careers, insights, portfolio, seo, services } from "@/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.SITE_URL;
+  const siteUrl = siteConfig.metadataBase;
 
   if (!siteUrl) {
     return [];
@@ -14,8 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     seo.pages.leadership,
     seo.pages.industries,
     seo.pages.portfolio,
+    seo.pages.insights,
+    seo.pages.careers,
     ...services.map((service) => service.seo),
     ...portfolio.map((project) => project.seo),
+    ...insights.articles.map((article) => article.seo),
+    ...careers.vacancies.map((opening) => opening.seo),
   ].flatMap((page) => {
     if (!page.indexable || !page.canonicalPath) {
       return [];

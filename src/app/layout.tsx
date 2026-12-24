@@ -30,6 +30,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteConfig.metadataBase,
   title: {
     default: siteConfig.title,
     template: siteConfig.titleTemplate,

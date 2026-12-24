@@ -1,0 +1,345 @@
+.hero {
+  background:
+    var(--lighting-white),
+    var(--surface-secondary);
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  align-items: end;
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  max-width: 16ch;
+  font-size: var(--type-page-heading);
+  line-height: var(--leading-heading);
+}
+
+.heroIntroduction {
+  max-width: 39rem;
+  color: var(--text-secondary);
+  font-size: var(--type-body-large);
+}
+
+.valuesSection,
+.vacanciesSection {
+  background:
+    var(--lighting-blue),
+    var(--surface-tertiary);
+}
+
+.editorialGrid {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.sectionTitle {
+  max-width: 16ch;
+  font-size: var(--type-section-heading);
+  line-height: var(--leading-heading);
+}
+
+.valuesList,
+.vacancyList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.valuesList li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.listNumber {
+  padding-top: 0.2rem;
+  color: var(--brand-primary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-semibold);
+}
+
+.valuesList h3,
+.principlesList h3,
+.vacancyRow h3,
+.emptyVacancies h3 {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: var(--leading-subheading);
+}
+
+.valuesList li p,
+.principlesList li p,
+.vacancyCopy > p,
+.emptyVacancies p,
+.principlesHeader > p {
+  max-width: 45rem;
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.principlesHeader {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.65fr) minmax(0, 1.35fr);
+  align-items: end;
+  gap: clamp(2rem, 7vw, 7rem);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.principlesHeader > p {
+  max-width: 41rem;
+  margin-top: 0;
+}
+
+.principlesList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.principlesList li {
+  position: relative;
+  min-width: 0;
+  padding: 1.5rem 1.25rem 0 0;
+}
+
+.principlesList li::before {
+  position: absolute;
+  top: -1px;
+  right: 1rem;
+  left: 0;
+  height: 2px;
+  background: var(--brand-primary);
+  content: "";
+}
+
+.principlesList li > div {
+  margin-top: 1.25rem;
+}
+
+.vacancyList {
+  padding: 0;
+}
+
+.vacancyList > li {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.vacancyRow {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.vacancyCopy {
+  min-width: 0;
+}
+
+.vacancyFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+}
+
+.vacancyLink {
+  white-space: nowrap;
+}
+
+.emptyVacancies {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-left: 3px solid var(--brand-primary);
+  background: rgb(255 255 255 / 62%);
+}
+
+.expressionInstructions {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.vacancyLink:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.applicationForm {
+  max-width: 52rem;
+}
+
+.formUnavailable {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--brand-primary);
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+}
+
+.formFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.fullWidth,
+.fileField,
+.privacyField {
+  grid-column: 1 / -1;
+}
+
+.fileField {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fileInput {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.fileInput:focus-visible,
+.submitButton:focus-visible,
+.privacyField a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.selectedFile {
+  color: var(--text-primary);
+  font-size: var(--type-supporting);
+}
+
+.privacyField a {
+  color: var(--interactive-primary);
+  text-underline-offset: 0.2em;
+}
+
+.submitButton {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--radius-control);
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--type-button);
+  font-weight: var(--weight-semibold);
+}
+
+.submitButton:hover:not(:disabled) {
+  border-color: var(--brand-dark-blue);
+  background: var(--brand-dark-blue);
+}
+
+.submitButton:disabled {
+  border-color: var(--border-default);
+  background: var(--surface-tertiary);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.formSuccess,
+.formError {
+  margin-top: 1rem;
+  font-size: var(--type-supporting);
+}
+
+.formSuccess {
+  color: var(--interactive-primary);
+}
+
+.formError {
+  color: var(--status-error);
+}
+
+@media (max-width: 64rem) {
+  .heroGrid,
+  .editorialGrid,
+  .principlesHeader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .principlesList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .principlesList {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+  }
+
+  .principlesList li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--border-default);
+  }
+
+  .principlesList li::before {
+    display: none;
+  }
+
+  .principlesList li > div {
+    margin-top: 0;
+  }
+
+  .vacancyRow {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .vacancyLink {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .formFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fullWidth,
+  .fileField,
+  .privacyField {
+    grid-column: 1;
+  }
+}

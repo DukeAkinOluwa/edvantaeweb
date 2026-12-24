@@ -1,0 +1,123 @@
+.hero {
+  background:
+    var(--lighting-white),
+    var(--surface-secondary);
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.heroCopy {
+  max-width: 65rem;
+}
+
+.eyebrow {
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 17ch;
+  margin-top: 0.75rem;
+  font-size: var(--type-page-heading);
+  line-height: var(--leading-heading);
+}
+
+.description {
+  max-width: 48rem;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: var(--type-body-large);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-top: 2rem;
+}
+
+.facts div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.facts dt {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+.facts dd {
+  color: var(--text-primary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-medium);
+}
+
+.detailSection {
+  background:
+    var(--lighting-blue),
+    var(--surface-tertiary);
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.sectionTitle {
+  max-width: 17ch;
+  font-size: var(--type-section-heading);
+  line-height: var(--leading-heading);
+}
+
+.instructions {
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.instructions h3,
+.vacancyList h3 {
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-size: var(--type-subheading);
+}
+
+.vacancyList {
+  margin-top: 2.25rem;
+}
+
+.vacancyList ul {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.backLink {
+  align-self: start;
+  justify-self: start;
+  min-height: 2.75rem;
+}
+
+.applicationSection {
+  background:
+    var(--lighting-blue),
+    var(--surface-secondary);
+}
+
+.backLink:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 64rem) {
+  .detailLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,4 +1,39 @@
 {
+  "page": {
+    "eyebrow": "Insights & publications",
+    "heading": "Ideas about technology, in context.",
+    "introduction": "Explore perspectives on technology, software, institutional systems and digital change. Articles will appear here when published.",
+    "labels": {
+      "breadcrumbHome": "Home",
+      "breadcrumbInsights": "Insights",
+      "breadcrumbCurrent": "Article",
+      "searchLabel": "Search articles",
+      "searchPlaceholder": "Search by title, topic or author",
+      "categoryNavigation": "Browse by category",
+      "allCategories": "All topics",
+      "articlesHeading": "Explore publications",
+      "showing": "Showing",
+      "articleSingular": "article",
+      "articlePlural": "articles",
+      "featured": "Featured",
+      "published": "Published",
+      "updated": "Updated",
+      "readingTimeSuffix": "min read",
+      "emptyArticles": "There are no published articles yet.",
+      "emptySearch": "No articles match those search terms.",
+      "placeholderDisclosure": "Cover image placeholder",
+      "articleBodyUnavailable": "The full article text is not available yet.",
+      "shareHeading": "Share this article",
+      "shareLinkedIn": "Share on LinkedIn",
+      "shareX": "Share on X",
+      "copyLink": "Copy article link",
+      "linkCopied": "Article link copied.",
+      "copyFailed": "Unable to copy the link. You can copy the page address from your browser.",
+      "relatedHeading": "Related articles",
+      "backToInsights": "All insights",
+      "category": "Category"
+    }
+  },
   "categories": [
     {
       "id": "technology-insights",

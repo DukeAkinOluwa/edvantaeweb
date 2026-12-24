@@ -224,6 +224,16 @@
         "required": false,
         "validation": [],
         "conditionalVisibility": null
+      },
+      {
+        "id": "privacyAcknowledgement",
+        "label": "Privacy acknowledgement",
+        "type": "checkbox",
+        "placeholder": null,
+        "required": true,
+        "validation": [],
+        "conditionalVisibility": null,
+        "consentText": "I acknowledge the privacy information provided with this application."
       }
     ]
   },

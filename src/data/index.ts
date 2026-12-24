@@ -33,6 +33,7 @@ import type {
   ServicesCatalogContent,
   ServicesOverviewContent,
   SeoContent,
+  SeoPageMetadata,
   SocialContent,
 } from "@/types/content";
 import {
@@ -206,6 +207,11 @@ assertKnownIds("footer navigation item", navigation.footer.itemIds, [
 ]);
 assertKnownIds("contact social link", contact.socialLinkIds, socials.links);
 assertKnownSlugs("career value", careers.valueSlugs, values);
+assertKnownSlugs(
+  "career working principle",
+  careers.workingPrincipleSlugs,
+  approach.stages,
+);
 assertKnownIds("homepage form", [homepage.sections.newsletter.formId], Object.values(forms));
 assertKnownIds(
   "career expression-of-interest form",
@@ -243,14 +249,31 @@ assertUniqueIdentifiers("industry", industries);
 assertUniqueIdentifiers("core value", values);
 assertUniqueIdentifiers("portfolio project", portfolio);
 assertUniqueValues("portfolio slug", portfolio.map((project) => project.slug));
+assertUniqueIdentifiers("career opening", careers.vacancies);
+assertUniqueValues(
+  "career vacancy slug",
+  careers.vacancies.map((opening) => opening.slug),
+);
 assertUniqueIdentifiers("FAQ category", faqs.categories);
 assertUniqueIdentifiers("FAQ entry", faqs.entries);
+assertUniqueValues(
+  "insight category slug",
+  insights.categories.map((category) => category.slug),
+);
+assertUniqueValues(
+  "insight article slug",
+  insights.articles.map((article) => article.slug),
+);
 assertUniqueIdentifiers("leader", leadership);
 assertUniqueIdentifiers("insight category", insights.categories);
 assertUniqueIdentifiers("insight article", insights.articles);
 assertUniqueIdentifiers("social link", socials.links);
 assertUniqueIdentifiers("download document", downloads.documents);
 assertUniqueIdentifiers("media asset", media.assets);
+assertSeoMetadata("insights page", seo.pages.insights);
+assertCanonicalPath("insights page", seo.pages.insights, "/insights");
+assertSeoMetadata("careers page", seo.pages.careers);
+assertCanonicalPath("careers page", seo.pages.careers, "/careers");
 
 assertMediaReferences("homepage hero", [
   homepage.hero.videoAsset,
@@ -282,7 +305,14 @@ assertMediaReferences(
 assertMediaReferences("insights default cover", [insights.defaultCoverImage]);
 assertMediaReferences(
   "insight cover",
-  insights.articles.map((article) => article.coverImage),
+  insights.articles.flatMap((article) => [
+    article.coverImage,
+    article.seo.socialImage,
+  ]),
+);
+assertMediaReferences(
+  "career vacancy social image",
+  careers.vacancies.map((opening) => opening.seo.socialImage),
 );
 assertMediaReferences(
   "company profile download",
@@ -307,6 +337,8 @@ assertMediaReferences(
 for (const form of Object.values(forms)) {
   assertUniqueIdentifiers(`form ${form.id} field`, form.fields);
 }
+
+assertCareerFormConfiguration();
 
 for (const industry of industries) {
   assertKnownSlugs(`industry ${industry.slug} audience`, industry.audienceSlugs, company.audiences);
@@ -356,11 +388,57 @@ for (const faq of faqs.entries) {
 }
 
 for (const article of insights.articles) {
-  assertKnownIds(`insight ${article.id} category`, [article.categoryId], insights.categories);
+  assertKnownIds(
+    `insight ${article.id} category`,
+    [article.categoryId],
+    insights.categories,
+  );
   assertKnownIds(
     `insight ${article.id} related article`,
     article.relatedArticleIds,
     insights.articles,
+  );
+  assertSeoMetadata(`insight article ${article.slug}`, article.seo);
+  assertCanonicalPath(
+    `insight article ${article.slug}`,
+    article.seo,
+    `/insights/${article.slug}`,
+  );
+  assertIsoDate(
+    `insight article ${article.slug} publication date`,
+    article.publicationDate,
+  );
+  assertIsoDate(
+    `insight article ${article.slug} updated date`,
+    article.updatedDate,
+  );
+  if (
+    article.estimatedReadingTimeMinutes !== null &&
+    (!Number.isInteger(article.estimatedReadingTimeMinutes) ||
+      article.estimatedReadingTimeMinutes < 1)
+  ) {
+    throw new Error(
+      `Invalid estimated reading time for insight article "${article.slug}".`,
+    );
+  }
+  if (article.content) {
+    assertUniqueIdentifiers(
+      `insight article ${article.slug} content block`,
+      article.content,
+    );
+  }
+}
+
+for (const vacancy of careers.vacancies) {
+  assertSeoMetadata(`career vacancy ${vacancy.slug}`, vacancy.seo);
+  assertCanonicalPath(
+    `career vacancy ${vacancy.slug}`,
+    vacancy.seo,
+    `/careers/${vacancy.slug}`,
+  );
+  assertIsoDate(
+    `career vacancy ${vacancy.slug} application deadline`,
+    vacancy.applicationDeadline,
   );
 }
 
@@ -391,10 +469,6 @@ for (const industry of industries) {
 
 for (const project of portfolio) {
   assertSeoMetadata(`portfolio project ${project.slug}`, project.seo);
-}
-
-for (const article of insights.articles) {
-  assertSeoMetadata(`insight article ${article.slug}`, article.seo);
 }
 
 assertHomepageOrder();
@@ -610,6 +684,74 @@ function assertSeoMetadata(
 ): void {
   if (!metadata.title.trim() || !metadata.description?.trim()) {
     throw new Error(`Missing SEO title or description for ${entry}.`);
+  }
+}
+
+function assertCanonicalPath(
+  entry: string,
+  metadata: SeoPageMetadata,
+  expectedPath: string,
+): void {
+  if (metadata.canonicalPath !== expectedPath) {
+    throw new Error(
+      `Invalid canonical path for ${entry}: expected ${expectedPath}.`,
+    );
+  }
+}
+
+function assertIsoDate(entry: string, value: string | null): void {
+  if (value === null) {
+    return;
+  }
+
+  const timestamp = Date.parse(`${value}T00:00:00.000Z`);
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+    !Number.isFinite(timestamp) ||
+    new Date(timestamp).toISOString().slice(0, 10) !== value
+  ) {
+    throw new Error(`Invalid ISO date for ${entry}: ${value}.`);
+  }
+}
+
+function assertCareerFormConfiguration(): void {
+  const privacyAcknowledgement = forms.careers.fields.find(
+    (field) => field.id === "privacyAcknowledgement",
+  );
+
+  if (!privacyAcknowledgement || privacyAcknowledgement.type !== "checkbox") {
+    throw new Error(
+      "The careers form requires a privacy acknowledgement checkbox.",
+    );
+  }
+
+  if (
+    careers.expressionOfInterest.enabled &&
+    !careers.expressionOfInterest.formId
+  ) {
+    throw new Error(
+      "An enabled careers expression of interest requires a configured form.",
+    );
+  }
+
+  if (
+    careers.cvUpload.enabled &&
+    (careers.cvUpload.acceptedFileTypes.length === 0 ||
+      (careers.cvUpload.maximumFileSizeBytes !== null &&
+        careers.cvUpload.maximumFileSizeBytes <= 0))
+  ) {
+    throw new Error(
+      "Enabled CV uploads require accepted file types and a positive size limit or no limit.",
+    );
+  }
+
+  if (
+    forms.careers.deliveryConfigured &&
+    (!forms.careers.endpoint || !forms.careers.privacyReference)
+  ) {
+    throw new Error(
+      "Careers delivery requires an endpoint and a privacy reference.",
+    );
   }
 }
 
