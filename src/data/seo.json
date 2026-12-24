@@ -1,5 +1,112 @@
 {
-  "defaultTitle": "Edvantae Digital Hub Limited",
+  "siteNameReference": "company.name",
+  "canonicalDomain": null,
+  "defaultTitle": "Empowering Collaborative Success | Edvantae",
   "titleTemplate": "%s | Edvantae",
-  "description": "Edvantae Digital Hub Limited is an integrated technology partner for practical digital products, connected systems and dependable IT expertise."
+  "defaultDescription": "An integrated technology partner offering digital product and software development, technology solutions, systems integration, IT consultancy and technical services.",
+  "defaultKeywords": [
+    "IT companies in Nigeria",
+    "software development companies in Nigeria",
+    "software development Lagos",
+    "IT consultancy Nigeria",
+    "technology solutions Nigeria",
+    "custom software development",
+    "web and mobile applications",
+    "systems integration",
+    "digital transformation",
+    "institutional technology",
+    "educational technology"
+  ],
+  "defaultOpenGraphImage": null,
+  "defaultTwitterImage": null,
+  "language": "en",
+  "locale": "en_NG",
+  "indexabilityDefault": false,
+  "organization": {
+    "type": "Organization",
+    "companyReference": "company",
+    "contactReference": "contact"
+  },
+  "pages": {
+    "homepage": {
+      "title": "Empowering Collaborative Success | Edvantae",
+      "description": "Edvantae Digital Hub Limited brings digital products, technology solutions and dependable technical expertise together as an integrated technology partner.",
+      "canonicalPath": "/",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "about": {
+      "title": "About Edvantae Digital Hub Limited",
+      "description": "Learn about Edvantae's mission, vision, values, audiences and integrated technology capabilities.",
+      "canonicalPath": "/about",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "services": {
+      "title": "Technology Services | Edvantae",
+      "description": "Explore Edvantae's digital product and software development, technology solutions and systems integration, and IT consultancy services.",
+      "canonicalPath": "/services",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "industries": {
+      "title": "Industries and Audiences | Edvantae",
+      "description": "Explore technology services for educational institutions, businesses, startups, public institutions, associations, NGOs and individuals.",
+      "canonicalPath": "/industries",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "leadership": {
+      "title": "Leadership | Edvantae",
+      "description": "Meet the leadership of Edvantae Digital Hub Limited.",
+      "canonicalPath": "/about/leadership",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "portfolio": {
+      "title": "Portfolio | Edvantae",
+      "description": "Explore products and technology work presented by Edvantae Digital Hub Limited.",
+      "canonicalPath": "/portfolio",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "insights": {
+      "title": "Insights | Edvantae",
+      "description": "Explore technology insights and perspectives published by Edvantae when available.",
+      "canonicalPath": "/insights",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "careers": {
+      "title": "Careers | Edvantae",
+      "description": "Learn about the values that guide Edvantae's work and check for currently listed career opportunities.",
+      "canonicalPath": "/careers",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "contact": {
+      "title": "Contact Edvantae",
+      "description": "Contact Edvantae Digital Hub Limited about technology solutions, software development, consultancy and technical services.",
+      "canonicalPath": "/contact",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    },
+    "privacyPolicy": {
+      "title": "Privacy Policy | Edvantae",
+      "description": null,
+      "canonicalPath": "/privacy",
+      "socialImage": null,
+      "indexable": false,
+      "structuredData": null
+    }
+  }
 }

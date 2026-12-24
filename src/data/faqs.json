@@ -1,14 +1,147 @@
-[
-  {
-    "question": "What does Edvantae Digital Hub Limited do?",
-    "answer": "Edvantae brings digital product and software development, technology solutions and systems integration, and IT consultancy and technical services together as an integrated technology partner."
-  },
-  {
-    "question": "What is OneCampus?",
-    "answer": "OneCampus is one of Edvantae Digital Hub Limited's products."
-  },
-  {
-    "question": "How does Edvantae approach technology work?",
-    "answer": "Edvantae's mission focuses on practical technology solutions, dependable technical expertise and collaboration with organisations and individuals."
-  }
-]
+{
+  "categories": [
+    {
+      "id": "company-general",
+      "title": "Company and General Enquiries",
+      "displayOrder": 1
+    },
+    {
+      "id": "software-development",
+      "title": "Software Development",
+      "displayOrder": 2
+    },
+    {
+      "id": "technology-solutions",
+      "title": "Technology Solutions",
+      "displayOrder": 3
+    },
+    {
+      "id": "systems-integration",
+      "title": "Systems Integration",
+      "displayOrder": 4
+    },
+    {
+      "id": "education-institutional",
+      "title": "Education and Institutional Solutions",
+      "displayOrder": 5
+    },
+    {
+      "id": "startups-businesses",
+      "title": "Startups and Businesses",
+      "displayOrder": 6
+    },
+    {
+      "id": "it-consultancy",
+      "title": "IT Consultancy",
+      "displayOrder": 7
+    },
+    {
+      "id": "project-engagement",
+      "title": "Project Engagement",
+      "displayOrder": 8
+    },
+    {
+      "id": "support-technical-services",
+      "title": "Support and Technical Services",
+      "displayOrder": 9
+    }
+  ],
+  "entries": [
+    {
+      "id": "what-does-edvantae-do",
+      "question": "What does Edvantae Digital Hub Limited do?",
+      "answer": "Edvantae is an integrated technology partner offering digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
+      "categoryId": "company-general",
+      "displayOrder": 1,
+      "relatedServiceSlug": null
+    },
+    {
+      "id": "software-development-scope",
+      "question": "What software development services does Edvantae offer?",
+      "answer": "The service scope includes custom software, web and mobile applications, digital platforms, product design and development, relevant user experience and interface design, and software maintenance and improvement.",
+      "categoryId": "software-development",
+      "displayOrder": 1,
+      "relatedServiceSlug": "digital-products-software-development"
+    },
+    {
+      "id": "software-development-process",
+      "question": "How does Edvantae approach software development?",
+      "answer": "Edvantae's intended delivery approach is to understand needs, strategise, develop, implement and improve. The approach describes how the company frames its work and does not promise specific outcomes or timelines.",
+      "categoryId": "software-development",
+      "displayOrder": 2,
+      "relatedServiceSlug": "digital-products-software-development"
+    },
+    {
+      "id": "technology-solutions-scope",
+      "question": "What technology solutions can Edvantae support?",
+      "answer": "The stated scope includes digital transformation solutions, institutional technology, workflow automation, technology and infrastructure implementation, custom technology solutions, and connecting or improving existing systems.",
+      "categoryId": "technology-solutions",
+      "displayOrder": 1,
+      "relatedServiceSlug": "technology-solutions-systems-integration"
+    },
+    {
+      "id": "systems-integration-scope",
+      "question": "Does Edvantae provide systems integration?",
+      "answer": "Yes. Systems integration is one of Edvantae's stated service offerings and may include work to connect or improve existing technology systems.",
+      "categoryId": "systems-integration",
+      "displayOrder": 1,
+      "relatedServiceSlug": "technology-solutions-systems-integration"
+    },
+    {
+      "id": "onecampus-education",
+      "question": "What is OneCampus?",
+      "answer": "OneCampus is an Edvantae-developed institutional digital platform supporting academic engagement, communication and institutional operations. It is one of Edvantae's products.",
+      "categoryId": "education-institutional",
+      "displayOrder": 1,
+      "relatedServiceSlug": null
+    },
+    {
+      "id": "education-technology-needs",
+      "question": "Does Edvantae work with educational institutions?",
+      "answer": "Educational institutions are among Edvantae's stated target audiences. The company's services include institutional technology solutions and software and platform development.",
+      "categoryId": "education-institutional",
+      "displayOrder": 2,
+      "relatedServiceSlug": "technology-solutions-systems-integration"
+    },
+    {
+      "id": "business-startup-audiences",
+      "question": "Does Edvantae work with businesses and startups?",
+      "answer": "Businesses and startups are among Edvantae's stated target audiences. They can enquire about the company's software, technology solutions, systems integration and consultancy services.",
+      "categoryId": "startups-businesses",
+      "displayOrder": 1,
+      "relatedServiceSlug": null
+    },
+    {
+      "id": "it-consultancy-scope",
+      "question": "What is included in Edvantae's IT consultancy and technical services?",
+      "answer": "The stated scope includes IT consultancy, technology assessments, technical support, technology adoption and implementation guidance, capacity building, technology training, IT strategy and advisory, and technical services for organisations and businesses.",
+      "categoryId": "it-consultancy",
+      "displayOrder": 1,
+      "relatedServiceSlug": "it-consultancy-technical-services"
+    },
+    {
+      "id": "project-engagement-steps",
+      "question": "How can I discuss a project with Edvantae?",
+      "answer": "Contact the team with your organisation or individual context, technology needs and intended outcomes. Edvantae's intended approach is to understand, strategise, develop, implement and improve; activities and scope depend on the enquiry.",
+      "categoryId": "project-engagement",
+      "displayOrder": 1,
+      "relatedServiceSlug": null
+    },
+    {
+      "id": "pricing-and-timelines",
+      "question": "Where can I find project pricing or delivery timelines?",
+      "answer": "Pricing and timelines are not published in this content. Contact Edvantae to discuss the requirements of a specific enquiry.",
+      "categoryId": "project-engagement",
+      "displayOrder": 2,
+      "relatedServiceSlug": null
+    },
+    {
+      "id": "technical-support-enquiries",
+      "question": "How can I make a technical support enquiry?",
+      "answer": "Contact the team at support@edvantae.com with details of your support enquiry.",
+      "categoryId": "support-technical-services",
+      "displayOrder": 1,
+      "relatedServiceSlug": "it-consultancy-technical-services"
+    }
+  ]
+}

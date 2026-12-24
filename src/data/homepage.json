@@ -1,47 +1,180 @@
 {
   "hero": {
-    "eyebrow": "Integrated technology partner",
-    "title": "Empowering Collaborative Success",
-    "summary": "We bring digital products, connected systems and dependable technical expertise together to help organisations and individuals improve productivity, efficiency and engagement.",
+    "order": 1,
+    "videoAsset": null,
+    "posterImage": null,
+    "mobileVideoAsset": null,
+    "mobilePosterImage": null,
+    "loopDurationSeconds": 30,
+    "headlineStates": [
+      {
+        "id": "move-possibilities-forward",
+        "text": "Technology should move possibilities forward."
+      },
+      {
+        "id": "thoughtfully-developed-ideas",
+        "text": "Ideas become more powerful when thoughtfully developed."
+      },
+      {
+        "id": "solutions-around-needs",
+        "text": "Organisations deserve solutions built around their needs."
+      },
+      {
+        "id": "innovation-and-collaboration",
+        "text": "Innovation creates greater opportunities for collaboration."
+      },
+      {
+        "id": "meaningful-progress",
+        "text": "Together, we can make meaningful progress possible."
+      }
+    ],
+    "supportingCopy": "Edvantae brings practical technology solutions, dependable expertise and collaboration together to help organisations and individuals improve productivity, efficiency and engagement.",
     "primaryAction": {
-      "label": "Explore services",
-      "href": "/services"
+      "label": "Discuss a Project",
+      "href": "/contact"
     },
     "secondaryAction": {
-      "label": "Contact us",
+      "label": "Contact Our Team",
       "href": "/contact"
+    },
+    "scrollIndicator": {
+      "enabled": false,
+      "label": null
+    },
+    "fallback": {
+      "strategy": "static-content",
+      "image": null
+    },
+    "timing": {
+      "transitionDurationMilliseconds": 500,
+      "headlineDistributionSeconds": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
     }
   },
   "sections": {
-    "services": {
-      "title": "Technology, brought together",
-      "summary": "Our work spans product development, technology solutions, systems integration and technical expertise—bringing related needs into one partnership."
+    "companyIntroduction": {
+      "order": 2,
+      "heading": "Technology expertise. Practical solutions. Meaningful progress.",
+      "summary": "Edvantae Digital Hub Limited combines software development, technology consultancy, institutional solutions and systems integration as an integrated technology partner."
     },
-    "audiences": {
-      "title": "For different needs and contexts",
-      "summary": "We work with businesses, startups, educational institutions, government agencies, public institutions, associations, NGOs and individuals."
+    "capabilities": {
+      "order": 3,
+      "heading": "Three capabilities, one integrated partner.",
+      "summary": "Explore digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
+      "serviceSlugs": [
+        "digital-products-software-development",
+        "technology-solutions-systems-integration",
+        "it-consultancy-technical-services"
+      ]
     },
-    "products": {
-      "title": "A product from Edvantae",
-      "summary": "OneCampus is one of Edvantae Digital Hub Limited's products."
+    "industriesAndAudiences": {
+      "order": 4,
+      "heading": "Technology for different needs and contexts.",
+      "summary": "Edvantae serves businesses, startups, educational institutions, government and public institutions, associations, NGOs, and individuals.",
+      "industrySlugs": [
+        "education-and-educational-institutions",
+        "businesses-and-enterprises",
+        "startups-and-entrepreneurs",
+        "government-and-public-institutions",
+        "associations-and-student-bodies",
+        "ngos-and-development-organisations",
+        "individuals-and-professionals"
+      ],
+      "audienceSlugs": [
+        "businesses",
+        "startups",
+        "educational-institutions",
+        "government-agencies",
+        "public-institutions",
+        "associations",
+        "ngos",
+        "individuals"
+      ]
+    },
+    "approach": {
+      "order": 5,
+      "heading": "A considered approach to technology work.",
+      "summary": "Edvantae's intended delivery approach moves through understanding, strategy, development, implementation and improvement.",
+      "stageSlugs": [
+        "understand",
+        "strategise",
+        "develop",
+        "implement",
+        "improve"
+      ]
+    },
+    "featuredPortfolio": {
+      "order": 6,
+      "heading": "A product developed by Edvantae.",
+      "summary": "OneCampus is an institutional digital platform supporting academic engagement, communication and institutional operations.",
+      "projectIds": [
+        "onecampus"
+      ]
+    },
+    "whyEdvantae": {
+      "order": 7,
+      "heading": "Why Edvantae",
+      "differentiatorIds": [
+        "integrated-expertise",
+        "needs-based-solutions",
+        "collaborative-delivery",
+        "practical-innovation",
+        "quality-and-dependability"
+      ]
+    },
+    "corporateTrust": {
+      "order": 8,
+      "heading": "Company information",
+      "dataReferences": [
+        "company.name",
+        "company.registrationNumber",
+        "contact.address",
+        "contact.telephone"
+      ]
+    },
+    "projectContactCta": {
+      "order": 9,
+      "heading": "Let's explore what technology can make possible.",
+      "primaryAction": {
+        "label": "Discuss a Project",
+        "href": "/contact"
+      },
+      "secondaryAction": {
+        "label": "Contact Our Team",
+        "href": "/contact"
+      }
+    },
+    "faqs": {
+      "order": 10,
+      "heading": "Frequently asked questions",
+      "categoryIds": [
+        "company-general",
+        "software-development",
+        "technology-solutions",
+        "systems-integration",
+        "education-institutional",
+        "startups-businesses",
+        "it-consultancy",
+        "project-engagement",
+        "support-technical-services"
+      ]
+    },
+    "newsletter": {
+      "order": 11,
+      "heading": "Stay connected",
+      "summary": "Subscribe for Edvantae updates and technology insights.",
+      "formId": "newsletter"
+    },
+    "footer": {
+      "order": 12,
+      "navigationReference": "navigation.footer",
+      "contactReference": "contact",
+      "socialsReference": "socials"
     }
-  },
-  "featuredServiceSlugs": [
-    "digital-products-software-development",
-    "technology-solutions-systems-integration",
-    "it-consultancy-technical-services"
-  ],
-  "audienceSlugs": [
-    "businesses",
-    "startups",
-    "educational-institutions",
-    "government-agencies",
-    "public-institutions",
-    "associations",
-    "ngos",
-    "individuals"
-  ],
-  "productSlugs": [
-    "onecampus"
-  ]
+  }
 }

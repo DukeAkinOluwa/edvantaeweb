@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "onecampus",
+    "title": "OneCampus",
+    "slug": "onecampus",
+    "shortDescription": "An institutional digital platform supporting academic engagement, communication and institutional operations.",
+    "detailedDescription": "OneCampus is an Edvantae-developed institutional digital platform supporting academic engagement, communication and institutional operations.",
+    "category": "Institutional technology",
+    "projectType": "digital-product",
+    "clientName": null,
+    "imageReferences": [],
+    "screenshotReferences": [],
+    "capabilities": [
+      "Institutional digital platform",
+      "Academic engagement",
+      "Communication",
+      "Institutional operations"
+    ],
+    "relevantServiceSlugs": [
+      "digital-products-software-development",
+      "technology-solutions-systems-integration"
+    ],
+    "externalUrl": "https://onecampus.edvantae.com",
+    "featured": true,
+    "publicationDate": null,
+    "completionDate": null,
+    "seo": {
+      "title": "OneCampus | Edvantae",
+      "description": "OneCampus is an Edvantae-developed institutional digital platform supporting academic engagement, communication and institutional operations.",
+      "canonicalPath": "/portfolio/onecampus",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    }
+  }
+]

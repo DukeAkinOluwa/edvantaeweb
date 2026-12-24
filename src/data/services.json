@@ -1,56 +1,316 @@
 [
   {
+    "id": "digital-products-software-development",
     "slug": "digital-products-software-development",
     "title": "Digital Products & Software Development",
-    "summary": "Digital product and software development shaped around practical needs.",
-    "description": "We develop practical digital products and software with the aim of supporting productivity, efficiency and engagement.",
+    "summary": "Digital products and software shaped around practical needs.",
+    "description": "Edvantae develops software and digital products around defined requirements, with a focus on useful applications, considered product design and ongoing improvement.",
+    "customerNeeds": [
+      "Develop custom software, web applications, mobile applications or digital platforms.",
+      "Design and develop a digital product around intended users and requirements.",
+      "Maintain or improve existing software.",
+      "Use digital tools to support productivity and organisational efficiency."
+    ],
+    "typicalChallenges": [
+      "Turning an identified need into a clearly scoped digital product.",
+      "Aligning software functionality with user and operational requirements.",
+      "Maintaining or improving software as requirements evolve."
+    ],
     "offerings": [
       {
-        "slug": "digital-products",
-        "title": "Digital products",
-        "summary": "Digital products developed around organisational and user needs."
+        "id": "custom-software-development",
+        "slug": "custom-software-development",
+        "title": "Custom software development",
+        "summary": "Software developed around defined functional and operational requirements."
       },
       {
-        "slug": "software-development",
-        "title": "Software development",
-        "summary": "Software development aligned with defined functional and operational requirements."
+        "id": "web-application-development",
+        "slug": "web-application-development",
+        "title": "Web application development",
+        "summary": "Web applications shaped around intended users and practical requirements."
+      },
+      {
+        "id": "mobile-application-development",
+        "slug": "mobile-application-development",
+        "title": "Mobile application development",
+        "summary": "Mobile applications developed to support defined product needs."
+      },
+      {
+        "id": "digital-platform-development",
+        "slug": "digital-platform-development",
+        "title": "Digital platform development",
+        "summary": "Digital platforms developed for specified organisational or user needs."
+      },
+      {
+        "id": "product-design-and-development",
+        "slug": "product-design-and-development",
+        "title": "Product design and development",
+        "summary": "Product design and development shaped by requirements and intended use."
+      },
+      {
+        "id": "user-experience-interface-design",
+        "slug": "user-experience-interface-design",
+        "title": "User experience and interface design",
+        "summary": "User experience and interface design considered as part of relevant product work."
+      },
+      {
+        "id": "software-maintenance-improvement",
+        "slug": "software-maintenance-improvement",
+        "title": "Software maintenance and improvement",
+        "summary": "Maintenance and improvement of software in line with identified needs."
+      },
+      {
+        "id": "productivity-digital-tools",
+        "slug": "productivity-digital-tools",
+        "title": "Digital tools for productivity",
+        "summary": "Digital tools intended to support productivity and organisational efficiency."
       }
-    ]
+    ],
+    "practicalApplications": [
+      "Custom software",
+      "Web and mobile applications",
+      "Digital platforms",
+      "Product design and development",
+      "Software maintenance and improvement",
+      "Productivity and efficiency tools"
+    ],
+    "approachSlugs": [
+      "understand",
+      "strategise",
+      "develop",
+      "implement",
+      "improve"
+    ],
+    "relatedServiceSlugs": [
+      "technology-solutions-systems-integration",
+      "it-consultancy-technical-services"
+    ],
+    "faqIds": [
+      "software-development-scope",
+      "software-development-process"
+    ],
+    "enquiryAction": {
+      "label": "Discuss a Project",
+      "href": "/contact"
+    },
+    "seo": {
+      "title": "Digital Products & Software Development | Edvantae",
+      "description": "Custom software, web and mobile applications, digital platforms, product design, and software improvement shaped around practical needs.",
+      "canonicalPath": "/services/digital-products-software-development",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    }
   },
   {
+    "id": "technology-solutions-systems-integration",
     "slug": "technology-solutions-systems-integration",
     "title": "Technology Solutions & Systems Integration",
-    "summary": "Technology solutions and systems integration for connected ways of working.",
-    "description": "We provide technology solutions and systems integration in line with organisational needs and the aim of more connected operations.",
+    "summary": "Technology implementation and connected systems shaped around organisational needs.",
+    "description": "Edvantae provides technology solutions and systems integration, including implementation, institutional technology and work to connect or improve existing systems.",
+    "customerNeeds": [
+      "Connect or improve existing technology systems.",
+      "Implement infrastructure, systems or custom technology solutions.",
+      "Consider digital transformation and workflow automation opportunities.",
+      "Address institutional technology needs."
+    ],
+    "typicalChallenges": [
+      "Technology systems or processes that need to work together.",
+      "Identifying practical technology implementation options.",
+      "Aligning technology changes with institutional or operational needs."
+    ],
     "offerings": [
       {
-        "slug": "technology-solutions",
-        "title": "Technology solutions",
-        "summary": "Technology solutions shaped around stated organisational requirements."
-      },
-      {
+        "id": "systems-integration",
         "slug": "systems-integration",
         "title": "Systems integration",
-        "summary": "Integration of systems to support connected information and processes."
+        "summary": "Connecting technology systems to support more connected information and processes."
+      },
+      {
+        "id": "digital-transformation-solutions",
+        "slug": "digital-transformation-solutions",
+        "title": "Digital transformation solutions",
+        "summary": "Technology solutions considered in the context of organisational change and needs."
+      },
+      {
+        "id": "institutional-technology-solutions",
+        "slug": "institutional-technology-solutions",
+        "title": "Institutional technology solutions",
+        "summary": "Technology solutions shaped around institutional requirements."
+      },
+      {
+        "id": "workflow-automation",
+        "slug": "workflow-automation",
+        "title": "Workflow automation",
+        "summary": "Automation of workflows where it is appropriate to identified needs."
+      },
+      {
+        "id": "technology-implementation",
+        "slug": "technology-implementation",
+        "title": "Technology implementation",
+        "summary": "Implementation of technology solutions in line with defined requirements."
+      },
+      {
+        "id": "infrastructure-systems-implementation",
+        "slug": "infrastructure-systems-implementation",
+        "title": "Infrastructure and systems implementation",
+        "summary": "Implementation work for specified infrastructure and systems needs."
+      },
+      {
+        "id": "custom-technology-solutions",
+        "slug": "custom-technology-solutions",
+        "title": "Custom technology solutions",
+        "summary": "Technology solutions shaped around stated organisational needs."
+      },
+      {
+        "id": "existing-systems-improvement",
+        "slug": "existing-systems-improvement",
+        "title": "Connecting and improving existing systems",
+        "summary": "Work to connect or improve existing technology systems."
       }
-    ]
+    ],
+    "practicalApplications": [
+      "Systems integration",
+      "Digital transformation solutions",
+      "Institutional technology",
+      "Workflow automation",
+      "Technology, infrastructure and systems implementation",
+      "Custom technology solutions"
+    ],
+    "approachSlugs": [
+      "understand",
+      "strategise",
+      "develop",
+      "implement",
+      "improve"
+    ],
+    "relatedServiceSlugs": [
+      "digital-products-software-development",
+      "it-consultancy-technical-services"
+    ],
+    "faqIds": [
+      "technology-solutions-scope",
+      "systems-integration-scope"
+    ],
+    "enquiryAction": {
+      "label": "Discuss a Project",
+      "href": "/contact"
+    },
+    "seo": {
+      "title": "Technology Solutions & Systems Integration | Edvantae",
+      "description": "Technology implementation, systems integration, institutional technology, workflow automation and custom solutions for organisational needs.",
+      "canonicalPath": "/services/technology-solutions-systems-integration",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    }
   },
   {
+    "id": "it-consultancy-technical-services",
     "slug": "it-consultancy-technical-services",
     "title": "IT Consultancy & Technical Services",
-    "summary": "IT consultancy and dependable technical expertise.",
-    "description": "We collaborate with organisations and individuals to clarify technology needs and provide relevant technical expertise.",
+    "summary": "Technology advice, technical expertise and support shaped around stated needs.",
+    "description": "Edvantae provides IT consultancy and technical services to help organisations and individuals consider technology options, adoption and implementation needs.",
+    "customerNeeds": [
+      "Assess technology needs and options.",
+      "Receive IT strategy, advisory or implementation guidance.",
+      "Access technical support and services.",
+      "Build capacity and develop technology knowledge."
+    ],
+    "typicalChallenges": [
+      "Clarifying technology requirements and possible next steps.",
+      "Considering technology adoption within an organisation's context.",
+      "Identifying relevant technical guidance, support or training."
+    ],
     "offerings": [
       {
+        "id": "it-consultancy",
         "slug": "it-consultancy",
         "title": "IT consultancy",
         "summary": "IT advice shaped by stated needs and intended outcomes."
       },
       {
-        "slug": "technical-services",
-        "title": "Technical services",
-        "summary": "Technical expertise aligned with defined technology requirements."
+        "id": "technology-assessments",
+        "slug": "technology-assessments",
+        "title": "Technology assessments",
+        "summary": "Assessment of technology needs and options."
+      },
+      {
+        "id": "technical-support",
+        "slug": "technical-support",
+        "title": "Technical support",
+        "summary": "Technical support aligned with defined requirements."
+      },
+      {
+        "id": "technology-adoption-guidance",
+        "slug": "technology-adoption-guidance",
+        "title": "Technology adoption guidance",
+        "summary": "Guidance for considering technology adoption in context."
+      },
+      {
+        "id": "implementation-guidance",
+        "slug": "implementation-guidance",
+        "title": "Implementation guidance",
+        "summary": "Guidance related to technology implementation."
+      },
+      {
+        "id": "capacity-building",
+        "slug": "capacity-building",
+        "title": "Capacity building",
+        "summary": "Capacity-building activities related to technology needs."
+      },
+      {
+        "id": "technology-training",
+        "slug": "technology-training",
+        "title": "Technology training",
+        "summary": "Technology training shaped around relevant requirements."
+      },
+      {
+        "id": "it-strategy-advisory",
+        "slug": "it-strategy-advisory",
+        "title": "IT strategy and advisory",
+        "summary": "IT strategy and advisory shaped around organisational needs."
+      },
+      {
+        "id": "technical-services-organisations-businesses",
+        "slug": "technical-services-organisations-businesses",
+        "title": "Technical services for organisations and businesses",
+        "summary": "Technical services aligned with defined technology requirements."
       }
-    ]
+    ],
+    "practicalApplications": [
+      "IT consultancy and strategy",
+      "Technology assessments",
+      "Technology adoption and implementation guidance",
+      "Technical support and services",
+      "Capacity building and training"
+    ],
+    "approachSlugs": [
+      "understand",
+      "strategise",
+      "develop",
+      "implement",
+      "improve"
+    ],
+    "relatedServiceSlugs": [
+      "digital-products-software-development",
+      "technology-solutions-systems-integration"
+    ],
+    "faqIds": [
+      "it-consultancy-scope",
+      "technical-support-enquiries"
+    ],
+    "enquiryAction": {
+      "label": "Contact Our Team",
+      "href": "/contact"
+    },
+    "seo": {
+      "title": "IT Consultancy & Technical Services | Edvantae",
+      "description": "IT consultancy, technology assessments, adoption and implementation guidance, technical support, training and advisory services.",
+      "canonicalPath": "/services/it-consultancy-technical-services",
+      "socialImage": null,
+      "indexable": true,
+      "structuredData": null
+    }
   }
 ]

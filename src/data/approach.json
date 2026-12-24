@@ -1,17 +1,55 @@
-[
-  {
-    "slug": "practical-solutions",
-    "title": "Practical solutions",
-    "summary": "Develop and deliver practical technology solutions."
-  },
-  {
-    "slug": "dependable-expertise",
-    "title": "Dependable expertise",
-    "summary": "Provide dependable technical expertise."
-  },
-  {
-    "slug": "collaborative-work",
-    "title": "Collaborative work",
-    "summary": "Collaborate with organisations and individuals to improve productivity, efficiency and engagement."
-  }
-]
+{
+  "description": "These five stages describe Edvantae's intended delivery approach. They provide a way to frame collaboration and technology work, without promising specific metrics or outcomes.",
+  "stages": [
+    {
+      "id": "understand",
+      "slug": "understand",
+      "name": "Understand",
+      "shortDescription": "Clarify context, needs and intended outcomes.",
+      "detailedExplanation": "Explore the organisation's or individual's context, technology needs and intended outcomes as a basis for the work.",
+      "visualReference": null,
+      "iconReference": null,
+      "order": 1
+    },
+    {
+      "id": "strategise",
+      "slug": "strategise",
+      "name": "Strategise",
+      "shortDescription": "Consider options and shape a practical direction.",
+      "detailedExplanation": "Consider relevant options and shape a technology direction around the needs and requirements identified.",
+      "visualReference": null,
+      "iconReference": null,
+      "order": 2
+    },
+    {
+      "id": "develop",
+      "slug": "develop",
+      "name": "Develop",
+      "shortDescription": "Develop the agreed product, solution or technical work.",
+      "detailedExplanation": "Develop the agreed digital product, software, technology solution or technical work in line with its defined scope.",
+      "visualReference": null,
+      "iconReference": null,
+      "order": 3
+    },
+    {
+      "id": "implement",
+      "slug": "implement",
+      "name": "Implement",
+      "shortDescription": "Put the agreed technology work into use.",
+      "detailedExplanation": "Implement the agreed work in its intended organisational or operational context.",
+      "visualReference": null,
+      "iconReference": null,
+      "order": 4
+    },
+    {
+      "id": "improve",
+      "slug": "improve",
+      "name": "Improve",
+      "shortDescription": "Consider refinements as needs evolve.",
+      "detailedExplanation": "Identify appropriate refinements as technology, requirements and needs evolve.",
+      "visualReference": null,
+      "iconReference": null,
+      "order": 5
+    }
+  ]
+}

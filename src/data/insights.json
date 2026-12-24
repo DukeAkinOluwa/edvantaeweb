@@ -1,1 +1,40 @@
-[]
+{
+  "categories": [
+    {
+      "id": "technology-insights",
+      "slug": "technology-insights",
+      "title": "Technology Insights"
+    },
+    {
+      "id": "software-product-development",
+      "slug": "software-product-development",
+      "title": "Software and Product Development"
+    },
+    {
+      "id": "digital-transformation",
+      "slug": "digital-transformation",
+      "title": "Digital Transformation"
+    },
+    {
+      "id": "institutional-technology",
+      "slug": "institutional-technology",
+      "title": "Institutional Technology"
+    },
+    {
+      "id": "business-technology",
+      "slug": "business-technology",
+      "title": "Business Technology"
+    },
+    {
+      "id": "company-announcements",
+      "slug": "company-announcements",
+      "title": "Company Announcements"
+    },
+    {
+      "id": "research-and-perspectives",
+      "slug": "research-and-perspectives",
+      "title": "Research and Perspectives"
+    }
+  ],
+  "articles": []
+}

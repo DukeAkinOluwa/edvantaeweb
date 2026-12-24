@@ -1,1 +1,13 @@
-[]
+{
+  "documents": [
+    {
+      "id": "edvantae-company-profile",
+      "title": "Company profile",
+      "description": "Reference for the Edvantae Digital Hub Limited company profile document.",
+      "path": "public/documents/edvantae-company-profile.pdf",
+      "fileType": "application/pdf",
+      "downloadFilename": "edvantae-company-profile.pdf",
+      "availability": "unverified"
+    }
+  ]
+}

@@ -1,12 +1,26 @@
 [
   {
+    "id": "akinoluwa-akinduko",
     "slug": "akinoluwa-akinduko",
     "name": "AkinOluwa Akinduko",
-    "title": "Managing Director"
+    "position": "Managing Director",
+    "portraitReference": null,
+    "shortBiography": null,
+    "fullBiography": null,
+    "professionalBackground": null,
+    "socialLinks": [],
+    "displayOrder": 1
   },
   {
+    "id": "owolabi-titilayo",
     "slug": "owolabi-titilayo",
     "name": "Owolabi Titilayo",
-    "title": "Executive Director"
+    "position": "Executive Director",
+    "portraitReference": null,
+    "shortBiography": null,
+    "fullBiography": null,
+    "professionalBackground": null,
+    "socialLinks": [],
+    "displayOrder": 2
   }
 ]

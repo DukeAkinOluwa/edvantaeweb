@@ -1,1 +1,22 @@
-[]
+{
+  "introduction": "Edvantae's work is guided by innovation, excellence, integrity, collaboration and timeliness. Verified opportunities will be listed here when available.",
+  "valueSlugs": [
+    "innovation",
+    "excellence",
+    "integrity",
+    "collaboration",
+    "timeliness"
+  ],
+  "vacancies": [],
+  "noCurrentVacanciesMessage": "There are no current vacancies listed.",
+  "expressionOfInterest": {
+    "enabled": false,
+    "formId": "careers",
+    "instructions": null
+  },
+  "cvUpload": {
+    "enabled": false,
+    "acceptedFileTypes": [],
+    "maximumFileSizeBytes": null
+  }
+}

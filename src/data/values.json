@@ -1,25 +1,30 @@
 [
   {
+    "id": "innovation",
     "slug": "innovation",
     "name": "Innovation",
     "description": "Pursue purposeful ideas and practical uses of technology."
   },
   {
+    "id": "excellence",
     "slug": "excellence",
     "name": "Excellence",
     "description": "Bring care and professional rigour to the work and solutions delivered."
   },
   {
+    "id": "integrity",
     "slug": "integrity",
     "name": "Integrity",
     "description": "Communicate honestly and act responsibly."
   },
   {
+    "id": "collaboration",
     "slug": "collaboration",
     "name": "Collaboration",
     "description": "Work with organisations and individuals toward shared goals."
   },
   {
+    "id": "timeliness",
     "slug": "timeliness",
     "name": "Timeliness",
     "description": "Respect agreed priorities and timelines."

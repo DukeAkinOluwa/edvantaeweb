@@ -9,11 +9,22 @@ export const CONTACT_EMAIL_PURPOSES = [
 
 export type ContactEmailPurpose = (typeof CONTACT_EMAIL_PURPOSES)[number];
 
-export const CONTACT_FORM_FIELD_TYPES = [
+export const FORM_FIELD_TYPES = [
   "text",
   "email",
   "tel",
   "textarea",
+  "select",
+  "checkbox",
+  "file",
 ] as const;
 
-export type ContactFormFieldType = (typeof CONTACT_FORM_FIELD_TYPES)[number];
+export type FormFieldType = (typeof FORM_FIELD_TYPES)[number];
+
+export const FORM_OPTION_SOURCES = [
+  "services",
+  "company.audiences",
+  "careers.vacancies",
+] as const;
+
+export type FormOptionSource = (typeof FORM_OPTION_SOURCES)[number];

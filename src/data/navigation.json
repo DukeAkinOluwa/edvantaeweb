@@ -1,35 +1,70 @@
 {
   "primary": [
     {
+      "id": "home",
       "label": "Home",
       "href": "/"
     },
     {
+      "id": "about",
       "label": "About",
       "href": "/about"
     },
     {
+      "id": "services",
       "label": "Services",
       "href": "/services"
     },
     {
+      "id": "industries",
       "label": "Industries",
       "href": "/industries"
     },
     {
+      "id": "portfolio",
       "label": "Portfolio",
       "href": "/portfolio"
     },
     {
+      "id": "insights",
       "label": "Insights",
       "href": "/insights"
     },
     {
+      "id": "careers",
+      "label": "Careers",
+      "href": "/careers"
+    },
+    {
+      "id": "contact",
       "label": "Contact",
       "href": "/contact"
     }
   ],
   "productSlugs": [
     "onecampus"
-  ]
+  ],
+  "footer": {
+    "itemIds": [
+      "home",
+      "about",
+      "services",
+      "industries",
+      "portfolio",
+      "insights",
+      "careers",
+      "contact"
+    ],
+    "productSlugs": [
+      "onecampus"
+    ],
+    "contactEmailPurposes": [
+      "general",
+      "support",
+      "consulting",
+      "partnerships",
+      "legal",
+      "privacy"
+    ]
+  }
 }

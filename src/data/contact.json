@@ -1,5 +1,8 @@
 {
-  "address": "8thGear Hub, 41 CMD Road, Secretariat/Magodo, Lagos, Nigeria",
+  "companyNameReference": "company.name",
+  "address": {
+    "formatted": "8thGear Hub, 41 CMD Road, Secretariat/Magodo, Lagos, Nigeria"
+  },
   "telephone": "08028289332",
   "emails": [
     {
@@ -9,17 +12,17 @@
     },
     {
       "purpose": "support",
-      "label": "Support",
+      "label": "Technical support",
       "address": "support@edvantae.com"
     },
     {
       "purpose": "consulting",
-      "label": "Consulting",
+      "label": "Consultancy and project enquiries",
       "address": "consulting@edvantae.com"
     },
     {
       "purpose": "legal",
-      "label": "Legal",
+      "label": "Legal enquiries",
       "address": "legal@edvantae.com"
     },
     {
@@ -29,8 +32,16 @@
     },
     {
       "purpose": "privacy",
-      "label": "Privacy",
+      "label": "Privacy enquiries",
       "address": "privacy@edvantae.com"
     }
-  ]
+  ],
+  "businessHours": null,
+  "map": {
+    "provider": null,
+    "url": null,
+    "latitude": null,
+    "longitude": null
+  },
+  "socialLinkIds": []
 }

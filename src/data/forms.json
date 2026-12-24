@@ -1,33 +1,267 @@
 {
-  "contact": {
-    "title": "Contact Edvantae",
-    "submitLabel": "Send enquiry",
-    "recipientPurpose": "general",
+  "projectDiscovery": {
+    "id": "project-discovery",
+    "title": "Discuss a Project",
+    "submitLabel": "Send project enquiry",
+    "enabled": false,
     "deliveryConfigured": false,
+    "endpoint": null,
+    "successMessage": null,
+    "errorMessage": null,
+    "privacyReference": null,
     "fields": [
       {
-        "name": "fullName",
+        "id": "fullName",
         "label": "Full name",
         "type": "text",
-        "required": true
+        "placeholder": null,
+        "required": true,
+        "validation": [],
+        "conditionalVisibility": null
       },
       {
-        "name": "email",
+        "id": "organisation",
+        "label": "Organisation",
+        "type": "text",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "email",
         "label": "Email address",
         "type": "email",
-        "required": true
+        "placeholder": null,
+        "required": true,
+        "validation": [
+          {
+            "type": "email",
+            "value": null,
+            "message": null
+          }
+        ],
+        "conditionalVisibility": null
       },
       {
-        "name": "telephone",
-        "label": "Telephone number",
+        "id": "phone",
+        "label": "Phone",
         "type": "tel",
-        "required": false
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
       },
       {
-        "name": "message",
-        "label": "How can we help?",
+        "id": "organisationType",
+        "label": "Organisation type",
+        "type": "select",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "options": [],
+        "optionsSource": "company.audiences"
+      },
+      {
+        "id": "requestedService",
+        "label": "Service of interest",
+        "type": "select",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "options": [],
+        "optionsSource": "services"
+      },
+      {
+        "id": "projectDescription",
+        "label": "Project description",
         "type": "textarea",
-        "required": true
+        "placeholder": null,
+        "required": true,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "currentChallenges",
+        "label": "Current challenges",
+        "type": "textarea",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "expectedOutcomes",
+        "label": "Expected outcomes",
+        "type": "textarea",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "budget",
+        "label": "Budget (optional)",
+        "type": "text",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "projectTimeline",
+        "label": "Project timeline",
+        "type": "text",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "additionalInformation",
+        "label": "Additional information",
+        "type": "textarea",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "privacyAcknowledgement",
+        "label": "Privacy acknowledgement",
+        "type": "checkbox",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "consentText": null
+      }
+    ]
+  },
+  "careers": {
+    "id": "careers",
+    "title": "Careers Enquiry",
+    "submitLabel": "Send careers enquiry",
+    "enabled": false,
+    "deliveryConfigured": false,
+    "endpoint": null,
+    "successMessage": null,
+    "errorMessage": null,
+    "privacyReference": null,
+    "fields": [
+      {
+        "id": "fullName",
+        "label": "Full name",
+        "type": "text",
+        "placeholder": null,
+        "required": true,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "email",
+        "label": "Email address",
+        "type": "email",
+        "placeholder": null,
+        "required": true,
+        "validation": [
+          {
+            "type": "email",
+            "value": null,
+            "message": null
+          }
+        ],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "type": "tel",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "vacancy",
+        "label": "Vacancy",
+        "type": "select",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "options": [],
+        "optionsSource": "careers.vacancies"
+      },
+      {
+        "id": "expressionOfInterest",
+        "label": "Expression of interest",
+        "type": "checkbox",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "consentText": null
+      },
+      {
+        "id": "cv",
+        "label": "CV",
+        "type": "file",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "acceptedFileTypes": [],
+        "maximumFileSizeBytes": null
+      },
+      {
+        "id": "supportingInformation",
+        "label": "Supporting information",
+        "type": "textarea",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null
+      }
+    ]
+  },
+  "newsletter": {
+    "id": "newsletter",
+    "title": "Newsletter subscription",
+    "submitLabel": "Subscribe",
+    "enabled": false,
+    "deliveryConfigured": false,
+    "endpoint": null,
+    "successMessage": null,
+    "errorMessage": null,
+    "privacyReference": null,
+    "fields": [
+      {
+        "id": "email",
+        "label": "Email address",
+        "type": "email",
+        "placeholder": null,
+        "required": true,
+        "validation": [
+          {
+            "type": "email",
+            "value": null,
+            "message": null
+          }
+        ],
+        "conditionalVisibility": null
+      },
+      {
+        "id": "consent",
+        "label": "Email updates consent",
+        "type": "checkbox",
+        "placeholder": null,
+        "required": false,
+        "validation": [],
+        "conditionalVisibility": null,
+        "consentText": null
       }
     ]
   }

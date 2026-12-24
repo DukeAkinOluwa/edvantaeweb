@@ -2,11 +2,64 @@
   "name": "Edvantae Digital Hub Limited",
   "tagline": "Empowering Collaborative Success",
   "registrationNumber": "RC 8887277",
-  "description": "Edvantae Digital Hub Limited is an integrated technology partner bringing together digital products, technology solutions, systems integration, IT consultancy and technical services.",
+  "positioning": "An integrated technology partner combining digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
   "mission": "To develop and deliver practical technology solutions, provide dependable technical expertise and collaborate with organisations and individuals to improve productivity, efficiency and engagement.",
   "vision": "To contribute to a more productive and connected world through purposeful technology and innovation.",
+  "about": {
+    "overview": "Edvantae Digital Hub Limited brings together software development, technology consultancy, institutional solutions and systems integration for organisations and individuals.",
+    "backgroundStory": null,
+    "audienceSlugs": [
+      "businesses",
+      "startups",
+      "educational-institutions",
+      "government-agencies",
+      "public-institutions",
+      "associations",
+      "ngos",
+      "individuals"
+    ],
+    "approachSlugs": [
+      "understand",
+      "strategise",
+      "develop",
+      "implement",
+      "improve"
+    ],
+    "commitments": [
+      {
+        "id": "quality",
+        "title": "Quality",
+        "summary": "Align work with agreed requirements, intended use and professional care."
+      },
+      {
+        "id": "responsible-technology",
+        "title": "Responsible technology",
+        "summary": "Consider the context and intended effects of technology choices."
+      },
+      {
+        "id": "security-conscious-development",
+        "title": "Security-conscious development",
+        "summary": "Treat security as a consideration in technology development and implementation."
+      },
+      {
+        "id": "continuous-improvement",
+        "title": "Continuous improvement",
+        "summary": "Value appropriate refinements as technology and needs evolve."
+      },
+      {
+        "id": "collaboration",
+        "title": "Collaboration",
+        "summary": "Work collaboratively with organisations and individuals."
+      }
+    ],
+    "contactAction": {
+      "label": "Contact Our Team",
+      "href": "/contact"
+    }
+  },
   "products": [
     {
+      "id": "onecampus",
       "slug": "onecampus",
       "name": "OneCampus",
       "url": "https://onecampus.edvantae.com"
@@ -14,36 +67,71 @@
   ],
   "audiences": [
     {
+      "id": "businesses",
       "slug": "businesses",
-      "name": "Businesses"
+      "name": "Businesses and enterprises"
     },
     {
+      "id": "startups",
       "slug": "startups",
-      "name": "Startups"
+      "name": "Startups and entrepreneurs"
     },
     {
+      "id": "educational-institutions",
       "slug": "educational-institutions",
       "name": "Educational institutions"
     },
     {
+      "id": "government-agencies",
       "slug": "government-agencies",
       "name": "Government agencies"
     },
     {
+      "id": "public-institutions",
       "slug": "public-institutions",
       "name": "Public institutions"
     },
     {
+      "id": "associations",
       "slug": "associations",
-      "name": "Associations"
+      "name": "Associations and student bodies"
     },
     {
+      "id": "ngos",
       "slug": "ngos",
-      "name": "NGOs"
+      "name": "NGOs and development organisations"
     },
     {
+      "id": "individuals",
       "slug": "individuals",
-      "name": "Individuals"
+      "name": "Individuals and professionals"
+    }
+  ],
+  "differentiators": [
+    {
+      "id": "integrated-expertise",
+      "title": "Integrated expertise",
+      "summary": "Bring software development, technology solutions, systems integration and technical expertise together."
+    },
+    {
+      "id": "needs-based-solutions",
+      "title": "Needs-based solutions",
+      "summary": "Shape technology work around the needs and context of the organisation or individual."
+    },
+    {
+      "id": "collaborative-delivery",
+      "title": "Collaboration",
+      "summary": "Work with organisations and individuals to clarify needs and pursue shared aims."
+    },
+    {
+      "id": "practical-innovation",
+      "title": "Practical innovation",
+      "summary": "Focus innovation on purposeful technology and practical applications."
+    },
+    {
+      "id": "quality-and-dependability",
+      "title": "Quality and dependable delivery",
+      "summary": "Value professional care, dependable technical expertise and attention to agreed requirements."
     }
   ]
 }
