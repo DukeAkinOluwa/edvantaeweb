@@ -101,6 +101,55 @@ export interface CompanyProfile {
   differentiators: CompanyDifferentiator[];
 }
 
+export interface AboutPageContent {
+  hero: {
+    eyebrow: string;
+    heading: string;
+    detail: string;
+  };
+  capabilities: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
+  purpose: {
+    eyebrow: string;
+    heading: string;
+    missionLabel: string;
+    visionLabel: string;
+  };
+  values: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
+  audiences: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
+  approach: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
+  commitments: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
+  corporateIdentity: {
+    eyebrow: string;
+    registrationLabel: string;
+    officeLabel: string;
+  };
+  contact: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
+}
+
 export interface NavigationItem {
   id: string;
   label: string;

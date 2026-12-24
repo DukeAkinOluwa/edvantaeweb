@@ -1,4 +1,5 @@
 import type {
+  AboutPageContent,
   ApproachContent,
   CareersContent,
   CompanyProfile,
@@ -33,6 +34,7 @@ import {
   type FormOptionSource,
 } from "@/constants/contact";
 import approachJson from "./approach.json";
+import aboutJson from "./about.json";
 import careersJson from "./careers.json";
 import companyJson from "./company.json";
 import contactJson from "./contact.json";
@@ -83,6 +85,7 @@ interface RawFormConfiguration {
 }
 
 export const approach: ApproachContent = approachJson;
+export const about: AboutPageContent = aboutJson;
 export const careers: CareersContent = careersJson;
 export const company: CompanyProfile = companyJson;
 export const contact: ContactContent = {
@@ -351,6 +354,7 @@ for (const article of insights.articles) {
 assertHomepageOrder();
 
 export const content = {
+  about,
   approach,
   careers,
   company,

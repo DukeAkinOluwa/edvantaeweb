@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "About Edvantae",
+    "heading": "Technology needs are connected. Our work is, too.",
+    "detail": "For Edvantae, that breadth means considering more than a standalone tool. Requirements, existing systems, intended use and implementation context all help shape how technology work is approached."
+  },
+  "capabilities": {
+    "eyebrow": "Business scope",
+    "heading": "A connected range of technology capabilities.",
+    "description": "Software, systems and technical expertise are considered as parts of a wider organisational or individual need."
+  },
+  "purpose": {
+    "eyebrow": "Our purpose",
+    "heading": "What guides our work",
+    "missionLabel": "Mission",
+    "visionLabel": "Vision"
+  },
+  "values": {
+    "eyebrow": "Core values",
+    "heading": "Principles that guide our decisions",
+    "description": "These five values describe how Edvantae intends to approach its work and relationships."
+  },
+  "audiences": {
+    "eyebrow": "Who we serve",
+    "heading": "Different contexts. Considered technology.",
+    "description": "Edvantae's services are intended for a range of organisational and individual contexts. The needs and scope of each engagement are considered on their own terms."
+  },
+  "approach": {
+    "eyebrow": "Collaboration and delivery",
+    "heading": "From shared understanding to continued improvement",
+    "description": "These five stages provide a practical frame for collaboration, from clarifying requirements to considering appropriate refinements as needs evolve."
+  },
+  "commitments": {
+    "eyebrow": "Our commitments",
+    "heading": "Care in how technology is delivered",
+    "description": "Quality, responsibility, security and improvement are considered in relation to the agreed requirements and context."
+  },
+  "corporateIdentity": {
+    "eyebrow": "Corporate identity",
+    "registrationLabel": "Company registration",
+    "officeLabel": "Lagos office"
+  },
+  "contact": {
+    "eyebrow": "Start a conversation",
+    "heading": "Have a technology need to work through?",
+    "description": "Share your context with the team and explore a suitable next step."
+  }
+}
