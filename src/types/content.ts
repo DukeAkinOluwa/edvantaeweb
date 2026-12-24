@@ -299,9 +299,38 @@ export interface ServiceOffering {
   summary: string;
 }
 
+export type ServicePresentationVariant = "product" | "systems" | "advisory";
+
+export interface ServicesOverviewContent {
+  eyebrow: string;
+  heading: string;
+  introduction: string;
+  relationship: string;
+}
+
+export interface ServicePageLabels {
+  detailEyebrow: string;
+  allServices: string;
+  exploreService: string;
+  needsHeading: string;
+  needsLabel: string;
+  challengesLabel: string;
+  offeringsHeading: string;
+  applicationsHeading: string;
+  audiencesHeading: string;
+  approachHeading: string;
+  relatedHeading: string;
+  faqsHeading: string;
+  contactHeading: string;
+  contactDescription: string;
+  overviewContactHeading: string;
+  overviewContactDescription: string;
+}
+
 export interface Service {
   id: string;
   slug: string;
+  presentationVariant: ServicePresentationVariant;
   title: string;
   summary: string;
   description: string;
@@ -315,6 +344,12 @@ export interface Service {
   faqIds: string[];
   enquiryAction: CallToAction;
   seo: SeoPageMetadata;
+}
+
+export interface ServicesCatalogContent {
+  overview: ServicesOverviewContent;
+  pageLabels: ServicePageLabels;
+  services: Service[];
 }
 
 export interface Industry {

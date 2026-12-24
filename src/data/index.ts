@@ -22,6 +22,10 @@ import type {
   NavigationContent,
   PortfolioProject,
   Service,
+  ServicePageLabels,
+  ServicePresentationVariant,
+  ServicesCatalogContent,
+  ServicesOverviewContent,
   SeoContent,
   SocialContent,
 } from "@/types/content";
@@ -84,6 +88,16 @@ interface RawFormConfiguration {
   fields: RawFormField[];
 }
 
+type RawService = Omit<Service, "presentationVariant"> & {
+  presentationVariant: string;
+};
+
+interface RawServicesCatalog extends Omit<ServicesCatalogContent, "services"> {
+  services: RawService[];
+}
+
+const rawServicesCatalog: RawServicesCatalog = servicesJson;
+
 export const approach: ApproachContent = approachJson;
 export const about: AboutPageContent = aboutJson;
 export const careers: CareersContent = careersJson;
@@ -135,7 +149,18 @@ export const navigation: NavigationContent = {
   },
 };
 export const portfolio: readonly PortfolioProject[] = portfolioJson;
-export const services: readonly Service[] = servicesJson;
+export const serviceOverview: ServicesOverviewContent =
+  rawServicesCatalog.overview;
+export const servicePageLabels: ServicePageLabels =
+  rawServicesCatalog.pageLabels;
+export const services: readonly Service[] = rawServicesCatalog.services.map(
+  (service) => ({
+    ...service,
+    presentationVariant: parseServicePresentationVariant(
+      service.presentationVariant,
+    ),
+  }),
+);
 export const seo: SeoContent = seoJson;
 export const socials: SocialContent = socialsJson;
 export const values: readonly CoreValue[] = valuesJson;
@@ -370,11 +395,23 @@ export const content = {
   media,
   navigation,
   portfolio,
+  serviceOverview,
+  servicePageLabels,
   services,
   seo,
   socials,
   values,
 } as const;
+
+function parseServicePresentationVariant(
+  value: string,
+): ServicePresentationVariant {
+  if (value === "product" || value === "systems" || value === "advisory") {
+    return value;
+  }
+
+  throw new Error(`Unsupported service presentation variant: ${value}`);
+}
 
 function parseFormConfiguration(raw: RawFormConfiguration): FormConfiguration {
   return {

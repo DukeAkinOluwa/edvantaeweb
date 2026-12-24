@@ -1,0 +1,198 @@
+.hero {
+  background:
+    var(--lighting-white),
+    var(--surface-secondary);
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  align-items: end;
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  max-width: 14ch;
+  font-size: var(--type-page-heading);
+  line-height: var(--leading-heading);
+}
+
+.heroIntroduction {
+  max-width: 46rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--text-secondary);
+  font-size: var(--type-body-large);
+}
+
+.relationship {
+  max-width: 39rem;
+  padding: 1rem 0 1rem clamp(1.25rem, 3vw, 2rem);
+  border-left: 2px solid var(--brand-primary);
+  color: var(--text-primary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: var(--leading-subheading);
+}
+
+.serviceSection {
+  background:
+    var(--lighting-blue),
+    var(--surface-tertiary);
+}
+
+.serviceList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.serviceRow {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.serviceNumber {
+  align-self: start;
+  padding-top: 0.25rem;
+  color: var(--brand-primary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-semibold);
+}
+
+.serviceCopy h2 {
+  max-width: 25ch;
+  font-size: clamp(1.375rem, 2.5vw, 2rem);
+}
+
+.serviceCopy p {
+  max-width: 44rem;
+  margin-top: 0.625rem;
+  color: var(--text-secondary);
+}
+
+.serviceLink {
+  white-space: nowrap;
+}
+
+.serviceLink svg,
+.primaryAction svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.contactSection {
+  background:
+    var(--lighting-blue),
+    var(--gradient-brand);
+}
+
+.contactLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-content-gap);
+}
+
+.contactTitle h2 {
+  max-width: 18ch;
+  color: var(--text-inverse);
+}
+
+.contactDescription {
+  max-width: 40rem;
+  margin-top: 1rem;
+  color: rgb(255 255 255 / 84%);
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.primaryAction {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-secondary);
+  color: var(--brand-navy);
+  font-size: var(--type-button);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.primaryAction:hover {
+  background: var(--brand-pale);
+  color: var(--brand-navy);
+}
+
+.emailLink {
+  min-height: 2.75rem;
+  align-content: center;
+  color: var(--text-inverse);
+  font-size: var(--type-supporting);
+  text-decoration-color: rgb(255 255 255 / 48%);
+  text-underline-offset: 0.25em;
+}
+
+.emailLink:hover {
+  color: var(--text-inverse);
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 64rem) {
+  .heroGrid,
+  .contactLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .relationship {
+    max-width: 48rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .serviceRow {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .serviceLink {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .contactActions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

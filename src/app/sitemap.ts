@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { seo } from "@/data";
+import { seo, services } from "@/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.SITE_URL;
@@ -8,7 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [];
   }
 
-  return [seo.pages.homepage, seo.pages.about].flatMap((page) => {
+  return [
+    seo.pages.homepage,
+    seo.pages.about,
+    ...services.map((service) => service.seo),
+  ].flatMap((page) => {
     if (!page.indexable || !page.canonicalPath) {
       return [];
     }
