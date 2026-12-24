@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "slug": "businesses-and-startups",
+    "title": "Businesses & Startups",
+    "summary": "Technology partnership for businesses and startups.",
+    "audienceSlugs": [
+      "businesses",
+      "startups"
+    ]
+  },
+  {
+    "slug": "education",
+    "title": "Education",
+    "summary": "Educational institutions.",
+    "audienceSlugs": [
+      "educational-institutions"
+    ]
+  },
+  {
+    "slug": "government-and-public-institutions",
+    "title": "Government & Public Institutions",
+    "summary": "Government agencies and public institutions.",
+    "audienceSlugs": [
+      "government-agencies",
+      "public-institutions"
+    ]
+  },
+  {
+    "slug": "associations-and-ngos",
+    "title": "Associations & NGOs",
+    "summary": "Associations and non-governmental organisations.",
+    "audienceSlugs": [
+      "associations",
+      "ngos"
+    ]
+  }
+]

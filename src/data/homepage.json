@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Integrated technology partner",
     "title": "Empowering Collaborative Success",
-    "summary": "An integrated technology partner offering digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
+    "summary": "We bring digital products, connected systems and dependable technical expertise together to help organisations and individuals improve productivity, efficiency and engagement.",
     "primaryAction": {
       "label": "Explore services",
       "href": "/services"
@@ -10,6 +10,20 @@
     "secondaryAction": {
       "label": "Contact us",
       "href": "/contact"
+    }
+  },
+  "sections": {
+    "services": {
+      "title": "Technology, brought together",
+      "summary": "Our work spans product development, technology solutions, systems integration and technical expertise—bringing related needs into one partnership."
+    },
+    "audiences": {
+      "title": "For different needs and contexts",
+      "summary": "We work with businesses, startups, educational institutions, government agencies, public institutions, associations, NGOs and individuals."
+    },
+    "products": {
+      "title": "A product from Edvantae",
+      "summary": "OneCampus is one of Edvantae Digital Hub Limited's products."
     }
   },
   "featuredServiceSlugs": [
@@ -26,5 +40,8 @@
     "associations",
     "ngos",
     "individuals"
+  ],
+  "productSlugs": [
+    "onecampus"
   ]
 }

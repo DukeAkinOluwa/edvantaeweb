@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "slug": "practical-solutions",
+    "title": "Practical solutions",
+    "summary": "Develop and deliver practical technology solutions."
+  },
+  {
+    "slug": "dependable-expertise",
+    "title": "Dependable expertise",
+    "summary": "Provide dependable technical expertise."
+  },
+  {
+    "slug": "collaborative-work",
+    "title": "Collaborative work",
+    "summary": "Collaborate with organisations and individuals to improve productivity, efficiency and engagement."
+  }
+]

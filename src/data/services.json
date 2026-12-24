@@ -2,16 +2,55 @@
   {
     "slug": "digital-products-software-development",
     "title": "Digital Products & Software Development",
-    "summary": "Digital product and software development."
+    "summary": "Digital product and software development shaped around practical needs.",
+    "description": "We develop practical digital products and software with the aim of supporting productivity, efficiency and engagement.",
+    "offerings": [
+      {
+        "slug": "digital-products",
+        "title": "Digital products",
+        "summary": "Digital products developed around organisational and user needs."
+      },
+      {
+        "slug": "software-development",
+        "title": "Software development",
+        "summary": "Software development aligned with defined functional and operational requirements."
+      }
+    ]
   },
   {
     "slug": "technology-solutions-systems-integration",
     "title": "Technology Solutions & Systems Integration",
-    "summary": "Technology solutions and systems integration."
+    "summary": "Technology solutions and systems integration for connected ways of working.",
+    "description": "We provide technology solutions and systems integration in line with organisational needs and the aim of more connected operations.",
+    "offerings": [
+      {
+        "slug": "technology-solutions",
+        "title": "Technology solutions",
+        "summary": "Technology solutions shaped around stated organisational requirements."
+      },
+      {
+        "slug": "systems-integration",
+        "title": "Systems integration",
+        "summary": "Integration of systems to support connected information and processes."
+      }
+    ]
   },
   {
     "slug": "it-consultancy-technical-services",
     "title": "IT Consultancy & Technical Services",
-    "summary": "IT consultancy and technical services."
+    "summary": "IT consultancy and dependable technical expertise.",
+    "description": "We collaborate with organisations and individuals to clarify technology needs and provide relevant technical expertise.",
+    "offerings": [
+      {
+        "slug": "it-consultancy",
+        "title": "IT consultancy",
+        "summary": "IT advice shaped by stated needs and intended outcomes."
+      },
+      {
+        "slug": "technical-services",
+        "title": "Technical services",
+        "summary": "Technical expertise aligned with defined technology requirements."
+      }
+    ]
   }
 ]

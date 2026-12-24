@@ -2,7 +2,9 @@
   "name": "Edvantae Digital Hub Limited",
   "tagline": "Empowering Collaborative Success",
   "registrationNumber": "RC 8887277",
-  "description": "An integrated technology partner offering digital products and software development, technology solutions and systems integration, and IT consultancy and technical services.",
+  "description": "Edvantae Digital Hub Limited is an integrated technology partner bringing together digital products, technology solutions, systems integration, IT consultancy and technical services.",
+  "mission": "To develop and deliver practical technology solutions, provide dependable technical expertise and collaborate with organisations and individuals to improve productivity, efficiency and engagement.",
+  "vision": "To contribute to a more productive and connected world through purposeful technology and innovation.",
   "products": [
     {
       "slug": "onecampus",

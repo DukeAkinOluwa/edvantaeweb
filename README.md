@@ -29,4 +29,4 @@ The root layout provides the global stylesheet, Geist font, and site metadata. T
 - `src/styles/` holds global design tokens. `src/lib/` is for shared pure utilities, and `src/hooks/` for reusable client-side behavior.
 - `src/services/` is reserved for future external integrations. Keep it empty until an actual provider or backend contract is selected; the current project has no backend integration.
 
-Unverified collections remain empty so company facts are not fabricated. Add approved entries to the corresponding JSON files without changing the data-access architecture.
+Content is limited to verified company information and the stated positioning, services, mission, vision, audiences, and values. Keep unsupported portfolio work, vacancies, social accounts, legal policies, insights, and downloads empty until approved information is available. Add approved entries to the corresponding JSON files without changing the data-access architecture.

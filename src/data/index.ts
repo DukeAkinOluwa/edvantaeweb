@@ -1,5 +1,5 @@
 import type {
-  ApproachStep,
+  ApproachPrinciple,
   CareerOpening,
   CompanyProfile,
   ContactContent,
@@ -43,7 +43,7 @@ import seoJson from "./seo.json";
 import socialsJson from "./socials.json";
 import valuesJson from "./values.json";
 
-export const approach: readonly ApproachStep[] = approachJson;
+export const approach: readonly ApproachPrinciple[] = approachJson;
 export const careers: readonly CareerOpening[] = careersJson;
 export const company: CompanyProfile = companyJson;
 export const contact: ContactContent = {
@@ -78,6 +78,19 @@ export const services: readonly Service[] = servicesJson;
 export const seo: SeoContent = seoJson;
 export const socials: readonly SocialLink[] = socialsJson;
 export const values: readonly CoreValue[] = valuesJson;
+
+assertKnownSlugs("homepage service", homepage.featuredServiceSlugs, services);
+assertKnownSlugs("homepage audience", homepage.audienceSlugs, company.audiences);
+assertKnownSlugs("homepage product", homepage.productSlugs, company.products);
+assertKnownSlugs("navigation product", navigation.productSlugs, company.products);
+
+for (const industry of industries) {
+  assertKnownSlugs(
+    `industry ${industry.slug} audience`,
+    industry.audienceSlugs,
+    company.audiences,
+  );
+}
 
 export const content = {
   approach,
@@ -122,4 +135,19 @@ function parseContactFormFieldType(value: string): ContactFormFieldType {
 
 function isContactFormFieldType(value: string): value is ContactFormFieldType {
   return CONTACT_FORM_FIELD_TYPES.some((fieldType) => fieldType === value);
+}
+
+function assertKnownSlugs<T extends { slug: string }>(
+  relationship: string,
+  references: readonly string[],
+  entries: readonly T[],
+): void {
+  const knownSlugs = new Set(entries.map((entry) => entry.slug));
+  const unknownSlugs = references.filter((slug) => !knownSlugs.has(slug));
+
+  if (unknownSlugs.length > 0) {
+    throw new Error(
+      `Unknown ${relationship} slug(s): ${unknownSlugs.join(", ")}`,
+    );
+  }
 }

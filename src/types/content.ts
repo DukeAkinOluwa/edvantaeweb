@@ -25,6 +25,8 @@ export interface CompanyProfile {
   tagline: string;
   registrationNumber: string;
   description: string;
+  mission: string;
+  vision: string;
   products: CompanyProduct[];
   audiences: CompanyAudience[];
 }
@@ -47,13 +49,39 @@ export interface HomepageContent {
     primaryAction: NavigationItem;
     secondaryAction: NavigationItem;
   };
+  sections: {
+    services: {
+      title: string;
+      summary: string;
+    };
+    audiences: {
+      title: string;
+      summary: string;
+    };
+    products: {
+      title: string;
+      summary: string;
+    };
+  };
   featuredServiceSlugs: string[];
   audienceSlugs: string[];
+  productSlugs: string[];
 }
 
-export type Service = ContentEntry;
+export interface ServiceOffering {
+  slug: string;
+  title: string;
+  summary: string;
+}
 
-export type Industry = ContentEntry;
+export interface Service extends ContentEntry {
+  description: string;
+  offerings: ServiceOffering[];
+}
+
+export interface Industry extends ContentEntry {
+  audienceSlugs: string[];
+}
 
 export interface Leader {
   slug: string;
@@ -66,9 +94,10 @@ export interface Leader {
 export interface CoreValue {
   slug: string;
   name: string;
+  description: string;
 }
 
-export interface ApproachStep {
+export interface ApproachPrinciple {
   slug: string;
   title: string;
   summary: string;
