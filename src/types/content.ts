@@ -368,6 +368,32 @@ export interface Industry {
   seo: SeoPageMetadata;
 }
 
+export interface IndustriesPageContent {
+  eyebrow: string;
+  heading: string;
+  introduction: string;
+  scopeNote: string;
+  labels: {
+    breadcrumbHome: string;
+    breadcrumbCurrent: string;
+    pageNavigation: string;
+    audiences: string;
+    needs: string;
+    challenges: string;
+    opportunities: string;
+    services: string;
+    contactAction: string;
+    contactHeading: string;
+    contactDescription: string;
+    emailLabel: string;
+  };
+}
+
+export interface IndustriesCatalogContent {
+  page: IndustriesPageContent;
+  industries: Industry[];
+}
+
 export interface Leader {
   id: string;
   slug: string;

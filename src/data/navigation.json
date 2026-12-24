@@ -82,28 +82,28 @@
               {
                 "id": "businesses-and-enterprises",
                 "label": "Businesses and Enterprises",
-                "href": "/industries/businesses-and-enterprises",
+                "href": "/industries#businesses-and-enterprises",
                 "description": "Software, systems and technical work shaped around business operations.",
                 "visualReference": null
               },
               {
                 "id": "startups-and-entrepreneurs",
                 "label": "Startups and Entrepreneurs",
-                "href": "/industries/startups-and-entrepreneurs",
+                "href": "/industries#startups-and-entrepreneurs",
                 "description": "Product development and technical guidance for defined needs.",
                 "visualReference": null
               },
               {
                 "id": "education-and-educational-institutions",
                 "label": "Education and Educational Institutions",
-                "href": "/industries/education-and-educational-institutions",
+                "href": "/industries#education-and-educational-institutions",
                 "description": "Technology for academic engagement, communication and institutional operations.",
                 "visualReference": null
               },
               {
                 "id": "government-and-public-institutions",
                 "label": "Government and Public Institutions",
-                "href": "/industries/government-and-public-institutions",
+                "href": "/industries#government-and-public-institutions",
                 "description": "Technology considerations for public services and institutional needs.",
                 "visualReference": null
               }
@@ -117,21 +117,21 @@
               {
                 "id": "associations-and-student-bodies",
                 "label": "Associations and Student Bodies",
-                "href": "/industries/associations-and-student-bodies",
+                "href": "/industries#associations-and-student-bodies",
                 "description": "Digital tools and services for member and student communities.",
                 "visualReference": null
               },
               {
                 "id": "ngos-and-development-organisations",
                 "label": "NGOs and Development Organisations",
-                "href": "/industries/ngos-and-development-organisations",
+                "href": "/industries#ngos-and-development-organisations",
                 "description": "Technology solutions considered in the context of organisational programmes.",
                 "visualReference": null
               },
               {
                 "id": "individuals-and-professionals",
                 "label": "Individuals and Professionals",
-                "href": "/industries/individuals-and-professionals",
+                "href": "/industries#individuals-and-professionals",
                 "description": "Practical technology support shaped around individual requirements.",
                 "visualReference": null
               }

@@ -1,4 +1,25 @@
-[
+{
+  "page": {
+    "eyebrow": "Industries and audiences",
+    "heading": "Technology shaped around different contexts.",
+    "introduction": "Edvantae brings software development, technology solutions, systems integration and technical expertise together for the requirements of educational institutions, businesses, startups, public institutions, associations, NGOs, individuals and professionals.",
+    "scopeNote": "These sectors describe audiences whose needs may align with Edvantae's capabilities. Their inclusion does not imply existing clients, partnerships or implementations.",
+    "labels": {
+      "breadcrumbHome": "Home",
+      "breadcrumbCurrent": "Industries and audiences",
+      "pageNavigation": "Industries and audiences",
+      "audiences": "Relevant audiences",
+      "needs": "Organisational and technology needs",
+      "challenges": "Common challenges",
+      "opportunities": "Potential technology opportunities",
+      "services": "Relevant Edvantae services",
+      "contactAction": "Discuss a technology need",
+      "contactHeading": "Explore a technology need together",
+      "contactDescription": "Share your context and requirements with the team to discuss a suitable next step.",
+      "emailLabel": "Email our team"
+    }
+  },
+  "industries": [
   {
     "id": "education-and-educational-institutions",
     "slug": "education-and-educational-institutions",
@@ -307,4 +328,5 @@
       "structuredData": null
     }
   }
-]
+  ]
+}

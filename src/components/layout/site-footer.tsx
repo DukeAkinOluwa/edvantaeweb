@@ -13,6 +13,7 @@ import {
   legal,
   media,
   navigation,
+  seo,
   services,
   socials,
 } from "@/data";
@@ -177,16 +178,12 @@ export async function SiteFooter() {
             <ul className={styles.linkList}>
               {industries.map((industry) => (
                 <li key={industry.id}>
-                  {industry.seo.canonicalPath ? (
-                    <Link
-                      className={styles.footerLink}
-                      href={industry.seo.canonicalPath}
-                    >
-                      {industry.title}
-                    </Link>
-                  ) : (
-                    <span className={styles.footerText}>{industry.title}</span>
-                  )}
+                  <Link
+                    className={styles.footerLink}
+                    href={getIndustrySectionHref(industry.slug)}
+                  >
+                    {industry.title}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -283,6 +280,15 @@ function getFooterNavigationItem(id: string) {
   }
 
   throw new Error(`Unknown footer navigation item "${id}".`);
+}
+
+function getIndustrySectionHref(slug: string): string {
+  const href = seo.pages.industries.canonicalPath;
+  if (!href) {
+    throw new Error("The industries page requires a canonical route.");
+  }
+
+  return `${href}#${slug}`;
 }
 
 function getFooterProduct(slug: string) {

@@ -14,6 +14,8 @@ import type {
   FormValidationRule,
   FormsContent,
   HomepageContent,
+  IndustriesCatalogContent,
+  IndustriesPageContent,
   Industry,
   InsightContent,
   Leader,
@@ -96,6 +98,7 @@ interface RawServicesCatalog extends Omit<ServicesCatalogContent, "services"> {
   services: RawService[];
 }
 
+const rawIndustriesCatalog: IndustriesCatalogContent = industriesJson;
 const rawServicesCatalog: RawServicesCatalog = servicesJson;
 
 export const approach: ApproachContent = approachJson;
@@ -126,7 +129,8 @@ export const homepage: HomepageContent = {
     },
   },
 };
-export const industries: readonly Industry[] = industriesJson;
+export const industriesPage: IndustriesPageContent = rawIndustriesCatalog.page;
+export const industries: readonly Industry[] = rawIndustriesCatalog.industries;
 export const insights: InsightContent = insightsJson;
 export const leadership: readonly Leader[] = leadershipJson;
 export const legal: LegalContent = {
@@ -389,6 +393,7 @@ export const content = {
   forms,
   homepage,
   industries,
+  industriesPage,
   insights,
   leadership,
   legal,
