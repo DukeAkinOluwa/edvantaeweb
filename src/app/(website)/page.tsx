@@ -3,6 +3,10 @@ import {
   HomepageCapabilities,
   HomepageIntroduction,
 } from "@/components/homepage/homepage-content-sections";
+import {
+  HomepageApproach,
+  HomepageIndustries,
+} from "@/components/homepage/homepage-audience-approach-sections";
 
 export default function Home() {
   return (
@@ -10,6 +14,8 @@ export default function Home() {
       <HomepageHero />
       <HomepageIntroduction />
       <HomepageCapabilities />
+      <HomepageIndustries />
+      <HomepageApproach />
     </>
   );
 }
