@@ -70,7 +70,9 @@ interface RawFormField {
 interface RawFormConfiguration {
   id: string;
   title: string;
+  description?: string | null;
   submitLabel: string;
+  unavailableMessage?: string | null;
   enabled: boolean;
   deliveryConfigured: boolean;
   endpoint: string | null;

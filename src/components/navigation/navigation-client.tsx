@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  useEffect,
   useId,
+  useEffect,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
+import { useScrollThreshold } from "@/hooks/use-scroll-threshold";
 import styles from "./site-navigation.module.css";
 import type {
   CallToAction,
@@ -68,26 +69,13 @@ export function NavigationClient({
   const [activeMobileMenuId, setActiveMobileMenuId] = useState<string | null>(
     null,
   );
-  const [isScrolled, setIsScrolled] = useState(false);
+  const isScrolled = useScrollThreshold(12);
   const rootRef = useRef<HTMLElement>(null);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
   const panelRefs = useRef(new Map<string, HTMLDivElement>());
   const mobileMenuId = useId();
   const shortCompanyName = companyName.split(/\s+/)[0] ?? companyName;
-
-  useEffect(() => {
-    const updateScrollState = () => {
-      const nextValue = window.scrollY > 12;
-      setIsScrolled((currentValue) =>
-        currentValue === nextValue ? currentValue : nextValue,
-      );
-    };
-
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
 
   useEffect(() => {
     if (!activeMenuId && !mobileOpen) return;

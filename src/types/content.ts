@@ -566,7 +566,9 @@ export type FormField =
 export interface FormConfiguration {
   id: string;
   title: string;
+  description?: string | null;
   submitLabel: string;
+  unavailableMessage?: string | null;
   enabled: boolean;
   deliveryConfigured: boolean;
   endpoint: string | null;

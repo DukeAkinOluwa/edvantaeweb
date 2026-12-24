@@ -230,7 +230,9 @@
   "newsletter": {
     "id": "newsletter",
     "title": "Newsletter subscription",
+    "description": "Updates from Edvantae Digital Hub Limited.",
     "submitLabel": "Subscribe",
+    "unavailableMessage": "Newsletter sign-up is not available yet.",
     "enabled": false,
     "deliveryConfigured": false,
     "endpoint": null,
