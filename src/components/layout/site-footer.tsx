@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { CheckboxField, FormInput } from "@/components/forms";
-import { Button } from "@/components/ui/button";
+import { NewsletterForm } from "@/components/forms";
 import { PageContainer } from "@/components/ui/page-container";
 import {
   company,
@@ -18,7 +17,6 @@ import {
   socials,
 } from "@/data";
 import type { ContactEmailPurpose } from "@/constants/contact";
-import { getNewsletterFormState } from "@/utils/newsletter-form";
 import styles from "./site-footer.module.css";
 
 const logo = getMediaAsset(media.brand.logo, "site footer logo");
@@ -38,11 +36,6 @@ const generalEmails = footerEmails.filter(
 const footerSocials = socials.links.filter((social) =>
   contact.socialLinkIds.includes(social.id),
 );
-const newsletterFormState = getNewsletterFormState(forms.newsletter);
-const { emailField: newsletterEmailField, consentField: newsletterConsentField } =
-  newsletterFormState;
-const newsletterReady = newsletterFormState.ready;
-
 export async function SiteFooter() {
   const year = await getCopyrightYear();
 
@@ -74,49 +67,16 @@ export async function SiteFooter() {
             aria-labelledby="footer-newsletter-title"
             className={styles.newsletter}
           >
-            <h3 id="footer-newsletter-title">{forms.newsletter.title}</h3>
-            {forms.newsletter.description ? (
-              <p className={styles.newsletterDescription}>
-                {forms.newsletter.description}
-              </p>
-            ) : null}
-            <form
-              action={forms.newsletter.endpoint ?? undefined}
-              aria-labelledby="footer-newsletter-title"
+            <NewsletterForm
+              buttonClassName={styles.subscribeButton}
+              buttonVariant="secondary"
               className={styles.newsletterForm}
-              method="post"
-            >
-              <FormInput
-                disabled={!newsletterReady}
-                hint={
-                  newsletterReady
-                    ? undefined
-                    : forms.newsletter.unavailableMessage
-                }
-                id={`footer-${forms.newsletter.id}-${newsletterEmailField.id}`}
-                label={newsletterEmailField.label}
-                name={newsletterEmailField.id}
-                required={newsletterEmailField.required}
-                type="email"
-              />
-              {newsletterConsentField?.consentText ? (
-                <CheckboxField
-                  disabled={!newsletterReady}
-                  id={`footer-${forms.newsletter.id}-${newsletterConsentField.id}`}
-                  label={newsletterConsentField.consentText}
-                  name={newsletterConsentField.id}
-                  required={newsletterConsentField.required}
-                />
-              ) : null}
-              <Button
-                className={styles.subscribeButton}
-                disabled={!newsletterReady}
-                type="submit"
-                variant="secondary"
-              >
-                {forms.newsletter.submitLabel}
-              </Button>
-            </form>
+              configuration={forms.newsletter}
+              descriptionClassName={styles.newsletterDescription}
+              idPrefix="footer-newsletter"
+              inverse
+              labelledBy="footer-newsletter-title"
+            />
           </section>
         </div>
 

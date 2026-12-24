@@ -1,44 +1,92 @@
 {
   "projectDiscovery": {
     "id": "project-discovery",
-    "title": "Discuss a Project",
+    "title": "Project discovery",
+    "description": "Share a little about your organisation, current needs and intended outcomes.",
     "submitLabel": "Send project enquiry",
+    "submittingLabel": "Submitting...",
+    "unavailableMessage": "Online project enquiries are not configured. Please use the consultancy email address instead.",
+    "developmentSimulationEnabled": true,
+    "developmentSimulationMessage": "Development simulation only: nothing was sent or stored. Use test details and do not enter personal or confidential information.",
     "enabled": false,
     "deliveryConfigured": false,
     "endpoint": null,
-    "successMessage": null,
-    "errorMessage": null,
+    "successMessage": "The connected service accepted your submission. This does not confirm email delivery.",
+    "errorMessage": "The project enquiry could not be submitted. Please try again or use the consultancy email address.",
     "privacyReference": null,
+    "privacyLinkLabel": "Privacy information",
+    "validationMessages": {
+      "required": "Complete this field to continue.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number, including its country code if applicable."
+    },
     "fields": [
       {
         "id": "fullName",
         "label": "Full name",
         "type": "text",
-        "placeholder": null,
+        "placeholder": "Your name",
         "required": true,
-        "validation": [],
+        "validation": [
+          {
+            "type": "minLength",
+            "value": 2,
+            "message": "Enter at least 2 characters."
+          },
+          {
+            "type": "maxLength",
+            "value": 100,
+            "message": "Keep your name to 100 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
-        "id": "organisation",
-        "label": "Organisation",
-        "type": "text",
-        "placeholder": null,
+        "id": "organisationType",
+        "label": "Organisation type",
+        "type": "select",
+        "placeholder": "Choose an organisation type",
         "required": false,
         "validation": [],
-        "conditionalVisibility": null
+        "conditionalVisibility": null,
+        "options": [],
+        "optionsSource": "company.audiences"
+      },
+      {
+        "id": "organisation",
+        "label": "Organisation name",
+        "type": "text",
+        "placeholder": "Your organisation",
+        "required": false,
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 150,
+            "message": "Keep the organisation name to 150 characters or fewer."
+          }
+        ],
+        "conditionalVisibility": {
+          "fieldId": "organisationType",
+          "operator": "notEquals",
+          "value": "individuals"
+        }
       },
       {
         "id": "email",
         "label": "Email address",
         "type": "email",
-        "placeholder": null,
+        "placeholder": "you@example.com",
         "required": true,
         "validation": [
           {
             "type": "email",
             "value": null,
-            "message": null
+            "message": "Enter a valid email address."
+          },
+          {
+            "type": "maxLength",
+            "value": 254,
+            "message": "Keep your email address to 254 characters or fewer."
           }
         ],
         "conditionalVisibility": null
@@ -47,27 +95,22 @@
         "id": "phone",
         "label": "Phone",
         "type": "tel",
-        "placeholder": null,
+        "placeholder": "Include your country code if applicable",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "tel",
+            "value": null,
+            "message": "Enter a valid phone number, including its country code if applicable."
+          }
+        ],
         "conditionalVisibility": null
-      },
-      {
-        "id": "organisationType",
-        "label": "Organisation type",
-        "type": "select",
-        "placeholder": null,
-        "required": false,
-        "validation": [],
-        "conditionalVisibility": null,
-        "options": [],
-        "optionsSource": "company.audiences"
       },
       {
         "id": "requestedService",
         "label": "Service of interest",
         "type": "select",
-        "placeholder": null,
+        "placeholder": "Choose a service (optional)",
         "required": false,
         "validation": [],
         "conditionalVisibility": null,
@@ -78,54 +121,95 @@
         "id": "projectDescription",
         "label": "Project description",
         "type": "textarea",
-        "placeholder": null,
+        "placeholder": "What are you looking to develop or improve?",
         "required": true,
-        "validation": [],
+        "validation": [
+          {
+            "type": "minLength",
+            "value": 20,
+            "message": "Please provide at least 20 characters of context."
+          },
+          {
+            "type": "maxLength",
+            "value": 4000,
+            "message": "Keep this description to 4,000 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "currentChallenges",
         "label": "Current challenges",
         "type": "textarea",
-        "placeholder": null,
+        "placeholder": "What would you like the work to address?",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 2000,
+            "message": "Keep this response to 2,000 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "expectedOutcomes",
         "label": "Expected outcomes",
         "type": "textarea",
-        "placeholder": null,
+        "placeholder": "What would useful progress look like for you?",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 2000,
+            "message": "Keep this response to 2,000 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "budget",
-        "label": "Budget (optional)",
+        "label": "Budget range (optional)",
         "type": "text",
-        "placeholder": null,
+        "placeholder": "Share a range if known, or leave blank",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 200,
+            "message": "Keep this response to 200 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "projectTimeline",
         "label": "Project timeline",
         "type": "text",
-        "placeholder": null,
+        "placeholder": "When would you like to begin?",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 300,
+            "message": "Keep this response to 300 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "additionalInformation",
         "label": "Additional information",
         "type": "textarea",
-        "placeholder": null,
+        "placeholder": "Anything else that would help us understand your enquiry?",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 2000,
+            "message": "Keep this response to 2,000 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
@@ -133,44 +217,70 @@
         "label": "Privacy acknowledgement",
         "type": "checkbox",
         "placeholder": null,
-        "required": false,
+        "required": true,
         "validation": [],
         "conditionalVisibility": null,
-        "consentText": null
+        "consentText": "I understand this development preview does not transmit or retain the information I enter."
       }
     ]
   },
   "careers": {
     "id": "careers",
-    "title": "Careers Enquiry",
+    "title": "Careers enquiry",
     "submitLabel": "Send careers enquiry",
+    "submittingLabel": "Submitting...",
+    "unavailableMessage": "Online application submission is not configured. Information entered here will not be sent or stored.",
+    "developmentSimulationEnabled": true,
+    "developmentSimulationMessage": "Development simulation only: nothing was sent, stored, or uploaded. Use test details and do not attach a real CV.",
     "enabled": false,
     "deliveryConfigured": false,
     "endpoint": null,
-    "successMessage": null,
-    "errorMessage": null,
+    "successMessage": "The connected service accepted your application. This does not confirm email delivery or file storage.",
+    "errorMessage": "The application could not be submitted. Please try again later.",
     "privacyReference": null,
+    "privacyLinkLabel": "Privacy information",
+    "validationMessages": {
+      "required": "Complete this field to continue.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number, including its country code if applicable."
+    },
     "fields": [
       {
         "id": "fullName",
         "label": "Full name",
         "type": "text",
-        "placeholder": null,
+        "placeholder": "Your name",
         "required": true,
-        "validation": [],
+        "validation": [
+          {
+            "type": "minLength",
+            "value": 2,
+            "message": "Enter at least 2 characters."
+          },
+          {
+            "type": "maxLength",
+            "value": 100,
+            "message": "Keep your name to 100 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "email",
         "label": "Email address",
         "type": "email",
-        "placeholder": null,
+        "placeholder": "you@example.com",
         "required": true,
         "validation": [
           {
             "type": "email",
             "value": null,
-            "message": null
+            "message": "Enter a valid email address."
+          },
+          {
+            "type": "maxLength",
+            "value": 254,
+            "message": "Keep your email address to 254 characters or fewer."
           }
         ],
         "conditionalVisibility": null
@@ -179,16 +289,22 @@
         "id": "phone",
         "label": "Phone",
         "type": "tel",
-        "placeholder": null,
+        "placeholder": "Include your country code if applicable",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "tel",
+            "value": null,
+            "message": "Enter a valid phone number, including its country code if applicable."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
         "id": "vacancy",
         "label": "Vacancy",
         "type": "select",
-        "placeholder": null,
+        "placeholder": "Choose a current opportunity",
         "required": false,
         "validation": [],
         "conditionalVisibility": null,
@@ -220,9 +336,15 @@
         "id": "supportingInformation",
         "label": "Supporting information",
         "type": "textarea",
-        "placeholder": null,
+        "placeholder": "Share any additional information relevant to your application",
         "required": false,
-        "validation": [],
+        "validation": [
+          {
+            "type": "maxLength",
+            "value": 3000,
+            "message": "Keep this response to 3,000 characters or fewer."
+          }
+        ],
         "conditionalVisibility": null
       },
       {
@@ -233,7 +355,7 @@
         "required": true,
         "validation": [],
         "conditionalVisibility": null,
-        "consentText": "I acknowledge the privacy information provided with this application."
+        "consentText": "I understand this development preview does not transmit or retain my information or any selected file."
       }
     ]
   },
@@ -242,25 +364,39 @@
     "title": "Newsletter subscription",
     "description": "Updates from Edvantae Digital Hub Limited.",
     "submitLabel": "Subscribe",
-    "unavailableMessage": "Newsletter sign-up is not available yet.",
+    "submittingLabel": "Submitting...",
+    "unavailableMessage": "Newsletter sign-up is not configured, so your email address will not be collected.",
+    "developmentSimulationEnabled": true,
+    "developmentSimulationMessage": "Development simulation only: your email address was not sent or stored.",
     "enabled": false,
     "deliveryConfigured": false,
     "endpoint": null,
-    "successMessage": null,
-    "errorMessage": null,
+    "successMessage": "The connected service accepted your subscription request. This does not confirm email delivery.",
+    "errorMessage": "The subscription could not be submitted. Please try again later.",
     "privacyReference": null,
+    "privacyLinkLabel": "Privacy information",
+    "validationMessages": {
+      "required": "Complete this field to continue.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number, including its country code if applicable."
+    },
     "fields": [
       {
         "id": "email",
         "label": "Email address",
         "type": "email",
-        "placeholder": null,
+        "placeholder": "you@example.com",
         "required": true,
         "validation": [
           {
             "type": "email",
             "value": null,
-            "message": null
+            "message": "Enter a valid email address."
+          },
+          {
+            "type": "maxLength",
+            "value": 254,
+            "message": "Keep your email address to 254 characters or fewer."
           }
         ],
         "conditionalVisibility": null
@@ -270,10 +406,10 @@
         "label": "Email updates consent",
         "type": "checkbox",
         "placeholder": null,
-        "required": false,
+        "required": true,
         "validation": [],
         "conditionalVisibility": null,
-        "consentText": null
+        "consentText": "I understand this development preview does not transmit or retain my email address."
       }
     ]
   }

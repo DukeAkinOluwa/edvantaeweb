@@ -85,13 +85,18 @@ interface RawFormConfiguration {
   title: string;
   description?: string | null;
   submitLabel: string;
+  submittingLabel: string;
   unavailableMessage?: string | null;
+  developmentSimulationEnabled: boolean;
+  developmentSimulationMessage: string;
   enabled: boolean;
   deliveryConfigured: boolean;
   endpoint: string | null;
   successMessage: string | null;
   errorMessage: string | null;
   privacyReference: string | null;
+  privacyLinkLabel: string;
+  validationMessages: FormConfiguration["validationMessages"];
   fields: RawFormField[];
 }
 
@@ -114,6 +119,10 @@ export const careers: CareersContent = careersJson;
 export const company: CompanyProfile = companyJson;
 export const contact: ContactContent = {
   ...contactJson,
+  address: {
+    lines: contactJson.address.lines,
+    formatted: contactJson.address.lines.join(", "),
+  },
   emails: contactJson.emails.map((email) => ({
     ...email,
     purpose: parseContactEmailPurpose(email.purpose),
@@ -221,6 +230,7 @@ assertKnownIds(
 assertReference("contact company name", contact.companyNameReference, "company.name");
 assertReference("SEO site name", seo.siteNameReference, "company.name");
 assertUniqueValues("contact email purpose", contact.emails.map((email) => email.purpose));
+assertCompleteContactDetails();
 const navigationMenuLinks = navigation.primary.flatMap((item) =>
   item.menu
     ? [
@@ -336,6 +346,7 @@ assertMediaReferences(
 
 for (const form of Object.values(forms)) {
   assertUniqueIdentifiers(`form ${form.id} field`, form.fields);
+  assertFormConfiguration(form);
 }
 
 assertCareerFormConfiguration();
@@ -752,6 +763,147 @@ function assertCareerFormConfiguration(): void {
     throw new Error(
       "Careers delivery requires an endpoint and a privacy reference.",
     );
+  }
+}
+
+function assertFormConfiguration(form: FormConfiguration): void {
+  if (
+    form.enabled &&
+    (!form.deliveryConfigured || !form.endpoint || !form.privacyReference)
+  ) {
+    throw new Error(
+      `Enabled form "${form.id}" requires a configured endpoint and privacy reference.`,
+    );
+  }
+
+  if (form.enabled && form.endpoint && !isSecureFormEndpoint(form.endpoint)) {
+    throw new Error(`Enabled form "${form.id}" must use a same-origin or HTTPS endpoint.`);
+  }
+
+  if (form.enabled) {
+    const requiredConsentFields = form.fields.flatMap((field) =>
+      field.type === "checkbox" && field.required ? [field] : [],
+    );
+    if (
+      requiredConsentFields.length === 0 ||
+      requiredConsentFields.some(
+        (field) =>
+          !field.consentText ||
+          field.consentText.toLowerCase().includes("development preview"),
+      )
+    ) {
+      throw new Error(
+        `Enabled form "${form.id}" requires approved consent copy for its privacy acknowledgement.`,
+      );
+    }
+  }
+
+  if (
+    form.developmentSimulationEnabled &&
+    !form.developmentSimulationMessage.trim()
+  ) {
+    throw new Error(
+      `Development simulation for form "${form.id}" requires an explicit notice.`,
+    );
+  }
+
+  const fieldIds = new Set(form.fields.map((field) => field.id));
+  for (const field of form.fields) {
+    if (
+      field.conditionalVisibility &&
+      !fieldIds.has(field.conditionalVisibility.fieldId)
+    ) {
+      throw new Error(
+        `Conditional field "${field.id}" in form "${form.id}" references a missing field.`,
+      );
+    }
+
+    if (
+      field.conditionalVisibility &&
+      field.conditionalVisibility.operator !== "equals" &&
+      field.conditionalVisibility.operator !== "notEquals"
+    ) {
+      throw new Error(
+        `Conditional field "${field.id}" in form "${form.id}" has an unsupported operator.`,
+      );
+    }
+
+    for (const rule of field.validation) {
+      if (
+        rule.type !== "email" &&
+        rule.type !== "tel" &&
+        rule.type !== "minLength" &&
+        rule.type !== "maxLength"
+      ) {
+        throw new Error(
+          `Unsupported validation rule "${rule.type}" in form "${form.id}".`,
+        );
+      }
+
+      if (
+        (rule.type === "minLength" || rule.type === "maxLength") &&
+        (typeof rule.value !== "number" ||
+          !Number.isInteger(rule.value) ||
+          rule.value < 0)
+      ) {
+        throw new Error(
+          `Validation rule "${rule.type}" in form "${form.id}" requires a non-negative integer.`,
+        );
+      }
+    }
+  }
+}
+
+function isSecureFormEndpoint(endpoint: string): boolean {
+  if (endpoint.startsWith("/") && !endpoint.startsWith("//")) {
+    return true;
+  }
+
+  try {
+    return new URL(endpoint).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function assertCompleteContactDetails(): void {
+  const missingPurposes = CONTACT_EMAIL_PURPOSES.filter(
+    (purpose) => !contact.emails.some((email) => email.purpose === purpose),
+  );
+  if (missingPurposes.length > 0) {
+    throw new Error(
+      `Missing contact email purpose(s): ${missingPurposes.join(", ")}.`,
+    );
+  }
+
+  if (contact.address.lines.length === 0) {
+    throw new Error("The contact page requires at least one office address line.");
+  }
+
+  const { latitude, longitude, provider, url } = contact.map;
+  if (
+    (latitude === null) !== (longitude === null) ||
+    (latitude !== null && (latitude < -90 || latitude > 90)) ||
+    (longitude !== null && (longitude < -180 || longitude > 180))
+  ) {
+    throw new Error("Contact map coordinates must be a valid latitude/longitude pair.");
+  }
+
+  if (url) {
+    if (!provider) {
+      throw new Error("A configured map URL requires a map provider.");
+    }
+
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(url);
+    } catch {
+      throw new Error("The configured contact map URL is invalid.");
+    }
+
+    if (parsedUrl.protocol !== "https:") {
+      throw new Error("The configured contact map URL must use HTTPS.");
+    }
   }
 }
 

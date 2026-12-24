@@ -3,6 +3,7 @@
 import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 import Link from "next/link";
+import { useFormSubmission } from "@/hooks/use-form-submission";
 import {
   CheckboxField,
   FieldMessage,
@@ -20,6 +21,9 @@ import type {
   SelectFormField,
   TextFormField,
 } from "@/types/content";
+import {
+  validateFormFields,
+} from "@/utils/form-validation";
 import styles from "./careers.module.css";
 
 type CareersApplicationFormProps = Readonly<{
@@ -29,11 +33,6 @@ type CareersApplicationFormProps = Readonly<{
   cvUpload: CareersContent["cvUpload"];
   copy: CareersContent["page"];
   selectedVacancySlug?: string;
-}>;
-
-type SubmissionStatus = Readonly<{
-  kind: "success" | "error";
-  message: string;
 }>;
 
 export function CareersApplicationForm({
@@ -46,15 +45,14 @@ export function CareersApplicationForm({
 }: CareersApplicationFormProps) {
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | undefined>();
-  const [positionError, setPositionError] = useState<string | undefined>();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionStatus, setSubmissionStatus] =
-    useState<SubmissionStatus | null>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { clearStatus, isSubmitting, mode, status, submit } =
+    useFormSubmission(form);
 
-  if (!form.enabled || !form.privacyReference) {
+  if (mode === "unavailable") {
     return (
       <p className={styles.formUnavailable} role="status">
-        {copy.applicationUnavailableMessage}
+        {copy.formUnavailableMessage}
       </p>
     );
   }
@@ -76,66 +74,59 @@ export function CareersApplicationForm({
     cvUpload.enabled && form.fields.some((field) => field.id === "cv")
       ? requireFileField(form, "cv")
       : null;
-  const canSubmit = form.deliveryConfigured && form.endpoint !== null;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmissionStatus(null);
-    setPositionError(undefined);
+    clearStatus();
+    setErrors({});
 
     const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
     if (expressionOfInterest && openings.length > 0) {
-      const submittedFields = new FormData(formElement);
       if (
-        !submittedFields.get("vacancy") &&
-        !submittedFields.get("expressionOfInterest")
+        !formData.get("vacancy") &&
+        !formData.get("expressionOfInterest")
       ) {
-        setPositionError(copy.positionRequiredMessage);
+        setErrors({ vacancy: copy.positionRequiredMessage });
         formElement.querySelector<HTMLSelectElement>("#vacancy")?.focus();
         return;
       }
     }
 
-    if (!canSubmit || !form.endpoint) {
+    const validationErrors = validateFormFields(
+      form.fields,
+      formData,
+      form.validationMessages,
+      {},
+      !expressionOfInterest && vacancyField ? [vacancyField.id] : [],
+    );
+    if (fileError && cvField) {
+      validationErrors[cvField.id] = fileError;
+    }
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      const firstInvalidField = Object.keys(validationErrors)[0];
+      formElement
+        .querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)
+        ?.focus();
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      const response = await fetch(form.endpoint, {
-        method: "POST",
-        body: new FormData(formElement),
-      });
-
-      if (!response.ok) {
-        setSubmissionStatus({
-          kind: "error",
-          message: form.errorMessage ?? copy.submitErrorMessage,
-        });
-        return;
-      }
-
-      setSubmissionStatus({
-        kind: "success",
-        message: form.successMessage ?? copy.submitSuccessMessage,
-      });
+    const result = await submit(formData);
+    if (result) {
       formElement.reset();
       setSelectedFileName(null);
       setFileError(undefined);
-    } catch {
-      setSubmissionStatus({
-        kind: "error",
-        message: form.errorMessage ?? copy.submitErrorMessage,
-      });
-    } finally {
-      setIsSubmitting(false);
+      setErrors({});
     }
   }
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     setFileError(undefined);
     setSelectedFileName(null);
-    setSubmissionStatus(null);
+    clearStatus();
+    clearFieldError("cv");
 
     const file = event.currentTarget.files?.[0];
     if (!file) {
@@ -158,15 +149,28 @@ export function CareersApplicationForm({
     setSelectedFileName(file.name);
   }
 
+  function clearFieldError(fieldId: string) {
+    setErrors((current) => {
+      if (!(fieldId in current)) {
+        return current;
+      }
+      const next = { ...current };
+      delete next[fieldId];
+      return next;
+    });
+  }
+
   return (
     <form
+      aria-busy={isSubmitting}
       className={styles.applicationForm}
       encType="multipart/form-data"
+      noValidate
       onSubmit={handleSubmit}
     >
-      {!canSubmit ? (
-        <p className={styles.formUnavailable} role="status">
-          {copy.formUnavailableMessage}
+      {mode === "development-simulation" ? (
+        <p className={styles.formUnavailable} role="note">
+          {form.developmentSimulationMessage}
         </p>
       ) : null}
 
@@ -176,6 +180,10 @@ export function CareersApplicationForm({
           id={fullNameField.id}
           label={fullNameField.label}
           name={fullNameField.id}
+          error={errors[fullNameField.id]}
+          onChange={() => clearFieldError(fullNameField.id)}
+          disabled={isSubmitting}
+          placeholder={fullNameField.placeholder ?? undefined}
           required={fullNameField.required}
           type="text"
         />
@@ -184,6 +192,10 @@ export function CareersApplicationForm({
           id={emailField.id}
           label={emailField.label}
           name={emailField.id}
+          error={errors[emailField.id]}
+          onChange={() => clearFieldError(emailField.id)}
+          disabled={isSubmitting}
+          placeholder={emailField.placeholder ?? undefined}
           required={emailField.required}
           type="email"
         />
@@ -192,6 +204,10 @@ export function CareersApplicationForm({
           id={phoneField.id}
           label={phoneField.label}
           name={phoneField.id}
+          error={errors[phoneField.id]}
+          onChange={() => clearFieldError(phoneField.id)}
+          disabled={isSubmitting}
+          placeholder={phoneField.placeholder ?? undefined}
           required={phoneField.required}
           type="tel"
         />
@@ -205,9 +221,10 @@ export function CareersApplicationForm({
               value: opening.slug,
               label: opening.title,
             }))}
-            error={positionError}
-            onChange={() => setPositionError(undefined)}
-            placeholder={copy.positionPlaceholder}
+            error={errors[vacancyField.id]}
+            onChange={() => clearFieldError(vacancyField.id)}
+            placeholder={vacancyField.placeholder ?? copy.positionPlaceholder}
+            disabled={isSubmitting}
             required={!expressionOfInterest}
             defaultValue={selectedVacancySlug ?? ""}
           />
@@ -222,7 +239,9 @@ export function CareersApplicationForm({
                 : interestField.label
             }
             name={interestField.id}
-            onChange={() => setPositionError(undefined)}
+            error={errors[interestField.id]}
+            onChange={() => clearFieldError(interestField.id)}
+            disabled={isSubmitting}
             required={interestField.required || openings.length === 0}
             value="true"
           />
@@ -233,6 +252,10 @@ export function CareersApplicationForm({
           id={supportingInformationField.id}
           label={supportingInformationField.label}
           name={supportingInformationField.id}
+          error={errors[supportingInformationField.id]}
+          onChange={() => clearFieldError(supportingInformationField.id)}
+          disabled={isSubmitting}
+          placeholder={supportingInformationField.placeholder ?? undefined}
           required={supportingInformationField.required}
           rows={5}
         />
@@ -255,6 +278,7 @@ export function CareersApplicationForm({
               id={cvField.id}
               name={cvField.id}
               onChange={handleFileChange}
+              disabled={isSubmitting}
               required={cvField.required}
               type="file"
             />
@@ -277,39 +301,42 @@ export function CareersApplicationForm({
         <div className={styles.privacyField}>
           <CheckboxField
             id={privacyField.id}
-            label={
-              <>
-                {privacyField.consentText ?? privacyField.label}{" "}
-                <Link href={form.privacyReference}>
-                  {copy.privacyLinkLabel}
-                </Link>
-              </>
-            }
+            label={privacyField.consentText ?? privacyField.label}
             name={privacyField.id}
+            error={errors[privacyField.id]}
+            onChange={() => clearFieldError(privacyField.id)}
+            disabled={isSubmitting}
             required={privacyField.required}
             value="true"
           />
+          {form.privacyReference ? (
+            <Link href={form.privacyReference}>
+              {form.privacyLinkLabel}
+            </Link>
+          ) : null}
         </div>
       </div>
 
       <button
         className={styles.submitButton}
-        disabled={!canSubmit || isSubmitting}
+        disabled={isSubmitting}
         type="submit"
       >
-        {isSubmitting ? copy.submittingLabel : form.submitLabel}
+        {isSubmitting ? form.submittingLabel : form.submitLabel}
       </button>
-      {submissionStatus ? (
+      {status ? (
         <p
           aria-live="polite"
           className={
-            submissionStatus.kind === "error"
+            status.kind === "error"
               ? styles.formError
-              : styles.formSuccess
+              : status.kind === "accepted"
+                ? styles.formSuccess
+                : styles.formUnavailable
           }
-          role={submissionStatus.kind === "error" ? "alert" : "status"}
+          role={status.kind === "error" ? "alert" : "status"}
         >
-          {submissionStatus.message}
+          {status.message}
         </p>
       ) : null}
     </form>

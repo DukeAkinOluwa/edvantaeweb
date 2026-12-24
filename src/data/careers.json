@@ -41,12 +41,8 @@
     "formUnavailableMessage": "Online application submission is not configured. Information entered here will not be sent or stored.",
     "fileValidationNote": "File checks happen in your browser and do not replace secure server-side validation.",
     "selectedFileLabel": "Selected file",
-    "submitSuccessMessage": "The application service reported that your submission was successful.",
-    "submitErrorMessage": "The application could not be sent. Please try again later.",
     "fileTypeError": "Choose a file type listed for this application.",
-    "fileSizeError": "The selected file exceeds the configured size limit.",
-    "privacyLinkLabel": "Privacy information",
-    "submittingLabel": "Sending..."
+    "fileSizeError": "The selected file exceeds the configured size limit."
   },
   "expressionOfInterest": {
     "enabled": false,

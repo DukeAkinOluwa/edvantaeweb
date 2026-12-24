@@ -3,15 +3,11 @@ import {
   PageContainer,
   Section,
   SectionHeading,
-  Button,
 } from "@/components/ui";
-import { CheckboxField, FormInput } from "@/components/forms";
+import { NewsletterForm } from "@/components/forms";
 import type { AccordionItemData } from "@/components/ui";
 import { faqs, forms, homepage } from "@/data";
-import { getNewsletterFormState } from "@/utils/newsletter-form";
 import styles from "./homepage-engagement-sections.module.css";
-
-const newsletterState = getNewsletterFormState(forms.newsletter);
 
 type FaqGroup = Readonly<{
   id: string;
@@ -64,7 +60,6 @@ export function HomepageFaqs() {
 
 export function HomepageNewsletter() {
   const section = homepage.sections.newsletter;
-  const { emailField, consentField, ready } = newsletterState;
 
   return (
     <Section
@@ -88,52 +83,13 @@ export function HomepageNewsletter() {
             <p className={styles.newsletterSummary}>{section.summary}</p>
           </div>
 
-          <form
-            action={forms.newsletter.endpoint ?? undefined}
-            aria-labelledby="homepage-newsletter-form-title"
+          <NewsletterForm
+            configuration={forms.newsletter}
             className={styles.newsletterForm}
-            method="post"
-          >
-            <h3 id="homepage-newsletter-form-title">
-              {forms.newsletter.title}
-            </h3>
-            {forms.newsletter.description ? (
-              <p className={styles.formDescription}>
-                {forms.newsletter.description}
-              </p>
-            ) : null}
-            <FormInput
-              disabled={!ready}
-              hint={
-                ready
-                  ? undefined
-                  : (forms.newsletter.unavailableMessage ??
-                    "Newsletter sign-up is not available yet.")
-              }
-              id={`homepage-${forms.newsletter.id}-${emailField.id}`}
-              label={emailField.label}
-              name={emailField.id}
-              required={emailField.required}
-              type="email"
-            />
-            {consentField?.consentText ? (
-              <CheckboxField
-                disabled={!ready}
-                id={`homepage-${forms.newsletter.id}-${consentField.id}`}
-                label={consentField.consentText}
-                name={consentField.id}
-                required={consentField.required}
-              />
-            ) : null}
-            <Button
-              className={styles.newsletterButton}
-              disabled={!ready}
-              type="submit"
-              variant="primary"
-            >
-              {forms.newsletter.submitLabel}
-            </Button>
-          </form>
+            descriptionClassName={styles.formDescription}
+            idPrefix="homepage-newsletter"
+            labelledBy="homepage-newsletter-form-title"
+          />
         </div>
       </PageContainer>
     </Section>

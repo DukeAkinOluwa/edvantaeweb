@@ -99,11 +99,6 @@
   font-size: var(--type-supporting);
 }
 
-.newsletterButton {
-  justify-self: start;
-  min-width: 9rem;
-}
-
 @media (max-width: 64rem) {
   .faqLayout {
     grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr);

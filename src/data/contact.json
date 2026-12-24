@@ -1,7 +1,12 @@
 {
   "companyNameReference": "company.name",
   "address": {
-    "formatted": "8thGear Hub, 41 CMD Road, Secretariat/Magodo, Lagos, Nigeria"
+    "lines": [
+      "8thGear Hub",
+      "41 CMD Road",
+      "Secretariat/Magodo",
+      "Lagos, Nigeria"
+    ]
   },
   "telephone": "08028289332",
   "emails": [
@@ -43,5 +48,28 @@
     "latitude": null,
     "longitude": null
   },
-  "socialLinkIds": []
+  "socialLinkIds": [],
+  "page": {
+    "eyebrow": "Contact",
+    "heading": "Start with the right conversation.",
+    "introduction": "Reach the Edvantae team through the channel best suited to your enquiry, or share a project idea with us.",
+    "communicationHeading": "Choose the right channel",
+    "communicationIntroduction": "For a more direct response, contact the team responsible for your enquiry.",
+    "officeHeading": "Our Lagos office",
+    "addressLabel": "Office address",
+    "telephoneLabel": "Telephone",
+    "hoursHeading": "Business hours",
+    "mapLinkLabel": "View office location",
+    "socialHeading": "Connect with Edvantae",
+    "projectEyebrow": "Project enquiries",
+    "projectHeading": "Let's explore what technology can make possible.",
+    "projectIntroduction": "Share the context, challenges and outcomes you have in mind. For a response, you can also contact the consultancy team directly.",
+    "projectFormHeading": "Project discovery",
+    "projectFormDescription": "A few details will help frame an initial conversation.",
+    "projectAction": {
+      "label": "Discuss a project",
+      "href": "#project-discovery"
+    },
+    "privacyLinkLabel": "Privacy information"
+  }
 }

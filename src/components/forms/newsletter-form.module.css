@@ -1,0 +1,49 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.description {
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+}
+
+.privacyLink {
+  width: fit-content;
+  color: var(--interactive-primary);
+  font-size: var(--type-supporting);
+  text-underline-offset: 0.2em;
+}
+
+.privacyLink:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.notice,
+.feedback {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--brand-primary);
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+}
+
+.feedback {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.error {
+  color: var(--status-error);
+}
+
+.inverse {
+  color: rgb(255 255 255 / 82%);
+}
+
+.inverse.error {
+  color: rgb(255 216 216 / 96%);
+}

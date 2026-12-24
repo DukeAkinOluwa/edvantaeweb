@@ -536,6 +536,7 @@ export interface ContactContent {
   companyNameReference: string;
   address: {
     formatted: string;
+    lines: string[];
   };
   telephone: string;
   emails: ContactEmail[];
@@ -550,6 +551,26 @@ export interface ContactContent {
     longitude: number | null;
   };
   socialLinkIds: string[];
+  page: {
+    eyebrow: string;
+    heading: string;
+    introduction: string;
+    communicationHeading: string;
+    communicationIntroduction: string;
+    officeHeading: string;
+    addressLabel: string;
+    telephoneLabel: string;
+    hoursHeading: string;
+    mapLinkLabel: string;
+    socialHeading: string;
+    projectEyebrow: string;
+    projectHeading: string;
+    projectIntroduction: string;
+    projectFormHeading: string;
+    projectFormDescription: string;
+    projectAction: CallToAction;
+    privacyLinkLabel: string;
+  };
 }
 
 export interface SocialLink {
@@ -693,12 +714,8 @@ export interface CareersContent {
     formUnavailableMessage: string;
     fileValidationNote: string;
     selectedFileLabel: string;
-    submitSuccessMessage: string;
-    submitErrorMessage: string;
     fileTypeError: string;
     fileSizeError: string;
-    privacyLinkLabel: string;
-    submittingLabel: string;
   };
   expressionOfInterest: {
     enabled: boolean;
@@ -824,13 +841,22 @@ export interface FormConfiguration {
   title: string;
   description?: string | null;
   submitLabel: string;
+  submittingLabel: string;
   unavailableMessage?: string | null;
+  developmentSimulationEnabled: boolean;
+  developmentSimulationMessage: string;
   enabled: boolean;
   deliveryConfigured: boolean;
   endpoint: string | null;
   successMessage: string | null;
   errorMessage: string | null;
   privacyReference: string | null;
+  privacyLinkLabel: string;
+  validationMessages: {
+    required: string;
+    email: string;
+    phone: string;
+  };
   fields: FormField[];
 }
 
