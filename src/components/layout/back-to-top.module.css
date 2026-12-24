@@ -21,13 +21,13 @@
 
 .button:hover {
   transform: translateY(-2px);
-  background: var(--brand-primary);
+  background: var(--gradient-brand);
   color: var(--text-inverse);
 }
 
 .button:active {
   transform: translateY(0);
-  background: var(--brand-dark-blue);
+  background: linear-gradient(125deg, var(--brand-dark-blue), var(--brand-primary));
 }
 
 .icon {

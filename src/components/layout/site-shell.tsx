@@ -11,7 +11,7 @@ export function SiteShell({ children }: SiteShellProps) {
   return (
     <>
       <SiteNavigation />
-      <main id="main-content" tabIndex={-1}>
+      <main className="siteMain" id="main-content" tabIndex={-1}>
         {children}
       </main>
       <SiteFooter />

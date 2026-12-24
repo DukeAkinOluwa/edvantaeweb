@@ -1,7 +1,10 @@
 {
   "hero": {
     "order": 1,
-    "videoAsset": null,
+    "videoAsset": {
+      "assetId": "homepage.hero-background-video",
+      "isPlaceholder": true
+    },
     "posterImage": {
       "assetId": "homepage.hero-poster",
       "isPlaceholder": true

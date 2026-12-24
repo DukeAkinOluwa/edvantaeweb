@@ -326,6 +326,19 @@
       "license": null
     },
     {
+      "id": "homepage.hero-background-video",
+      "src": "/videos/hero-motion-placeholder.mp4",
+      "kind": "video",
+      "mimeType": "video/mp4",
+      "width": null,
+      "height": null,
+      "alt": "Temporary abstract animated background video for the homepage hero",
+      "isPlaceholder": true,
+      "animation": null,
+      "source": null,
+      "license": null
+    },
+    {
       "id": "seo.default-social-preview",
       "src": "/placeholders/social/placeholder-open-graph.svg",
       "kind": "image",

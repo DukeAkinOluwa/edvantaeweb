@@ -17,7 +17,7 @@ export type ButtonProps = Omit<
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border border-transparent bg-interactive-primary text-text-inverse hover:bg-interactive-primary-hover active:bg-interactive-primary-active disabled:bg-interactive-disabled disabled:hover:bg-interactive-disabled",
+    "border border-transparent bg-gradient-to-br from-brand-navy via-brand-dark-blue to-brand-primary text-text-inverse shadow-soft hover:brightness-110 active:brightness-95 disabled:bg-interactive-disabled disabled:hover:brightness-100",
   secondary:
     "border border-border-default bg-surface-secondary text-text-primary hover:border-brand-secondary hover:bg-surface-tertiary active:bg-surface-accent disabled:border-border-default disabled:bg-surface-tertiary disabled:hover:border-border-default disabled:hover:bg-surface-tertiary",
 };

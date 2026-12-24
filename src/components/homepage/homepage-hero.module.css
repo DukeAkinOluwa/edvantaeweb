@@ -2,11 +2,11 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: calc(100svh - 7rem);
-  min-height: calc(100dvh - 7rem);
+  min-height: 100svh;
+  min-height: 100dvh;
   align-items: center;
   overflow: hidden;
-  padding-block: clamp(2.5rem, 6vh, 4.75rem);
+  padding-block: clamp(9rem, 18vh, 12rem) clamp(3.5rem, 7vh, 6rem);
   background: var(--brand-navy);
   color: var(--text-inverse);
 }
@@ -120,7 +120,7 @@
   padding: 0.5rem 1.75rem;
   border: 1px solid var(--brand-primary);
   border-radius: var(--radius-control);
-  background: var(--brand-primary);
+  background: var(--gradient-brand);
   color: var(--text-inverse);
   font-size: var(--type-button);
   font-weight: var(--weight-semibold);

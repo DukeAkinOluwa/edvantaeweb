@@ -16,11 +16,13 @@
 }
 
 .navigation {
-  position: sticky;
+  position: fixed;
   z-index: var(--z-sticky);
   top: var(--space-4);
+  left: 50%;
   width: min(calc(100% - 2 * var(--space-page-gutter)), var(--layout-wide));
-  margin: var(--space-4) auto 0;
+  margin: 0;
+  transform: translateX(-50%);
 }
 
 .bar {
@@ -31,12 +33,12 @@
   justify-content: space-between;
   gap: clamp(0.75rem, 1.7vw, 1.5rem);
   padding: 0.5rem clamp(0.875rem, 2vw, 1.75rem);
-  border: 1px solid rgb(227 234 245 / 92%);
+  border: 1px solid rgb(255 255 255 / 34%);
   border-radius: var(--radius-xl);
-  background: rgb(250 251 253 / 96%);
-  box-shadow: var(--elevation-soft);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  backdrop-filter: blur(14px) saturate(130%);
+  background: rgb(255 255 255 / 68%);
+  box-shadow: 0 14px 42px rgb(7 24 58 / 12%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
   transition:
     background-color var(--motion-duration-standard) var(--motion-easing-standard),
     box-shadow var(--motion-duration-standard) var(--motion-easing-standard),
@@ -44,11 +46,11 @@
 }
 
 .navigation[data-scrolled="true"] .bar {
-  border-color: rgb(203 214 232 / 92%);
-  background: rgb(250 251 253 / 98%);
-  box-shadow: var(--elevation-raised);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
+  border-color: rgb(255 255 255 / 48%);
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 18px 48px rgb(7 24 58 / 16%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  backdrop-filter: blur(28px) saturate(175%);
 }
 
 .brand {
@@ -177,7 +179,7 @@
   padding: 0.25rem 0.875rem;
   border: 1px solid var(--brand-primary);
   border-radius: var(--radius-control);
-  background: var(--brand-primary);
+  background: var(--gradient-brand);
   color: var(--text-inverse);
   font-size: 0.8125rem;
   font-weight: var(--weight-semibold);
@@ -192,7 +194,7 @@
 .projectCta:hover,
 .mobileCta:hover {
   border-color: var(--brand-dark-blue);
-  background: var(--brand-dark-blue);
+  background: linear-gradient(125deg, var(--brand-dark-blue), var(--brand-primary));
   color: var(--text-inverse);
 }
 
@@ -358,10 +360,11 @@
 }
 
 .mobilePanel {
-  position: absolute;
-  top: calc(100% + 0.625rem);
-  right: 0;
-  left: 0;
+  position: fixed;
+  z-index: var(--z-overlay);
+  top: 5.75rem;
+  right: var(--space-page-gutter);
+  left: var(--space-page-gutter);
   max-height: calc(100svh - 7rem);
   overflow-y: auto;
   overscroll-behavior: contain;

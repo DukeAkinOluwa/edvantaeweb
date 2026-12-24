@@ -60,9 +60,42 @@
 }
 
 .newsletter {
-  background:
-    var(--lighting-white),
-    var(--surface-tertiary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(1rem, 3vw, 2.5rem) var(--space-page-gutter);
+  width: calc(100% - 2 * var(--space-page-gutter));
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--gradient-brand);
+  box-shadow: 0 24px 64px rgb(16 35 74 / 22%), 0 4px 18px rgb(16 35 74 / 10%);
+}
+
+.newsletter::before,
+.newsletter::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(9rem, 20vw, 17rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 12%), transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+
+.newsletter::before { top: -48%; left: 8%; }
+.newsletter::after { right: 4%; bottom: -62%; }
+
+.newsletter :global(h2),
+.newsletter :global(h3),
+.newsletter :global(p),
+.newsletter :global(label),
+.newsletter .formDescription { color: var(--text-inverse); }
+
+.newsletter :global(input) {
+  border-color: rgb(255 255 255 / 38%);
+  background: rgb(255 255 255 / 94%);
 }
 
 .newsletterLayout {

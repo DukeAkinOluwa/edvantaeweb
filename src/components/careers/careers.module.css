@@ -132,7 +132,7 @@
   right: 1rem;
   left: 0;
   height: 2px;
-  background: var(--brand-primary);
+  background: var(--gradient-brand);
   content: "";
 }
 
@@ -255,7 +255,7 @@
   padding: 0.75rem 1.25rem;
   border: 1px solid var(--brand-primary);
   border-radius: var(--radius-control);
-  background: var(--brand-primary);
+  background: var(--gradient-brand);
   color: var(--text-inverse);
   cursor: pointer;
   font: inherit;
@@ -265,7 +265,7 @@
 
 .submitButton:hover:not(:disabled) {
   border-color: var(--brand-dark-blue);
-  background: var(--brand-dark-blue);
+  background: linear-gradient(125deg, var(--brand-dark-blue), var(--brand-primary));
 }
 
 .submitButton:disabled {

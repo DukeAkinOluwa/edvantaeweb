@@ -13,14 +13,13 @@ import {
 } from "@/components/homepage/homepage-engagement-sections";
 import { HomepageFeaturedPortfolio } from "@/components/homepage/homepage-featured-portfolio";
 import {
-  HomepageCorporateInformation,
   HomepageProjectContactCta,
   HomepageWhyEdvantae,
 } from "@/components/homepage/homepage-trust-sections";
 
 export default function Home() {
   return (
-    <>
+    <div className="homepageCanvas">
       <HomepageHero />
       <HomepageIntroduction />
       <HomepageCapabilities />
@@ -28,10 +27,9 @@ export default function Home() {
       <HomepageApproach />
       <HomepageFeaturedPortfolio />
       <HomepageWhyEdvantae />
-      <HomepageCorporateInformation />
       <HomepageProjectContactCta />
       <HomepageFaqs />
       <HomepageNewsletter />
-    </>
+    </div>
   );
 }

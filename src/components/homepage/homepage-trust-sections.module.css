@@ -150,11 +150,32 @@
 }
 
 .projectCta {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background:
-    var(--lighting-blue),
-    var(--gradient-brand);
+  margin: clamp(1rem, 3vw, 2.5rem) var(--space-page-gutter);
+  width: calc(100% - 2 * var(--space-page-gutter));
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--gradient-brand);
+  box-shadow: 0 24px 64px rgb(16 35 74 / 22%), 0 4px 18px rgb(16 35 74 / 10%);
 }
+
+.projectCta::before,
+.projectCta::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(10rem, 24vw, 20rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 13%), rgb(255 255 255 / 2%) 68%, transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+
+.projectCta::before { top: -48%; left: 4%; }
+.projectCta::after { right: 5%; bottom: -62%; width: clamp(8rem, 18vw, 15rem); }
 
 .projectCtaContainer {
   position: relative;
