@@ -17,6 +17,8 @@ import type {
   IndustriesCatalogContent,
   IndustriesPageContent,
   Industry,
+  LeadershipCatalogContent,
+  LeadershipPageContent,
   InsightContent,
   Leader,
   LegalContent,
@@ -99,6 +101,7 @@ interface RawServicesCatalog extends Omit<ServicesCatalogContent, "services"> {
 }
 
 const rawIndustriesCatalog: IndustriesCatalogContent = industriesJson;
+const rawLeadershipCatalog: LeadershipCatalogContent = leadershipJson;
 const rawServicesCatalog: RawServicesCatalog = servicesJson;
 
 export const approach: ApproachContent = approachJson;
@@ -132,7 +135,8 @@ export const homepage: HomepageContent = {
 export const industriesPage: IndustriesPageContent = rawIndustriesCatalog.page;
 export const industries: readonly Industry[] = rawIndustriesCatalog.industries;
 export const insights: InsightContent = insightsJson;
-export const leadership: readonly Leader[] = leadershipJson;
+export const leadershipPage: LeadershipPageContent = rawLeadershipCatalog.page;
+export const leadership: readonly Leader[] = rawLeadershipCatalog.leaders;
 export const legal: LegalContent = {
   ...legalJson,
   privacyPolicy: {
@@ -396,6 +400,7 @@ export const content = {
   industriesPage,
   insights,
   leadership,
+  leadershipPage,
   legal,
   media,
   navigation,

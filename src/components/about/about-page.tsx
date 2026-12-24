@@ -4,6 +4,8 @@ import {
   approach,
   company,
   contact,
+  leadershipPage,
+  seo,
   services,
   values,
 } from "@/data";
@@ -35,9 +37,13 @@ export function AboutPage() {
   const generalEmail = contact.emails.find(
     (email) => email.purpose === "general",
   );
+  const leadershipHref = seo.pages.leadership.canonicalPath;
 
   if (!generalEmail) {
     throw new Error("The About page requires a verified general contact email.");
+  }
+  if (!leadershipHref) {
+    throw new Error("The About page requires a leadership page route.");
   }
 
   return (
@@ -64,6 +70,13 @@ export function AboutPage() {
               </h1>
               <p className={styles.heroIntroduction}>{company.positioning}</p>
               <p className={styles.heroDetail}>{about.hero.detail}</p>
+              <TextLink
+                className={styles.leadershipLink}
+                href={leadershipHref}
+                trailingIcon={<ArrowIcon />}
+              >
+                {leadershipPage.labels.aboutLinkLabel}
+              </TextLink>
             </div>
             <div className={styles.heroVisual}>
               <div aria-hidden="true" className={styles.orbit}>

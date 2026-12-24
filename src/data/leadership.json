@@ -1,4 +1,17 @@
-[
+{
+  "page": {
+    "eyebrow": "Leadership",
+    "heading": "Meet Edvantae's leadership.",
+    "introduction": "The leadership team of Edvantae Digital Hub Limited.",
+    "labels": {
+      "breadcrumbHome": "Home",
+      "breadcrumbAbout": "About",
+      "breadcrumbCurrent": "Leadership",
+      "aboutLinkLabel": "Meet the leadership team",
+      "professionalBackground": "Professional background"
+    }
+  },
+  "leaders": [
   {
     "id": "akinoluwa-akinduko",
     "slug": "akinoluwa-akinduko",
@@ -29,4 +42,5 @@
     "socialLinks": [],
     "displayOrder": 2
   }
-]
+  ]
+}

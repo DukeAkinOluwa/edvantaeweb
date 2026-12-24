@@ -51,6 +51,10 @@
   color: var(--text-secondary);
 }
 
+.leadershipLink {
+  margin-top: 1rem;
+}
+
 .heroVisual {
   position: relative;
   display: grid;

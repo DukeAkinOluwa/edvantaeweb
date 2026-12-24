@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     seo.pages.homepage,
     seo.pages.about,
+    seo.pages.leadership,
     seo.pages.industries,
     ...services.map((service) => service.seo),
   ].flatMap((page) => {

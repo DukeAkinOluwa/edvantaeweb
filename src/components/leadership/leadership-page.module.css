@@ -1,0 +1,223 @@
+.hero {
+  background:
+    var(--lighting-white),
+    var(--surface-secondary);
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.heroCopy {
+  max-width: 70rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  max-width: 16ch;
+  font-size: var(--type-page-heading);
+  line-height: var(--leading-heading);
+}
+
+.heroIntroduction {
+  max-width: 42rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--text-secondary);
+  font-size: var(--type-body-large);
+}
+
+.leadership {
+  background:
+    var(--lighting-blue),
+    var(--surface-tertiary);
+}
+
+.leaderList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.leaderRow {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.leaderRow:nth-child(even) .portraitFrame {
+  order: 2;
+}
+
+.leaderRow:nth-child(even) .profileCopy {
+  order: 1;
+}
+
+.profileWithoutPortrait {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  max-width: 36rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgb(42 83 190 / 18%);
+  border-radius: var(--radius-lg);
+  background: var(--surface-secondary);
+  box-shadow: var(--elevation-soft);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--motion-duration-slow)
+    var(--motion-easing-standard);
+}
+
+.lightEdge {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: inherit;
+  box-shadow:
+    inset 1px 0 0 rgb(255 255 255 / 34%),
+    inset 0 0 20px rgb(42 83 190 / 8%);
+  opacity: 0.75;
+  pointer-events: none;
+  transition:
+    border-color var(--motion-duration-standard) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-standard) var(--motion-easing-standard),
+    opacity var(--motion-duration-standard) var(--motion-easing-standard);
+}
+
+.displayOrder {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--brand-primary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-semibold);
+}
+
+.leaderName {
+  max-width: 15ch;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: var(--leading-heading);
+}
+
+.position {
+  margin-top: 0.625rem;
+  color: var(--brand-primary);
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-medium);
+}
+
+.shortBiography,
+.fullBiography,
+.background p {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.background {
+  max-width: 42rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.background h3 {
+  color: var(--text-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.background p {
+  margin-top: 0.625rem;
+}
+
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLinks a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: var(--radius-control);
+  color: var(--interactive-primary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-medium);
+  text-underline-offset: 0.25em;
+}
+
+.socialLinks a:hover {
+  color: var(--interactive-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+.socialLinks a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portraitFrame:hover .portrait {
+    transform: scale(1.015);
+  }
+
+  .portraitFrame:hover .lightEdge {
+    border-color: rgb(42 83 190 / 48%);
+    box-shadow:
+      inset 1px 0 0 rgb(255 255 255 / 54%),
+      inset 0 0 24px rgb(42 83 190 / 16%);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 48rem) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .leaderRow:nth-child(even) .portraitFrame,
+  .leaderRow:nth-child(even) .profileCopy {
+    order: initial;
+  }
+
+  .portraitFrame {
+    max-width: 32rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait,
+  .lightEdge {
+    transition: none;
+  }
+}

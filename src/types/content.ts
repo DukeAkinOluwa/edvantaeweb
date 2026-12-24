@@ -407,6 +407,24 @@ export interface Leader {
   displayOrder: number;
 }
 
+export interface LeadershipPageContent {
+  eyebrow: string;
+  heading: string;
+  introduction: string;
+  labels: {
+    breadcrumbHome: string;
+    breadcrumbAbout: string;
+    breadcrumbCurrent: string;
+    aboutLinkLabel: string;
+    professionalBackground: string;
+  };
+}
+
+export interface LeadershipCatalogContent {
+  page: LeadershipPageContent;
+  leaders: Leader[];
+}
+
 export interface CoreValue {
   id: string;
   slug: string;
