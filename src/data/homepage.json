@@ -132,6 +132,7 @@
     "whyEdvantae": {
       "order": 7,
       "heading": "Why Edvantae",
+      "partnershipStatement": "We approach technology as a continuing partnership, revisiting solutions as needs and priorities evolve.",
       "differentiatorIds": [
         "integrated-expertise",
         "needs-based-solutions",
@@ -147,7 +148,8 @@
         "company.name",
         "company.registrationNumber",
         "contact.address",
-        "contact.telephone"
+        "contact.telephone",
+        "contact.emails"
       ]
     },
     "projectContactCta": {

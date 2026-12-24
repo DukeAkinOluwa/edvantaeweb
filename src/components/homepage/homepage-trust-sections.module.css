@@ -1,0 +1,297 @@
+.sectionNumber {
+  margin-bottom: 1rem;
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+}
+
+.why {
+  background:
+    var(--lighting-white),
+    var(--surface-tertiary);
+}
+
+.whyHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+  align-items: end;
+  gap: var(--space-content-gap);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.whyHeading,
+.corporateHeading,
+.projectCtaHeading {
+  max-width: 100%;
+}
+
+.whyHeading h2,
+.corporateHeading h2 {
+  max-width: 17ch;
+  font-size: clamp(2.125rem, 3.5vw, 3.5rem);
+  line-height: var(--leading-heading);
+}
+
+.partnershipStatement {
+  max-width: 38rem;
+  padding-bottom: 0.375rem;
+  color: var(--text-secondary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-subheading);
+}
+
+.differentiatorList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.differentiator {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.differentiatorNumber {
+  padding-top: 0.15rem;
+  color: var(--brand-primary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-semibold);
+}
+
+.differentiator h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+}
+
+.differentiator p {
+  max-width: 34rem;
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+}
+
+.corporateLayout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: var(--space-content-gap);
+}
+
+.corporateFacts {
+  margin: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.corporateFact {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.55fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.corporateFact dt {
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+  font-weight: var(--weight-medium);
+}
+
+.corporateFact dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--type-supporting);
+}
+
+.corporateFact dd a,
+.profileDownload {
+  color: var(--brand-primary);
+  font-weight: var(--weight-medium);
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+}
+
+.corporateFact dd a:hover,
+.profileDownload:hover {
+  color: var(--interactive-primary-hover);
+  text-decoration-color: currentColor;
+}
+
+.corporateFact address {
+  font-style: normal;
+}
+
+.emailList {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emailList li {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.emailList li span {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+}
+
+.projectCta {
+  overflow: hidden;
+  background:
+    var(--lighting-blue),
+    var(--gradient-brand);
+}
+
+.projectCtaContainer {
+  position: relative;
+}
+
+.ctaEyebrow {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  color: rgb(255 255 255 / 76%);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+}
+
+.projectCtaLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-content-gap);
+}
+
+.projectCtaHeading h2 {
+  max-width: 17ch;
+  color: var(--text-inverse);
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  line-height: var(--leading-heading);
+}
+
+.projectCtaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--type-button);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.primaryAction {
+  background: var(--surface-secondary);
+  color: var(--brand-navy);
+}
+
+.primaryAction:hover {
+  background: var(--brand-pale);
+  color: var(--brand-navy);
+}
+
+.secondaryAction {
+  border-color: rgb(255 255 255 / 48%);
+  color: var(--text-inverse);
+}
+
+.secondaryAction:hover {
+  border-color: var(--text-inverse);
+  background: rgb(255 255 255 / 10%);
+  color: var(--text-inverse);
+}
+
+.primaryAction svg,
+.secondaryAction svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+@media (max-width: 64rem) {
+  .corporateLayout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .projectCtaLayout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 48rem) {
+  .whyHeader,
+  .corporateLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .differentiatorList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .differentiator:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  .corporateFact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .projectCtaActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .whyHeading h2,
+  .corporateHeading h2 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .secondaryAction {
+    transition: none;
+  }
+}

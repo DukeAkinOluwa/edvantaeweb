@@ -1,0 +1,150 @@
+.sectionNumber {
+  margin-bottom: 1rem;
+  color: var(--brand-primary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-supporting);
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: var(--space-content-gap);
+}
+
+.faqIntroduction {
+  position: sticky;
+  top: 8rem;
+}
+
+.faqHeading {
+  max-width: 100%;
+}
+
+.faqHeading h2,
+.newsletterHeading h2 {
+  max-width: 16ch;
+  font-size: clamp(2.125rem, 3.5vw, 3.5rem);
+  line-height: var(--leading-heading);
+}
+
+.faqGroups {
+  border-top: 1px solid var(--border-strong);
+}
+
+.faqGroup {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.faqGroup h3 {
+  padding-top: 1rem;
+  font-size: var(--type-supporting);
+  line-height: var(--leading-subheading);
+}
+
+.faqAccordion {
+  min-width: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.faqAccordion summary {
+  font-size: var(--type-body);
+}
+
+.newsletter {
+  background:
+    var(--lighting-white),
+    var(--surface-tertiary);
+}
+
+.newsletterLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+  align-items: start;
+  gap: var(--space-content-gap);
+}
+
+.newsletterHeading {
+  max-width: 100%;
+}
+
+.newsletterSummary {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: var(--type-body-large);
+}
+
+.newsletterForm {
+  display: grid;
+  gap: 1rem;
+  padding-top: 2.25rem;
+}
+
+.newsletterForm h3 {
+  font-size: var(--type-subheading);
+}
+
+.formDescription {
+  margin-top: -0.5rem;
+  color: var(--text-secondary);
+  font-size: var(--type-supporting);
+}
+
+.newsletterButton {
+  justify-self: start;
+  min-width: 9rem;
+}
+
+@media (max-width: 64rem) {
+  .faqLayout {
+    grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .faqLayout,
+  .newsletterLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .faqIntroduction {
+    position: static;
+  }
+
+  .faqHeading h2,
+  .newsletterHeading h2 {
+    max-width: 100%;
+  }
+
+  .faqGroup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 1rem;
+  }
+
+  .faqGroup h3 {
+    padding-top: 0;
+  }
+
+  .newsletterForm {
+    max-width: 38rem;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .faqHeading h2,
+  .newsletterHeading h2 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+}

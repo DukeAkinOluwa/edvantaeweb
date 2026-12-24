@@ -17,6 +17,7 @@ import {
   socials,
 } from "@/data";
 import type { ContactEmailPurpose } from "@/constants/contact";
+import { getNewsletterFormState } from "@/utils/newsletter-form";
 import styles from "./site-footer.module.css";
 
 const logo = getMediaAsset(media.brand.logo, "site footer logo");
@@ -36,17 +37,10 @@ const generalEmails = footerEmails.filter(
 const footerSocials = socials.links.filter((social) =>
   contact.socialLinkIds.includes(social.id),
 );
-const newsletterEmailField = getNewsletterEmailField();
-const newsletterConsentField = forms.newsletter.fields.find(
-  (field) => field.type === "checkbox",
-);
-
-const newsletterReady =
-  forms.newsletter.enabled &&
-  forms.newsletter.deliveryConfigured &&
-  Boolean(forms.newsletter.endpoint) &&
-  Boolean(forms.newsletter.privacyReference) &&
-  Boolean(newsletterConsentField?.consentText);
+const newsletterFormState = getNewsletterFormState(forms.newsletter);
+const { emailField: newsletterEmailField, consentField: newsletterConsentField } =
+  newsletterFormState;
+const newsletterReady = newsletterFormState.ready;
 
 export async function SiteFooter() {
   const year = await getCopyrightYear();
@@ -307,14 +301,4 @@ function getFooterContactEmail(purpose: ContactEmailPurpose) {
     throw new Error(`Missing footer contact email for "${purpose}".`);
   }
   return email;
-}
-
-function getNewsletterEmailField() {
-  const emailField = forms.newsletter.fields.find(
-    (field) => field.type === "email",
-  );
-  if (!emailField) {
-    throw new Error("The newsletter form must define an email field.");
-  }
-  return emailField;
 }

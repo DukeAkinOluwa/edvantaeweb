@@ -209,6 +209,7 @@ export interface HomepageContent {
     whyEdvantae: {
       order: number;
       heading: string;
+      partnershipStatement: string;
       differentiatorIds: string[];
     };
     corporateTrust: {
