@@ -105,10 +105,35 @@ export interface NavigationItem {
   id: string;
   label: string;
   href: string;
+  menu: NavigationMegaMenu | null;
+}
+
+export interface NavigationMenuLink {
+  id: string;
+  label: string;
+  href: string;
+  description: string | null;
+  visualReference: MediaAssetReference | null;
+}
+
+export interface NavigationMenuGroup {
+  id: string;
+  heading: string;
+  description: string | null;
+  links: NavigationMenuLink[];
+}
+
+export interface NavigationMegaMenu {
+  heading: string;
+  description: string;
+  overview: NavigationMenuLink | null;
+  groups: NavigationMenuGroup[];
+  featured: NavigationMenuLink | null;
 }
 
 export interface NavigationContent {
   primary: NavigationItem[];
+  cta: CallToAction & { id: string; mobileLabel: string };
   productSlugs: string[];
   footer: {
     itemIds: string[];

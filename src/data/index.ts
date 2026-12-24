@@ -158,7 +158,10 @@ assertKnownIds(
 assertKnownIds("homepage FAQ category", homepage.sections.faqs.categoryIds, faqs.categories);
 assertKnownSlugs("navigation product", navigation.productSlugs, company.products);
 assertKnownSlugs("footer product", navigation.footer.productSlugs, company.products);
-assertKnownIds("footer navigation item", navigation.footer.itemIds, navigation.primary);
+assertKnownIds("footer navigation item", navigation.footer.itemIds, [
+  ...navigation.primary,
+  navigation.cta,
+]);
 assertKnownIds("contact social link", contact.socialLinkIds, socials.links);
 assertKnownSlugs("career value", careers.valueSlugs, values);
 assertKnownIds("homepage form", [homepage.sections.newsletter.formId], Object.values(forms));
@@ -170,7 +173,24 @@ assertKnownIds(
 assertReference("contact company name", contact.companyNameReference, "company.name");
 assertReference("SEO site name", seo.siteNameReference, "company.name");
 assertUniqueValues("contact email purpose", contact.emails.map((email) => email.purpose));
-assertUniqueIdentifiers("navigation item", navigation.primary);
+const navigationMenuLinks = navigation.primary.flatMap((item) =>
+  item.menu
+    ? [
+        ...(item.menu.overview ? [item.menu.overview] : []),
+        ...item.menu.groups.flatMap((group) => group.links),
+        ...(item.menu.featured ? [item.menu.featured] : []),
+      ]
+    : [],
+);
+assertUniqueIdentifiers("navigation element", [
+  ...navigation.primary,
+  navigation.cta,
+  ...navigationMenuLinks,
+]);
+assertMediaReferences(
+  "navigation menu visual",
+  navigationMenuLinks.map((link) => link.visualReference),
+);
 assertUniqueIdentifiers("company audience", company.audiences);
 assertUniqueIdentifiers("company product", company.products);
 assertUniqueIdentifiers("company differentiator", company.differentiators);

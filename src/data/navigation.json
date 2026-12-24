@@ -3,44 +3,196 @@
     {
       "id": "home",
       "label": "Home",
-      "href": "/"
+      "href": "/",
+      "menu": null
     },
     {
       "id": "about",
       "label": "About",
-      "href": "/about"
+      "href": "/about",
+      "menu": null
     },
     {
       "id": "services",
       "label": "Services",
-      "href": "/services"
+      "href": "/services",
+      "menu": {
+        "heading": "Integrated technology capabilities",
+        "description": "Explore practical digital, systems and technical services shaped around your needs.",
+        "overview": {
+          "id": "services-overview",
+          "label": "All services",
+          "href": "/services",
+          "description": "Explore Edvantae's full range of services.",
+          "visualReference": null
+        },
+        "groups": [
+          {
+            "id": "core-capabilities",
+            "heading": "Our capabilities",
+            "description": null,
+            "links": [
+              {
+                "id": "digital-products-software-development",
+                "label": "Digital Products & Software Development",
+                "href": "/services/digital-products-software-development",
+                "description": "Digital products and software shaped around practical needs.",
+                "visualReference": null
+              },
+              {
+                "id": "technology-solutions-systems-integration",
+                "label": "Technology Solutions & Systems Integration",
+                "href": "/services/technology-solutions-systems-integration",
+                "description": "Technology implementation and connected systems shaped around organisational needs.",
+                "visualReference": null
+              },
+              {
+                "id": "it-consultancy-technical-services",
+                "label": "IT Consultancy & Technical Services",
+                "href": "/services/it-consultancy-technical-services",
+                "description": "Technology advice, technical expertise and support shaped around stated needs.",
+                "visualReference": null
+              }
+            ]
+          }
+        ],
+        "featured": null
+      }
     },
     {
       "id": "industries",
       "label": "Industries",
-      "href": "/industries"
+      "href": "/industries",
+      "menu": {
+        "heading": "Technology for different contexts",
+        "description": "Explore the needs and opportunities Edvantae considers across sectors and audiences.",
+        "overview": {
+          "id": "industries-overview",
+          "label": "All industries and audiences",
+          "href": "/industries",
+          "description": "See the full range of audiences and industries served.",
+          "visualReference": null
+        },
+        "groups": [
+          {
+            "id": "organisations",
+            "heading": "Organisations",
+            "description": null,
+            "links": [
+              {
+                "id": "businesses-and-enterprises",
+                "label": "Businesses and Enterprises",
+                "href": "/industries/businesses-and-enterprises",
+                "description": "Software, systems and technical work shaped around business operations.",
+                "visualReference": null
+              },
+              {
+                "id": "startups-and-entrepreneurs",
+                "label": "Startups and Entrepreneurs",
+                "href": "/industries/startups-and-entrepreneurs",
+                "description": "Product development and technical guidance for defined needs.",
+                "visualReference": null
+              },
+              {
+                "id": "education-and-educational-institutions",
+                "label": "Education and Educational Institutions",
+                "href": "/industries/education-and-educational-institutions",
+                "description": "Technology for academic engagement, communication and institutional operations.",
+                "visualReference": null
+              },
+              {
+                "id": "government-and-public-institutions",
+                "label": "Government and Public Institutions",
+                "href": "/industries/government-and-public-institutions",
+                "description": "Technology considerations for public services and institutional needs.",
+                "visualReference": null
+              }
+            ]
+          },
+          {
+            "id": "communities-and-individuals",
+            "heading": "Communities and individuals",
+            "description": null,
+            "links": [
+              {
+                "id": "associations-and-student-bodies",
+                "label": "Associations and Student Bodies",
+                "href": "/industries/associations-and-student-bodies",
+                "description": "Digital tools and services for member and student communities.",
+                "visualReference": null
+              },
+              {
+                "id": "ngos-and-development-organisations",
+                "label": "NGOs and Development Organisations",
+                "href": "/industries/ngos-and-development-organisations",
+                "description": "Technology solutions considered in the context of organisational programmes.",
+                "visualReference": null
+              },
+              {
+                "id": "individuals-and-professionals",
+                "label": "Individuals and Professionals",
+                "href": "/industries/individuals-and-professionals",
+                "description": "Practical technology support shaped around individual requirements.",
+                "visualReference": null
+              }
+            ]
+          }
+        ],
+        "featured": null
+      }
     },
     {
       "id": "portfolio",
       "label": "Portfolio",
-      "href": "/portfolio"
+      "href": "/portfolio",
+      "menu": {
+        "heading": "Selected work and products",
+        "description": "Explore Edvantae's portfolio and its existing digital product.",
+        "overview": {
+          "id": "portfolio-overview",
+          "label": "View portfolio",
+          "href": "/portfolio",
+          "description": "Explore selected portfolio entries.",
+          "visualReference": null
+        },
+        "groups": [
+          {
+            "id": "edvantae-products",
+            "heading": "An Edvantae product",
+            "description": null,
+            "links": [
+              {
+                "id": "onecampus",
+                "label": "OneCampus",
+                "href": "https://onecampus.edvantae.com",
+                "description": "An existing product from Edvantae Digital Hub Limited.",
+                "visualReference": null
+              }
+            ]
+          }
+        ],
+        "featured": null
+      }
     },
     {
       "id": "insights",
       "label": "Insights",
-      "href": "/insights"
+      "href": "/insights",
+      "menu": null
     },
     {
       "id": "careers",
       "label": "Careers",
-      "href": "/careers"
-    },
-    {
-      "id": "contact",
-      "label": "Contact",
-      "href": "/contact"
+      "href": "/careers",
+      "menu": null
     }
   ],
+  "cta": {
+    "id": "contact",
+    "label": "Discuss a project",
+    "mobileLabel": "Contact",
+    "href": "/contact"
+  },
   "productSlugs": [
     "onecampus"
   ],
