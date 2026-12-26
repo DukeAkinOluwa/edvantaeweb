@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { hasInsightDetailRoute } from "@/components/insights/insights-data";
+import { hasPortfolioDetailRoute } from "@/components/portfolio/portfolio-data";
 import { siteConfig } from "@/config/site";
 import { careers, insights, portfolio, seo, services } from "@/data";
 
@@ -9,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [];
   }
 
-  return [
+  const pages = [
     seo.pages.homepage,
     seo.pages.about,
     seo.pages.leadership,
@@ -19,14 +21,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     seo.pages.insights,
     seo.pages.careers,
     ...services.map((service) => service.seo),
-    ...portfolio.map((project) => project.seo),
-    ...insights.articles.map((article) => article.seo),
+    ...portfolio
+      .filter(hasPortfolioDetailRoute)
+      .map((project) => project.seo),
+    ...insights.articles
+      .filter(hasInsightDetailRoute)
+      .map((article) => article.seo),
     ...careers.vacancies.map((opening) => opening.seo),
-  ].flatMap((page) => {
+  ];
+
+  const seenUrls = new Set<string>();
+
+  return pages.flatMap((page) => {
     if (!page.indexable || !page.canonicalPath) {
       return [];
     }
 
-    return [{ url: new URL(page.canonicalPath, siteUrl).toString() }];
+    const url = new URL(page.canonicalPath, siteUrl).toString();
+
+    if (seenUrls.has(url)) {
+      return [];
+    }
+
+    seenUrls.add(url);
+    return [{ url }];
   });
 }
