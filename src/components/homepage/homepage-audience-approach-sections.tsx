@@ -1,4 +1,8 @@
+
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import {
   approach,
   getMediaAsset,
@@ -21,6 +25,12 @@ export function HomepageIndustries() {
   const entries = resolveHomepageIndustries();
   const image = resolveIndustryImage(entries[0]);
 
+  const [openIndustry, setOpenIndustry] = useState<string | null>(null);
+
+  function toggleIndustry(id: string) {
+    setOpenIndustry((current) => current === id ? null : id);
+  }
+
   return (
     <Section
       aria-labelledby="homepage-industries-title"
@@ -34,13 +44,17 @@ export function HomepageIndustries() {
             <p aria-hidden="true" className={styles.sectionNumber}>
               {formatSectionNumber(section.order)}
             </p>
+
             <SectionHeading
               className={styles.industriesHeading}
               id="homepage-industries-title"
               size="section"
               title={section.heading}
             />
-            <p className={styles.industriesSummary}>{section.summary}</p>
+
+            <p className={styles.industriesSummary}>
+              {section.summary}
+            </p>
 
             {image ? (
               <figure className={styles.industryVisual}>
@@ -57,15 +71,17 @@ export function HomepageIndustries() {
             ) : null}
           </div>
 
-          <ol className={styles.industryList}>
+          <div className={styles.industryList}>
             {entries.map((industry, index) => (
               <IndustryEntry
                 index={index}
                 industry={industry}
+                isOpen={openIndustry === industry.id}
                 key={industry.id}
+                onToggle={() => toggleIndustry(industry.id)}
               />
             ))}
-          </ol>
+          </div>
         </div>
       </PageContainer>
     </Section>
@@ -89,6 +105,7 @@ export function HomepageApproach() {
             <p aria-hidden="true" className={styles.sectionNumber}>
               {formatSectionNumber(section.order)}
             </p>
+
             <SectionHeading
               className={styles.approachHeading}
               id="homepage-approach-title"
@@ -96,20 +113,18 @@ export function HomepageApproach() {
               title={section.heading}
             />
           </div>
-          <p className={styles.approachSummary}>{approach.description}</p>
+
+          <p className={styles.approachSummary}>
+            {approach.description}
+          </p>
         </div>
 
         <ol className={styles.stageList}>
           {stages.map((stage) => (
-            <li className={styles.stage} key={stage.id}>
-              <span aria-hidden="true" className={styles.stageNumber}>
-                {formatSectionNumber(stage.order)}
-              </span>
-              <div className={styles.stageCopy}>
-                <h3 className={styles.stageName}>{stage.name}</h3>
-                <p>{stage.shortDescription}</p>
-              </div>
-            </li>
+            <ApproachStageEntry
+              key={stage.id}
+              stage={stage}
+            />
           ))}
         </ol>
       </PageContainer>
@@ -120,33 +135,93 @@ export function HomepageApproach() {
 function IndustryEntry({
   index,
   industry,
-}: Readonly<{ index: number; industry: Industry }>) {
+  isOpen,
+  onToggle,
+}: Readonly<{
+  index: number;
+  industry: Industry;
+  isOpen: boolean;
+  onToggle: () => void;
+}>) {
+  const contentId = `homepage-industry-content-${industry.slug}`;
+  const headingId = `homepage-industry-${industry.slug}`;
+
   return (
-    <li
-      aria-labelledby={`homepage-industry-${industry.slug}`}
-      className={styles.industry}
+    <article
+      aria-labelledby={headingId}
+      className={`${styles.industry} ${isOpen ? styles.industryOpen : ""}`}
     >
-      <span aria-hidden="true" className={styles.industryNumber}>
-        {formatSectionNumber(index + 1)}
-      </span>
-      <div className={styles.industryCopy}>
-        <h3
-          className={styles.industryTitle}
-          id={`homepage-industry-${industry.slug}`}
-        >
+      <button
+        aria-controls={contentId}
+        aria-expanded={isOpen}
+        className={styles.industryTrigger}
+        onClick={onToggle}
+        type="button"
+      >
+        <span aria-hidden="true" className={styles.industryNumber}>
+          {formatSectionNumber(index + 1)}
+        </span>
+
+        <span className={styles.industryTitle} id={headingId}>
           {industry.title}
+        </span>
+
+        <span
+          aria-hidden="true"
+          className={styles.industryIndicator}
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
+      </button>
+
+      <div
+        aria-hidden={!isOpen}
+        className={styles.industryPanel}
+        id={contentId}
+        inert={!isOpen}
+      >
+        <div className={styles.industryPanelInner}>
+          <div className={styles.industryCopy}>
+            <p className={styles.industryIntroduction}>
+              {industry.introduction}
+            </p>
+
+            {industry.relevantNeeds.length > 0 ? (
+              <ul
+                aria-label={`Relevant needs for ${industry.title}`}
+                className={styles.industryNeeds}
+              >
+                {industry.relevantNeeds.map((need) => (
+                  <li key={need}>{need}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ApproachStageEntry({
+  stage,
+}: Readonly<{
+  stage: ApproachStage;
+}>) {
+  return (
+    <li className={styles.stage}>
+      <span aria-hidden="true" className={styles.stageNumber}>
+        {formatSectionNumber(stage.order)}
+      </span>
+
+      <div className={styles.stageCopy}>
+        <h3 className={styles.stageName}>
+          {stage.name}
         </h3>
-        <p className={styles.industryIntroduction}>{industry.introduction}</p>
-        {industry.relevantNeeds.length > 0 ? (
-          <ul
-            aria-label={`Relevant needs for ${industry.title}`}
-            className={styles.industryNeeds}
-          >
-            {industry.relevantNeeds.map((need) => (
-              <li key={need}>{need}</li>
-            ))}
-          </ul>
-        ) : null}
+
+        <p>{stage.shortDescription}</p>
       </div>
     </li>
   );
@@ -155,6 +230,7 @@ function IndustryEntry({
 function resolveHomepageIndustries(): Industry[] {
   return homepage.sections.industriesAndAudiences.industrySlugs.map((slug) => {
     const industry = industries.find((entry) => entry.slug === slug);
+
     if (!industry) {
       throw new Error(`Unknown homepage industry "${slug}".`);
     }
@@ -163,17 +239,27 @@ function resolveHomepageIndustries(): Industry[] {
   });
 }
 
-function resolveIndustryImage(industry: Industry | undefined): IndustryImage | null {
+function resolveIndustryImage(
+  industry: Industry | undefined,
+): IndustryImage | null {
   const reference = industry?.imageryReferences[0];
+
   if (!reference || !industry) {
     return null;
   }
 
-  const asset = getMediaAsset(reference, `homepage industry ${industry.slug}`);
+  const asset = getMediaAsset(
+    reference,
+    `homepage industry ${industry.slug}`,
+  );
+
   return toIndustryImage(asset, industry);
 }
 
-function toIndustryImage(asset: MediaAsset, industry: Industry): IndustryImage {
+function toIndustryImage(
+  asset: MediaAsset,
+  industry: Industry,
+): IndustryImage {
   if (
     asset.kind !== "image" ||
     asset.width === null ||
@@ -195,6 +281,7 @@ function toIndustryImage(asset: MediaAsset, industry: Industry): IndustryImage {
 function resolveHomepageStages(): ApproachStage[] {
   return homepage.sections.approach.stageSlugs.map((slug) => {
     const stage = approach.stages.find((entry) => entry.slug === slug);
+
     if (!stage) {
       throw new Error(`Unknown homepage approach stage "${slug}".`);
     }

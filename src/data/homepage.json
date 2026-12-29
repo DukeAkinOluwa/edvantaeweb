@@ -87,7 +87,7 @@
     },
     "industriesAndAudiences": {
       "order": 4,
-      "heading": "Technology for different needs and contexts.",
+      "heading": "Who do we serve?",
       "summary": "Technology needs differ across these contexts, and digital products, systems integration, and technical services may each play a role.",
       "industrySlugs": [
         "education-and-educational-institutions",
@@ -111,7 +111,7 @@
     },
     "approach": {
       "order": 5,
-      "heading": "A considered approach to technology work.",
+      "heading": "Our Approach to product delivery.",
       "summary": "Edvantae's intended delivery approach moves through understanding, strategy, development, implementation and improvement.",
       "stageSlugs": [
         "understand",
