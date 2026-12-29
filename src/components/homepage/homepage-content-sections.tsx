@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { company, getMediaAsset, homepage, services } from "@/data";
+import { getMediaAsset, homepage, services } from "@/data";
 import type { MediaAsset, Service } from "@/types/content";
 import { PageContainer, Section, SectionHeading, TextLink } from "@/components/ui";
 import styles from "./homepage-content-sections.module.css";
@@ -16,39 +16,6 @@ type HomepageCapability = Readonly<{
   href: string;
   image: CapabilityImage | null;
 }>;
-
-export function HomepageIntroduction() {
-  const introduction = homepage.sections.companyIntroduction;
-
-  return (
-    <Section
-      aria-labelledby="homepage-introduction-title"
-      className={styles.introduction}
-      spacing="standard"
-      surface="white"
-    >
-      <PageContainer className={styles.introductionContainer} width="wide">
-        <div className={styles.introductionGrid}>
-          <div className={styles.introductionHeading}>
-            <p aria-hidden="true" className={styles.sectionNumber}>
-              {formatSectionNumber(introduction.order)}
-            </p>
-            <SectionHeading
-              className={styles.introductionTitle}
-              id="homepage-introduction-title"
-              size="section"
-              title={introduction.heading}
-            />
-          </div>
-          <div className={styles.introductionCopy}>
-            <p className={styles.introductionSummary}>{introduction.summary}</p>
-            <p className={styles.introductionVision}>{company.vision}</p>
-          </div>
-        </div>
-      </PageContainer>
-    </Section>
-  );
-}
 
 export function HomepageCapabilities() {
   const section = homepage.sections.capabilities;

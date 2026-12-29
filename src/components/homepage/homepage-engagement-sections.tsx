@@ -1,29 +1,35 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
 import {
-  Accordion,
   PageContainer,
   Section,
   SectionHeading,
 } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms";
-import type { AccordionItemData } from "@/components/ui";
 import { faqs, forms, homepage } from "@/data";
 import styles from "./homepage-engagement-sections.module.css";
 
-type FaqGroup = Readonly<{
+type FaqItem = Readonly<{
   id: string;
   title: string;
-  items: AccordionItemData[];
+  content: string;
 }>;
+
+const MAX_HOMEPAGE_FAQS = 6;
 
 export function HomepageFaqs() {
   const section = homepage.sections.faqs;
-  const groups = resolveHomepageFaqGroups();
+  const allItems = resolveHomepageFaqItems();
+  const visibleItems = allItems.slice(0, MAX_HOMEPAGE_FAQS);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <Section
       aria-labelledby="homepage-faq-title"
       className={styles.faqs}
-      spacing="standard"
+      spacing="compact"
       surface="white"
     >
       <PageContainer width="wide">
@@ -40,17 +46,43 @@ export function HomepageFaqs() {
             />
           </header>
 
-          <div className={styles.faqGroups}>
-            {groups.map((group) => (
-              <section
-                aria-labelledby={`homepage-faq-category-${group.id}`}
-                className={styles.faqGroup}
-                key={group.id}
-              >
-                <h3 id={`homepage-faq-category-${group.id}`}>{group.title}</h3>
-                <Accordion className={styles.faqAccordion} items={group.items} />
-              </section>
-            ))}
+          <div className={styles.faqContent}>
+            <div className={styles.faqAccordion}>
+              {visibleItems.map((item) => {
+                const isOpen = openId === item.id;
+
+                return (
+                  <details
+                    className={styles.faqItem}
+                    key={item.id}
+                    open={isOpen}
+                  >
+                    <summary
+                      className={styles.faqTrigger}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        setOpenId(isOpen ? null : item.id);
+                      }}
+                    >
+                      <span className={styles.faqQuestion}>{item.title}</span>
+                      <span aria-hidden="true" className={styles.faqChevron}>
+                        <svg viewBox="0 0 24 24">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <div className={styles.faqAnswer}>{item.content}</div>
+                  </details>
+                );
+              })}
+            </div>
+
+            <Link className={styles.faqViewAll} href="/faqs">
+              <span>View all FAQs</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </Link>
           </div>
         </div>
       </PageContainer>
@@ -65,7 +97,7 @@ export function HomepageNewsletter() {
     <Section
       aria-labelledby="homepage-newsletter-title"
       className={styles.newsletter}
-      spacing="standard"
+      spacing="compact"
       surface="tinted"
     >
       <PageContainer width="wide">
@@ -96,32 +128,21 @@ export function HomepageNewsletter() {
   );
 }
 
-function resolveHomepageFaqGroups(): FaqGroup[] {
+function resolveHomepageFaqItems(): FaqItem[] {
   return homepage.sections.faqs.categoryIds.flatMap((categoryId) => {
     const category = faqs.categories.find((entry) => entry.id === categoryId);
     if (!category) {
       throw new Error(`Unknown homepage FAQ category "${categoryId}".`);
     }
 
-    const entries = faqs.entries
+    return faqs.entries
       .filter((entry) => entry.categoryId === category.id)
-      .sort((left, right) => left.displayOrder - right.displayOrder);
-
-    if (entries.length === 0) {
-      return [];
-    }
-
-    return [
-      {
-        id: category.id,
-        title: category.title,
-        items: entries.map((entry) => ({
-          id: entry.id,
-          title: entry.question,
-          content: entry.answer,
-        })),
-      },
-    ];
+      .sort((left, right) => left.displayOrder - right.displayOrder)
+      .map((entry) => ({
+        id: entry.id,
+        title: entry.question,
+        content: entry.answer,
+      }));
   });
 }
 

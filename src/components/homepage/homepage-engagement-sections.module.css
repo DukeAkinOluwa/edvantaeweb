@@ -1,5 +1,5 @@
 .sectionNumber {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   color: var(--brand-primary);
   font-size: var(--type-label);
   font-weight: var(--weight-semibold);
@@ -7,11 +7,17 @@
   line-height: var(--leading-supporting);
 }
 
+/* Reduced section & in-section gaps to match */
+.faqs,
+.newsletter {
+  --section-gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
 .faqLayout {
   display: grid;
   grid-template-columns: minmax(15rem, 0.65fr) minmax(0, 1.35fr);
   align-items: start;
-  gap: var(--space-content-gap);
+  gap: var(--section-gap);
 }
 
 .faqIntroduction {
@@ -26,44 +32,171 @@
 .faqHeading h2,
 .newsletterHeading h2 {
   max-width: 16ch;
-  font-size: clamp(2.125rem, 3.5vw, 3.5rem);
+  font-size: clamp(1.75rem, 2.75vw, 2.5rem);
   line-height: var(--leading-heading);
 }
 
-.faqGroups {
-  border-top: 1px solid var(--border-strong);
+.faqContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
 }
 
-.faqGroup {
-  display: grid;
-  grid-template-columns: minmax(9rem, 0.55fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 1.5rem;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--border-strong);
-}
-
-.faqGroup h3 {
-  padding-top: 1rem;
-  font-size: var(--type-supporting);
-  line-height: var(--leading-subheading);
-}
+/* Single unified list of FAQ cards */
 
 .faqAccordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   min-width: 0;
-  border-top: 0;
-  border-bottom: 0;
 }
 
-.faqAccordion summary {
-  font-size: var(--type-body);
+.faqItem {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow:
+    0 2px 5px rgb(20 45 90 / 3%),
+    0 6px 16px rgb(20 45 90 / 4%),
+    0 12px 26px rgb(20 45 90 / 2%);
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.faqItem:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--brand-primary) 22%,
+    var(--border-default)
+  );
+  box-shadow:
+    0 3px 8px rgb(20 45 90 / 5%),
+    0 10px 22px rgb(20 45 90 / 5%);
+}
+
+.faqItem[open] {
+  border-color: color-mix(
+    in srgb,
+    var(--brand-primary) 30%,
+    var(--border-default)
+  );
+}
+
+.faqTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+  line-height: var(--leading-subheading);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faqTrigger::-webkit-details-marker {
+  display: none;
+}
+
+.faqTrigger:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -4px;
+  border-radius: var(--radius-lg);
+}
+
+.faqQuestion {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Single right-aligned chevron in primary blue */
+
+.faqChevron {
+  display: grid;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  color: var(--brand-primary);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease;
+}
+
+.faqChevron svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
+  background: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+}
+
+.faqAnswer {
+  padding: 0 1rem 0.875rem;
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+  line-height: var(--leading-supporting);
+}
+
+/* Dedicated FAQs page link */
+
+.faqViewAll {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  color: var(--brand-primary);
+  font-family: var(--typeface-heading);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: gap 200ms ease, opacity 200ms ease;
+}
+
+.faqViewAll svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.faqViewAll:hover {
+  gap: 0.75rem;
+  opacity: 0.85;
+}
+
+.faqViewAll:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .newsletter {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin: clamp(1rem, 3vw, 2.5rem) var(--space-page-gutter);
+  margin: var(--section-gap) var(--space-page-gutter);
   width: calc(100% - 2 * var(--space-page-gutter));
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: clamp(1.25rem, 2.5vw, 2rem);
@@ -102,7 +235,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
   align-items: start;
-  gap: var(--space-content-gap);
+  gap: var(--section-gap);
 }
 
 .newsletterHeading {
@@ -111,15 +244,15 @@
 
 .newsletterSummary {
   max-width: 34rem;
-  margin-top: 1.25rem;
+  margin-top: 0.875rem;
   color: var(--text-secondary);
   font-size: var(--type-body-large);
 }
 
 .newsletterForm {
   display: grid;
-  gap: 1rem;
-  padding-top: 2.25rem;
+  gap: 0.875rem;
+  padding-top: 1.5rem;
 }
 
 .newsletterForm h3 {
@@ -127,7 +260,7 @@
 }
 
 .formDescription {
-  margin-top: -0.5rem;
+  margin-top: -0.375rem;
   color: var(--text-secondary);
   font-size: var(--type-supporting);
 }
@@ -142,7 +275,7 @@
   .faqLayout,
   .newsletterLayout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: var(--section-gap);
   }
 
   .faqIntroduction {
@@ -154,14 +287,14 @@
     max-width: 100%;
   }
 
-  .faqGroup {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    padding-block: 1rem;
+  .faqTrigger {
+    min-height: 3.25rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.95rem;
   }
 
-  .faqGroup h3 {
-    padding-top: 0;
+  .faqAnswer {
+    padding: 0 0.875rem 0.75rem;
   }
 
   .newsletterForm {
@@ -173,6 +306,18 @@
 @media (max-width: 30rem) {
   .faqHeading h2,
   .newsletterHeading h2 {
-    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-size: clamp(1.625rem, 7.5vw, 2.25rem);
+  }
+
+  .faqTrigger {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqItem,
+  .faqChevron,
+  .faqViewAll {
+    transition: none;
   }
 }

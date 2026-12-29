@@ -4,7 +4,6 @@ import { getMediaAsset, seo } from "@/data";
 import { HomepageHero } from "@/components/homepage/homepage-hero";
 import {
   HomepageCapabilities,
-  HomepageIntroduction,
 } from "@/components/homepage/homepage-content-sections";
 import {
   HomepageApproach,
@@ -14,7 +13,6 @@ import {
   HomepageFaqs,
   HomepageNewsletter,
 } from "@/components/homepage/homepage-engagement-sections";
-import { HomepageFeaturedPortfolio } from "@/components/homepage/homepage-featured-portfolio";
 import {
   HomepageProjectContactCta,
   HomepageWhyEdvantae,
@@ -75,15 +73,13 @@ export default function Home() {
   return (
     <div className="homepageCanvas">
       <HomepageHero />
-      <HomepageIntroduction />
       <HomepageCapabilities />
       <HomepageAudiences />
       <HomepageApproach />
-      <HomepageFeaturedPortfolio />
       <HomepageWhyEdvantae />
       <HomepageProjectContactCta />
       <HomepageFaqs />
-      <HomepageNewsletter />
+      {/* <HomepageNewsletter /> */}
     </div>
   );
 }
