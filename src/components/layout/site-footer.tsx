@@ -8,11 +8,9 @@ import {
   contact,
   forms,
   getMediaAsset,
-  industries,
   legal,
   media,
   navigation,
-  seo,
   services,
   socials,
 } from "@/data";
@@ -133,16 +131,13 @@ export async function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Industries and audiences" className={styles.column}>
-            <h3 className={styles.columnHeading}>Industries &amp; audiences</h3>
+          <nav aria-label="Our audience" className={styles.column}>
+            <h3 className={styles.columnHeading}>Our audience</h3>
             <ul className={styles.linkList}>
-              {industries.map((industry) => (
-                <li key={industry.id}>
-                  <Link
-                    className={styles.footerLink}
-                    href={getIndustrySectionHref(industry.slug)}
-                  >
-                    {industry.title}
+              {company.audiences.map((audience) => (
+                <li key={audience.id}>
+                  <Link className={styles.footerLink} href="/about#audiences">
+                    {audience.name}
                   </Link>
                 </li>
               ))}
@@ -242,14 +237,6 @@ function getFooterNavigationItem(id: string) {
   throw new Error(`Unknown footer navigation item "${id}".`);
 }
 
-function getIndustrySectionHref(slug: string): string {
-  const href = seo.pages.industries.canonicalPath;
-  if (!href) {
-    throw new Error("The industries page requires a canonical route.");
-  }
-
-  return `${href}#${slug}`;
-}
 
 function getFooterProduct(slug: string) {
   const product = company.products.find((companyProduct) => companyProduct.slug === slug);

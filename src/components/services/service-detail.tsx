@@ -7,7 +7,6 @@ import {
   contact,
   faqs,
   getMediaAsset,
-  industries,
   navigation,
   servicePageLabels,
   services,
@@ -421,16 +420,8 @@ function resolveApproachStages(service: Service): ApproachStage[] {
   });
 }
 
-function resolveRelevantAudiences(service: Service): CompanyAudience[] {
-  const relevantSlugs = new Set(
-    industries
-      .filter((industry) => industry.relevantServiceSlugs.includes(service.slug))
-      .flatMap((industry) => industry.audienceSlugs),
-  );
-
-  return company.audiences.filter((audience) =>
-    relevantSlugs.has(audience.slug),
-  );
+function resolveRelevantAudiences(_service: Service): CompanyAudience[] {
+  return company.audiences;
 }
 
 function resolveRelatedServices(service: Service): RelatedService[] {

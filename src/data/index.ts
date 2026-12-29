@@ -14,9 +14,6 @@ import type {
   FormValidationRule,
   FormsContent,
   HomepageContent,
-  IndustriesCatalogContent,
-  IndustriesPageContent,
-  Industry,
   LeadershipCatalogContent,
   LeadershipPageContent,
   InsightContent,
@@ -53,7 +50,6 @@ import downloadsJson from "./downloads.json";
 import faqsJson from "./faqs.json";
 import formsJson from "./forms.json";
 import homepageJson from "./homepage.json";
-import industriesJson from "./industries.json";
 import insightsJson from "./insights.json";
 import leadershipJson from "./leadership.json";
 import legalJson from "./legal.json";
@@ -108,7 +104,6 @@ interface RawServicesCatalog extends Omit<ServicesCatalogContent, "services"> {
   services: RawService[];
 }
 
-const rawIndustriesCatalog: IndustriesCatalogContent = industriesJson;
 const rawLeadershipCatalog: LeadershipCatalogContent = leadershipJson;
 const rawPortfolioCatalog: PortfolioCatalogContent = portfolioJson;
 const rawServicesCatalog: RawServicesCatalog = servicesJson;
@@ -145,8 +140,6 @@ export const homepage: HomepageContent = {
     },
   },
 };
-export const industriesPage: IndustriesPageContent = rawIndustriesCatalog.page;
-export const industries: readonly Industry[] = rawIndustriesCatalog.industries;
 export const insights: InsightContent = insightsJson;
 export const leadershipPage: LeadershipPageContent = rawLeadershipCatalog.page;
 export const leadership: readonly Leader[] = rawLeadershipCatalog.leaders;
@@ -191,13 +184,8 @@ assertKnownSlugs("company audience", company.about.audienceSlugs, company.audien
 assertKnownSlugs("company approach", company.about.approachSlugs, approach.stages);
 assertKnownSlugs("homepage service", homepage.sections.capabilities.serviceSlugs, services);
 assertKnownSlugs(
-  "homepage industry",
-  homepage.sections.industriesAndAudiences.industrySlugs,
-  industries,
-);
-assertKnownSlugs(
   "homepage audience",
-  homepage.sections.industriesAndAudiences.audienceSlugs,
+  homepage.sections.audiences.audienceSlugs,
   company.audiences,
 );
 assertKnownSlugs("homepage approach", homepage.sections.approach.stageSlugs, approach.stages);
@@ -255,7 +243,6 @@ assertUniqueIdentifiers("company differentiator", company.differentiators);
 assertUniqueIdentifiers("approach stage", approach.stages);
 assertUniqueIdentifiers("service", services);
 assertUniqueIdentifiers("service offering", services.flatMap((service) => service.offerings));
-assertUniqueIdentifiers("industry", industries);
 assertUniqueIdentifiers("core value", values);
 assertUniqueIdentifiers("portfolio project", portfolio);
 assertUniqueValues("portfolio slug", portfolio.map((project) => project.slug));
@@ -296,10 +283,6 @@ assertMediaReferences("homepage hero", [
 assertMediaReferences(
   "service image",
   services.map((service) => service.imageReference),
-);
-assertMediaReferences(
-  "industry imagery",
-  industries.flatMap((industry) => industry.imageryReferences),
 );
 assertMediaReferences(
   "leadership portrait",
@@ -350,20 +333,6 @@ for (const form of Object.values(forms)) {
 }
 
 assertCareerFormConfiguration();
-
-for (const industry of industries) {
-  assertKnownSlugs(`industry ${industry.slug} audience`, industry.audienceSlugs, company.audiences);
-  assertKnownSlugs(
-    `industry ${industry.slug} service`,
-    industry.relevantServiceSlugs,
-    services,
-  );
-  assertKnownIds(
-    `industry ${industry.slug} related content`,
-    industry.relatedContentIds,
-    portfolio,
-  );
-}
 
 for (const project of portfolio) {
   assertKnownIds(
@@ -474,10 +443,6 @@ for (const service of services) {
   assertSeoMetadata(`service ${service.slug}`, service.seo);
 }
 
-for (const industry of industries) {
-  assertSeoMetadata(`industry ${industry.slug}`, industry.seo);
-}
-
 for (const project of portfolio) {
   assertSeoMetadata(`portfolio project ${project.slug}`, project.seo);
 }
@@ -494,8 +459,6 @@ export const content = {
   faqs,
   forms,
   homepage,
-  industries,
-  industriesPage,
   insights,
   leadership,
   leadershipPage,

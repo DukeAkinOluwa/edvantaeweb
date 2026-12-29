@@ -188,6 +188,7 @@ export function AboutPage() {
       <Section
         aria-labelledby="about-audiences-title"
         className={styles.audiences}
+        id="audiences"
         surface="tinted"
       >
         <PageContainer width="wide">
@@ -206,7 +207,7 @@ export function AboutPage() {
             </div>
             <ul className={styles.audienceList}>
               {audiences.map((audience) => (
-                <li key={audience.id}>{audience.name}</li>
+                <li key={audience.id}>\n                  <strong>{audience.name}</strong>\n                  <p>{audience.description}</p>\n                </li>
               ))}
             </ul>
           </div>

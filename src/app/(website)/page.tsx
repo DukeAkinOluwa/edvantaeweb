@@ -8,7 +8,7 @@ import {
 } from "@/components/homepage/homepage-content-sections";
 import {
   HomepageApproach,
-  HomepageIndustries,
+  HomepageAudiences,
 } from "@/components/homepage/homepage-audience-approach-sections";
 import {
   HomepageFaqs,
@@ -77,7 +77,7 @@ export default function Home() {
       <HomepageHero />
       <HomepageIntroduction />
       <HomepageCapabilities />
-      <HomepageIndustries />
+      <HomepageAudiences />
       <HomepageApproach />
       <HomepageFeaturedPortfolio />
       <HomepageWhyEdvantae />

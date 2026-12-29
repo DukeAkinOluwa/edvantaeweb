@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     seo.pages.about,
     seo.pages.leadership,
     seo.pages.contact,
-    seo.pages.industries,
     seo.pages.portfolio,
     seo.pages.insights,
     seo.pages.careers,

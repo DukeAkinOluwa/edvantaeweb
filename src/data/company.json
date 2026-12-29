@@ -9,14 +9,10 @@
     "overview": "Edvantae Digital Hub Limited brings together software development, technology consultancy, institutional solutions and systems integration for organisations and individuals.",
     "backgroundStory": null,
     "audienceSlugs": [
-      "businesses",
-      "startups",
-      "educational-institutions",
-      "government-agencies",
-      "public-institutions",
-      "associations",
-      "ngos",
-      "individuals"
+      "businesses-and-startups",
+      "public-and-nonprofit-organizations",
+      "individuals-and-professionals",
+      "associations-and-communities"
     ],
     "approachSlugs": [
       "understand",
@@ -67,44 +63,28 @@
   ],
   "audiences": [
     {
-      "id": "businesses",
-      "slug": "businesses",
-      "name": "Businesses and enterprises"
+      "id": "businesses-and-startups",
+      "slug": "businesses-and-startups",
+      "name": "Businesses & Startups",
+      "description": "Including entrepreneurs, founders, early-stage ventures and established businesses."
     },
     {
-      "id": "startups",
-      "slug": "startups",
-      "name": "Startups and entrepreneurs"
+      "id": "public-and-nonprofit-organizations",
+      "slug": "public-and-nonprofit-organizations",
+      "name": "Public & Nonprofit Organizations",
+      "description": "Including government bodies, public institutions, charities and nonprofit organisations."
     },
     {
-      "id": "educational-institutions",
-      "slug": "educational-institutions",
-      "name": "Educational institutions"
+      "id": "individuals-and-professionals",
+      "slug": "individuals-and-professionals",
+      "name": "Individuals & Professionals",
+      "description": "Including people seeking practical technology solutions and independent professionals."
     },
     {
-      "id": "government-agencies",
-      "slug": "government-agencies",
-      "name": "Government agencies"
-    },
-    {
-      "id": "public-institutions",
-      "slug": "public-institutions",
-      "name": "Public institutions"
-    },
-    {
-      "id": "associations",
-      "slug": "associations",
-      "name": "Associations and student bodies"
-    },
-    {
-      "id": "ngos",
-      "slug": "ngos",
-      "name": "NGOs and development organisations"
-    },
-    {
-      "id": "individuals",
-      "slug": "individuals",
-      "name": "Individuals and professionals"
+      "id": "associations-and-communities",
+      "slug": "associations-and-communities",
+      "name": "Associations & Communities",
+      "description": "Including membership organisations, networks, clubs and community groups."
     }
   ],
   "differentiators": [

@@ -85,30 +85,6 @@
         "it-consultancy-technical-services"
       ]
     },
-    "industriesAndAudiences": {
-      "order": 4,
-      "heading": "Who do we serve?",
-      "summary": "Technology needs differ across these contexts, and digital products, systems integration, and technical services may each play a role.",
-      "industrySlugs": [
-        "education-and-educational-institutions",
-        "businesses-and-enterprises",
-        "startups-and-entrepreneurs",
-        "government-and-public-institutions",
-        "associations-and-student-bodies",
-        "ngos-and-development-organisations",
-        "individuals-and-professionals"
-      ],
-      "audienceSlugs": [
-        "businesses",
-        "startups",
-        "educational-institutions",
-        "government-agencies",
-        "public-institutions",
-        "associations",
-        "ngos",
-        "individuals"
-      ]
-    },
     "approach": {
       "order": 5,
       "heading": "Our Approach to product delivery.",
@@ -190,6 +166,17 @@
       "navigationReference": "navigation.footer",
       "contactReference": "contact",
       "socialsReference": "socials"
+    },
+    "audiences": {
+      "order": 4,
+      "heading": "Who We Serve",
+      "summary": "We work with businesses and startups, public and nonprofit organisations, individuals and professionals, and associations and communities.",
+      "audienceSlugs": [
+        "businesses-and-startups",
+        "public-and-nonprofit-organizations",
+        "individuals-and-professionals",
+        "associations-and-communities"
+      ]
     }
   }
 }

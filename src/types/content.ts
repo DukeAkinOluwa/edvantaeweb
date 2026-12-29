@@ -58,6 +58,7 @@ export interface CompanyAudience {
   id: string;
   slug: string;
   name: string;
+  description: string;
 }
 
 export interface CompanyProduct {
@@ -236,11 +237,10 @@ export interface HomepageContent {
       summary: string;
       serviceSlugs: string[];
     };
-    industriesAndAudiences: {
+    audiences: {
       order: number;
       heading: string;
       summary: string;
-      industrySlugs: string[];
       audienceSlugs: string[];
     };
     approach: {
@@ -350,48 +350,6 @@ export interface ServicesCatalogContent {
   overview: ServicesOverviewContent;
   pageLabels: ServicePageLabels;
   services: Service[];
-}
-
-export interface Industry {
-  id: string;
-  slug: string;
-  title: string;
-  introduction: string;
-  audienceSlugs: string[];
-  relevantNeeds: string[];
-  typicalChallenges: string[];
-  technologyOpportunities: string[];
-  relevantServiceSlugs: string[];
-  relatedContentIds: string[];
-  contentReferences: string[];
-  imageryReferences: MediaAssetReference[];
-  seo: SeoPageMetadata;
-}
-
-export interface IndustriesPageContent {
-  eyebrow: string;
-  heading: string;
-  introduction: string;
-  scopeNote: string;
-  labels: {
-    breadcrumbHome: string;
-    breadcrumbCurrent: string;
-    pageNavigation: string;
-    audiences: string;
-    needs: string;
-    challenges: string;
-    opportunities: string;
-    services: string;
-    contactAction: string;
-    contactHeading: string;
-    contactDescription: string;
-    emailLabel: string;
-  };
-}
-
-export interface IndustriesCatalogContent {
-  page: IndustriesPageContent;
-  industries: Industry[];
 }
 
 export interface Leader {
@@ -773,7 +731,6 @@ export interface SeoContent {
     homepage: SeoPageMetadata;
     about: SeoPageMetadata;
     services: SeoPageMetadata;
-    industries: SeoPageMetadata;
     leadership: SeoPageMetadata;
     portfolio: SeoPageMetadata;
     insights: SeoPageMetadata;
