@@ -487,23 +487,25 @@
 ========================================= */
 
 @media (max-width: 48rem) {
+  .audiences {
+    border-bottom: 0;
+  }
+
   .audiencesLayout,
   .approachHeader {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.25rem;
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
-  .audiencesIntroduction {
-    max-width: 42rem;
+  .audiencesSummary,
+  .approachSummary {
+    display: none;
   }
 
   .audienceVisual {
     width: min(100%, 35rem);
-  }
-
-  .approachSummary {
-    max-width: 42rem;
-    padding-bottom: 0;
   }
 
   .audienceList {
@@ -559,7 +561,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-top: 1rem;
+    padding-top: 0.75rem;
   }
 
   .stage,
