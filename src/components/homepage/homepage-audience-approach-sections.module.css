@@ -468,6 +468,41 @@
 
 
 /* =========================================
+   DESKTOP APPROACH CARD PROGRESSION
+========================================= */
+
+@media (min-width: 64.0625rem) {
+  .stageList {
+    align-items: center;
+  }
+
+  /*
+- --stage-progress is calculated from each card's position and the
+- actual number of stages in the TSX: 0 for the first card and 1
+- for the last. This keeps the progression evenly distributed for
+- any list length, without fixed nth-child selectors.
+   */
+  .stage {
+    align-self: center;
+    transform-origin: center center;
+    gap: calc(0.875rem + var(--stage-progress, 0) * 0.3rem);
+    padding-block: calc(1.25rem + var(--stage-progress, 0) * 1.35rem);
+  }
+
+  .stageName {
+    font-size: calc(1rem + var(--stage-progress, 0) * 0.2rem);
+  }
+
+  .stageCopy p {
+    font-size: calc(var(--type-caption) + var(--stage-progress, 0) * 0.05rem);
+  }
+
+  .stage:hover {
+    transform: scale(1.018);
+  }
+}
+
+/* =========================================
    TABLET
 ========================================= */
 
@@ -566,45 +601,95 @@
     font-size: var(--type-caption);
   }
 
-  /* Vertical approach timeline */
+  /* Alternating mobile approach cards with paired half-connectors */
 
   .stageList {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 0.875rem;
     padding-top: 0.75rem;
   }
 
   .stage,
   .stage:hover {
-    z-index: auto;
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1.875rem minmax(0, 1fr);
     align-items: start;
     gap: 0.75rem;
-    padding: 1rem 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow:
+      0 2px 5px rgb(20 45 90 / 3%),
+      0 6px 16px rgb(20 45 90 / 4%),
+      0 12px 26px rgb(20 45 90 / 2%);
     transform: none;
   }
 
+  /* The upper half joins the previous card on the header side.
+     The lower half exits on the opposite side to meet the next card. */
   .stage::before,
   .stage::after {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    width: 2px;
+    height: 0.875rem;
+    background: var(--brand-secondary);
+    content: "";
+    pointer-events: none;
+  }
+
+  .stage::before {
+    top: -0.875rem;
+    bottom: auto;
+    left: 1.875rem;
+  }
+
+  .stage::after {
+    top: auto;
+    right: 1.875rem;
+    bottom: -0.875rem;
+  }
+
+  /* First card has no incoming connector. */
+  .stage:first-child::before {
     display: none;
   }
 
-  .stageList::before {
-    position: absolute;
-    z-index: 0;
-    top: 2.75rem;
-    bottom: 2.75rem;
-    left: 0.875rem;
-    width: 1px;
-    background: var(--border-strong);
-    content: "";
-    pointer-events: none;
+  /* Last card has no outgoing connector. */
+  .stage:last-child::after {
+    display: none;
+  }
+
+  .stage:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) 1.875rem;
+  }
+
+  .stage:nth-child(even) .stageNumber {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .stage:nth-child(even) .stageCopy {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .stage:nth-child(even)::before {
+    right: 1.875rem;
+    left: auto;
+  }
+
+  .stage:nth-child(even)::after {
+    right: auto;
+    left: 1.875rem;
   }
 
   .stageNumber {
@@ -617,6 +702,7 @@
 
   .stageCopy {
     max-width: 42rem;
+    min-width: 0;
     padding-top: 0.125rem;
   }
 
@@ -687,13 +773,32 @@
     gap: 0.375rem;
   }
 
-  .stage {
-    grid-template-columns: 1.875rem minmax(0, 1fr);
+  .stage,
+  .stage:nth-child(even) {
     gap: 0.625rem;
+    padding: 0.875rem;
   }
 
-  .stageList::before {
-    left: 0.875rem;
+  .stage::before {
+    top: -0.875rem;
+    bottom: auto;
+    left: 1.75rem;
+  }
+
+  .stage::after {
+    top: auto;
+    right: 1.75rem;
+    bottom: -0.875rem;
+  }
+
+  .stage:nth-child(even)::before {
+    right: 1.75rem;
+    left: auto;
+  }
+
+  .stage:nth-child(even)::after {
+    right: auto;
+    left: 1.75rem;
   }
 
   .stageName {

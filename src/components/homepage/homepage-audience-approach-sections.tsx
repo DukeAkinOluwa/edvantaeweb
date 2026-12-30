@@ -1,6 +1,7 @@
 "use client";
 
 import { approach, company, homepage } from "@/data";
+import type { CSSProperties } from "react";
 import type { ApproachStage } from "@/types/content";
 import { PageContainer, Section, SectionHeading } from "@/components/ui";
 import styles from "./homepage-audience-approach-sections.module.css";
@@ -85,17 +86,25 @@ export function HomepageApproach() {
         </div>
 
         <ol className={styles.stageList}>
-          {stages.map((stage) => (
-            <li className={styles.stage} key={stage.id}>
-              <span aria-hidden="true" className={styles.stageNumber}>
-                {formatSectionNumber(stage.order)}
-              </span>
-              <div className={styles.stageCopy}>
-                <h3 className={styles.stageName}>{stage.name}</h3>
-                <p>{stage.shortDescription}</p>
-              </div>
-            </li>
-          ))}
+          {stages.map((stage, index) => {
+            const progress = stages.length > 1 ? index / (stages.length - 1) : 0;
+
+            return (
+              <li
+                className={styles.stage}
+                key={stage.id}
+                style={{ "--stage-progress": progress } as CSSProperties}
+              >
+                <span aria-hidden="true" className={styles.stageNumber}>
+                  {formatSectionNumber(stage.order)}
+                </span>
+                <div className={styles.stageCopy}>
+                  <h3 className={styles.stageName}>{stage.name}</h3>
+                  <p>{stage.shortDescription}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </PageContainer>
     </Section>
