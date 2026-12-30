@@ -7,19 +7,33 @@
   line-height: var(--leading-supporting);
 }
 
+/* =========================================
+   WHY EDVANTAE SECTION
+========================================= */
+
 .why {
   background:
     var(--lighting-white),
     var(--surface-tertiary);
 }
 
-.whyHeader {
+.whyLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.28fr) minmax(15rem, 0.72fr);
+  align-items: start;
   gap: var(--space-content-gap);
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
-  border-bottom: 1px solid var(--border-strong);
+}
+
+.whyIntroduction,
+.corporateIntroduction {
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+/* Keep the Why Edvantae introduction visible while its cards scroll. */
+.whyIntroduction {
+  position: sticky;
+  top: 8rem;
 }
 
 .whyHeading,
@@ -30,87 +44,272 @@
 
 .whyHeading h2,
 .corporateHeading h2 {
-  max-width: 17ch;
+  max-width: 18ch;
   font-size: clamp(2.125rem, 3.5vw, 3.5rem);
   line-height: var(--leading-heading);
 }
 
 .partnershipStatement {
   max-width: 38rem;
-  padding-bottom: 0.375rem;
+  margin-top: 1.25rem;
   color: var(--text-secondary);
   font-family: var(--typeface-heading);
-  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
   font-weight: var(--weight-medium);
   line-height: var(--leading-subheading);
 }
 
+/* Differentiator cards */
+
 .differentiatorList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(2rem, 5vw, 5rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .differentiator {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
   gap: 1rem;
-  padding-block: 1.75rem;
-  border-bottom: 1px solid var(--border-strong);
+  padding: 1.25rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow:
+    0 2px 5px rgb(20 45 90 / 3%),
+    0 6px 16px rgb(20 45 90 / 4%),
+    0 12px 26px rgb(20 45 90 / 2%);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 250ms ease;
 }
 
-.differentiatorNumber {
-  padding-top: 0.15rem;
+.differentiator::before,
+.differentiator::after {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 0.4375rem;
+  background-image:
+    linear-gradient(var(--brand-secondary), var(--brand-secondary)),
+    linear-gradient(var(--brand-secondary), var(--brand-secondary));
+  background-repeat: no-repeat;
+  background-size: 2px 100%;
+  background-position:
+    left 8% top 0,
+    right 8% top 0;
+  content: "";
+  pointer-events: none;
+  transition: background-image 250ms ease;
+}
+
+.differentiator::before {
+  top: -0.4375rem;
+}
+
+.differentiator::after {
+  bottom: -0.4375rem;
+}
+
+.differentiator:first-child::before,
+.differentiator:last-child::after {
+  display: none;
+}
+
+.differentiator:hover {
+  z-index: 2;
+  transform: scale(1.015);
+  border-color: color-mix(
+    in srgb,
+    var(--brand-primary) 22%,
+    var(--border-default)
+  );
+  box-shadow:
+    0 4px 10px rgb(20 45 90 / 6%),
+    0 14px 28px rgb(20 45 90 / 8%),
+    0 24px 44px rgb(20 45 90 / 5%);
+}
+
+.differentiator:hover::before,
+.differentiator:hover::after {
+  background-image:
+    linear-gradient(var(--brand-primary), var(--brand-primary)),
+    linear-gradient(var(--brand-primary), var(--brand-primary));
+}
+
+.differentiatorNumber,
+.corporateFactNumber {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--brand-secondary);
+  border-radius: var(--radius-full);
+  background: var(--surface-tertiary);
   color: var(--brand-primary);
-  font-size: var(--type-supporting);
+  font-size: 0.75rem;
   font-weight: var(--weight-semibold);
+  line-height: 1;
 }
 
-.differentiator h3 {
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+.differentiatorNumber,
+.corporateFactNumber {
+  margin-top: 0.125rem;
 }
 
-.differentiator p {
-  max-width: 34rem;
+.differentiatorCopy {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.differentiatorCopy h3 {
+  color: var(--text-primary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+}
+
+.differentiatorCopy p {
   margin-top: 0.5rem;
   color: var(--text-secondary);
-  font-size: var(--type-supporting);
+  font-size: var(--type-caption);
+  line-height: var(--leading-supporting);
+}
+
+/* =========================================
+   CORPORATE INFORMATION SECTION
+========================================= */
+
+.corporate {
+  background: var(--surface-primary);
 }
 
 .corporateLayout {
   display: grid;
-  grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1.28fr) minmax(15rem, 0.72fr);
   align-items: start;
   gap: var(--space-content-gap);
 }
 
 .corporateFacts {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
   margin: 0;
-  border-top: 1px solid var(--border-strong);
+  padding: 0;
+  border: 0;
 }
 
 .corporateFact {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow:
+    0 2px 5px rgb(20 45 90 / 3%),
+    0 6px 16px rgb(20 45 90 / 4%),
+    0 12px 26px rgb(20 45 90 / 2%);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 250ms ease;
+}
+
+.corporateFact::before,
+.corporateFact::after {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 0.4375rem;
+  background-image:
+    linear-gradient(var(--brand-secondary), var(--brand-secondary)),
+    linear-gradient(var(--brand-secondary), var(--brand-secondary));
+  background-repeat: no-repeat;
+  background-size: 2px 100%;
+  background-position:
+    left 8% top 0,
+    right 8% top 0;
+  content: "";
+  pointer-events: none;
+  transition: background-image 250ms ease;
+}
+
+.corporateFact::before {
+  top: -0.4375rem;
+}
+
+.corporateFact::after {
+  bottom: -0.4375rem;
+}
+
+.corporateFact:first-child::before,
+.corporateFact:last-child::after {
+  display: none;
+}
+
+.corporateFact:hover {
+  z-index: 2;
+  transform: scale(1.015);
+  border-color: color-mix(
+    in srgb,
+    var(--brand-primary) 22%,
+    var(--border-default)
+  );
+  box-shadow:
+    0 4px 10px rgb(20 45 90 / 6%),
+    0 14px 28px rgb(20 45 90 / 8%),
+    0 24px 44px rgb(20 45 90 / 5%);
+}
+
+.corporateFact:hover::before,
+.corporateFact:hover::after {
+  background-image:
+    linear-gradient(var(--brand-primary), var(--brand-primary)),
+    linear-gradient(var(--brand-primary), var(--brand-primary));
+}
+
+.corporateFactCopy {
   display: grid;
-  grid-template-columns: minmax(9rem, 0.55fr) minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--border-strong);
+  min-width: 0;
+  flex: 1;
+  gap: 0.375rem;
 }
 
 .corporateFact dt {
-  color: var(--text-secondary);
-  font-size: var(--type-supporting);
-  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  font-family: var(--typeface-heading);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
 }
 
 .corporateFact dd {
   min-width: 0;
   margin: 0;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   font-size: var(--type-supporting);
+  line-height: var(--leading-supporting);
+  overflow-wrap: anywhere;
 }
 
 .corporateFact dd a,
@@ -119,16 +318,15 @@
   font-weight: var(--weight-medium);
   text-decoration-color: transparent;
   text-underline-offset: 0.2em;
+  transition:
+    color 200ms ease,
+    text-decoration-color 200ms ease;
 }
 
 .corporateFact dd a:hover,
 .profileDownload:hover {
   color: var(--interactive-primary-hover);
   text-decoration-color: currentColor;
-}
-
-.corporateFact address {
-  font-style: normal;
 }
 
 .emailList {
@@ -148,6 +346,11 @@
   color: var(--text-secondary);
   font-size: var(--type-caption);
 }
+
+/* =========================================
+   PROJECT CONTACT CTA
+   Original styling preserved
+========================================= */
 
 .projectCta {
   position: relative;
@@ -275,25 +478,36 @@
 }
 
 @media (max-width: 48rem) {
-  .whyHeader,
+  .whyLayout,
   .corporateLayout {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
 
-  .differentiatorList {
-    grid-template-columns: minmax(0, 1fr);
+  .whyIntroduction {
+    position: static;
+    order: 1;
   }
 
-  .differentiator:last-child {
-    border-bottom: 0;
+  .whyHeading h2,
+  .corporateHeading h2 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .whyLayout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .differentiatorList {
+    order: 2;
   }
 }
 
 @media (max-width: 36rem) {
   .corporateFact {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
+    gap: 0.75rem;
+    padding: 1rem;
   }
 
   .projectCtaActions {
@@ -334,4 +548,20 @@
   background: linear-gradient(125deg, #5f8fe8 0%, #3e6fd2 48%, #2a52be 100%);
   color: #fff;
   box-shadow: 0 8px 24px rgb(12 37 96 / 22%), 0 0 18px rgb(174 203 255 / 18%);
+}
+
+/* =========================================
+   REDUCED MOTION FOR NEW CARDS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .differentiator,
+  .differentiator::before,
+  .differentiator::after,
+  .corporateFact,
+  .corporateFact::before,
+  .corporateFact::after,
+  .corporateFact dd a {
+    transition: none;
+  }
 }

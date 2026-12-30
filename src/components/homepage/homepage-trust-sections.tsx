@@ -61,8 +61,25 @@ export function HomepageWhyEdvantae() {
       surface="tinted"
     >
       <PageContainer width="wide">
-        <div className={styles.whyHeader}>
-          <div>
+        <div className={styles.whyLayout}>
+          <ol className={styles.differentiatorList}>
+            {differentiators.map((differentiator, index) => (
+              <li className={styles.differentiator} key={differentiator.id}>
+                <span
+                  aria-hidden="true"
+                  className={styles.differentiatorNumber}
+                >
+                  {formatSectionNumber(index + 1)}
+                </span>
+                <div className={styles.differentiatorCopy}>
+                  <h3>{differentiator.title}</h3>
+                  <p>{differentiator.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className={styles.whyIntroduction}>
             <p aria-hidden="true" className={styles.sectionNumber}>
               {formatSectionNumber(section.order)}
             </p>
@@ -72,25 +89,11 @@ export function HomepageWhyEdvantae() {
               size="section"
               title={section.heading}
             />
+            <p className={styles.partnershipStatement}>
+              {section.partnershipStatement}
+            </p>
           </div>
-          <p className={styles.partnershipStatement}>
-            {section.partnershipStatement}
-          </p>
         </div>
-
-        <ol className={styles.differentiatorList}>
-          {differentiators.map((differentiator, index) => (
-            <li className={styles.differentiator} key={differentiator.id}>
-              <span aria-hidden="true" className={styles.differentiatorNumber}>
-                {formatSectionNumber(index + 1)}
-              </span>
-              <div>
-                <h3>{differentiator.title}</h3>
-                <p>{differentiator.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </PageContainer>
     </Section>
   );
@@ -110,6 +113,45 @@ export function HomepageCorporateInformation() {
     >
       <PageContainer width="wide">
         <div className={styles.corporateLayout}>
+          <dl className={styles.corporateFacts}>
+            {facts.map((fact, index) => (
+              <div className={styles.corporateFact} key={fact.id}>
+                <span
+                  aria-hidden="true"
+                  className={styles.corporateFactNumber}
+                >
+                  {formatSectionNumber(index + 1)}
+                </span>
+                <div className={styles.corporateFactCopy}>
+                  <dt>{fact.label}</dt>
+                  <dd>{renderCorporateFact(fact)}</dd>
+                </div>
+              </div>
+            ))}
+            {availableDocuments.map((document, index) => (
+              <div className={styles.corporateFact} key={document.id}>
+                <span
+                  aria-hidden="true"
+                  className={styles.corporateFactNumber}
+                >
+                  {formatSectionNumber(facts.length + index + 1)}
+                </span>
+                <div className={styles.corporateFactCopy}>
+                  <dt>{document.title}</dt>
+                  <dd>
+                    <a
+                      className={styles.profileDownload}
+                      download={document.filename}
+                      href={document.asset.src}
+                    >
+                      Download company profile
+                    </a>
+                  </dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+
           <div className={styles.corporateIntroduction}>
             <p aria-hidden="true" className={styles.sectionNumber}>
               {formatSectionNumber(section.order)}
@@ -121,29 +163,6 @@ export function HomepageCorporateInformation() {
               title={section.heading}
             />
           </div>
-
-          <dl className={styles.corporateFacts}>
-            {facts.map((fact) => (
-              <div className={styles.corporateFact} key={fact.id}>
-                <dt>{fact.label}</dt>
-                <dd>{renderCorporateFact(fact)}</dd>
-              </div>
-            ))}
-            {availableDocuments.map((document) => (
-              <div className={styles.corporateFact} key={document.id}>
-                <dt>{document.title}</dt>
-                <dd>
-                  <a
-                    className={styles.profileDownload}
-                    download={document.filename}
-                    href={document.asset.src}
-                  >
-                    Download company profile
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </PageContainer>
     </Section>

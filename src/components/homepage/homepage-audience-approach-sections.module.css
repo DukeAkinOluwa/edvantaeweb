@@ -22,6 +22,17 @@
   line-height: var(--leading-supporting);
 }
 
+/* Keep the Who We Serve introduction visible while its list scrolls. */
+.audiencesIntroduction {
+  position: sticky;
+  top: 8rem;
+  align-self: start;
+}
+
+.audiencesIntroductionInner {
+  min-width: 0;
+}
+
 .audiencesHeading,
 .approachHeading {
   max-width: 100%;
@@ -60,7 +71,7 @@
   object-fit: cover;
 }
 
-/* Audience list and vertical chain connectors (exact .stage pattern, both sides) */
+/* Audience list and vertical chain connectors */
 
 .audienceList {
   position: relative;
@@ -93,8 +104,6 @@
     box-shadow 280ms ease,
     border-color 250ms ease;
 }
-
-/* Vertical audience chain connectors (mirrors .stage::before / .stage::after) */
 
 .audience::before,
 .audience::after {
@@ -380,8 +389,6 @@
     border-color 250ms ease;
 }
 
-/* Horizontal approach chain connectors */
-
 .stage::before,
 .stage::after {
   position: absolute;
@@ -497,6 +504,10 @@
     gap: 1.25rem;
     padding-bottom: 0;
     border-bottom: 0;
+  }
+
+  .audiencesIntroduction {
+    position: static;
   }
 
   .audiencesSummary,

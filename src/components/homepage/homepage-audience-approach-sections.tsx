@@ -23,16 +23,18 @@ export function HomepageAudiences() {
       <PageContainer width="wide">
         <div className={styles.audiencesLayout}>
           <div className={styles.audiencesIntroduction}>
-            <p aria-hidden="true" className={styles.sectionNumber}>
-              {formatSectionNumber(section.order)}
-            </p>
-            <SectionHeading
-              className={styles.audiencesHeading}
-              id="homepage-audiences-title"
-              size="section"
-              title={section.heading}
-            />
-            <p className={styles.audiencesSummary}>{section.summary}</p>
+            <div className={styles.audiencesIntroductionInner}>
+              <p aria-hidden="true" className={styles.sectionNumber}>
+                {formatSectionNumber(section.order)}
+              </p>
+              <SectionHeading
+                className={styles.audiencesHeading}
+                id="homepage-audiences-title"
+                size="section"
+                title={section.heading}
+              />
+              <p className={styles.audiencesSummary}>{section.summary}</p>
+            </div>
           </div>
           <ol className={styles.audienceList}>
             {audiences.map((audience, index) => (
