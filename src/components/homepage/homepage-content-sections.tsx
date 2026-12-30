@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { getMediaAsset, homepage, services } from "@/data";
 import type { MediaAsset, Service } from "@/types/content";
@@ -44,63 +47,179 @@ export function HomepageCapabilities() {
           <p className={styles.capabilitiesSummary}>{section.summary}</p>
         </div>
 
-        <div className={styles.capabilityList}>
-          {capabilities.map((capability, index) => (
-            <CapabilityRow
-              capability={capability}
-              index={index}
-              key={capability.service.id}
-            />
-          ))}
-        </div>
+        <CapabilityCards capabilities={capabilities} />
       </PageContainer>
     </Section>
   );
 }
 
-function CapabilityRow({
+function CapabilityCards({
+  capabilities,
+}: Readonly<{ capabilities: HomepageCapability[] }>) {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const mobileQuery = window.matchMedia("(max-width: 48rem)");
+    if (!mobileQuery.matches) return;
+
+    const cards = Array.from(
+      track.querySelectorAll<HTMLElement>("[data-mobile-card]"),
+    );
+    if (cards.length === 0) return;
+
+    const cycleCount = 3;
+    const segmentWidth = track.scrollWidth / cycleCount;
+    let isAdjustingScroll = false;
+    let rafId = 0;
+
+    if (segmentWidth > 0 && track.scrollLeft === 0) {
+      isAdjustingScroll = true;
+      track.scrollLeft = segmentWidth;
+      requestAnimationFrame(() => {
+        isAdjustingScroll = false;
+      });
+    }
+
+    const updateScales = () => {
+      rafId = 0;
+      const trackRect = track.getBoundingClientRect();
+      const trackCenter = trackRect.left + trackRect.width / 2;
+      const maxDistance = Math.max(trackRect.width * 0.65, 1);
+
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const distance = Math.min(Math.abs(trackCenter - cardCenter), maxDistance);
+        const proximity = 1 - distance / maxDistance;
+        const scale = 0.92 + proximity * 0.08;
+        card.style.setProperty("--card-scale", scale.toFixed(3));
+      }
+    };
+
+    const handleScroll = () => {
+      if (!isAdjustingScroll && segmentWidth > 0) {
+        if (track.scrollLeft < segmentWidth * 0.35) {
+          isAdjustingScroll = true;
+          track.scrollLeft += segmentWidth;
+          requestAnimationFrame(() => {
+            isAdjustingScroll = false;
+          });
+        } else if (track.scrollLeft > segmentWidth * 1.65) {
+          isAdjustingScroll = true;
+          track.scrollLeft -= segmentWidth;
+          requestAnimationFrame(() => {
+            isAdjustingScroll = false;
+          });
+        }
+      }
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScales);
+      }
+    };
+
+    updateScales();
+    track.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateScales, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      track.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateScales);
+    };
+  }, [capabilities.length]);
+
+  const loopedCapabilities = [
+    ...capabilities,
+    ...capabilities,
+    ...capabilities,
+  ];
+
+  const desktopCount = Math.min(Math.max(capabilities.length, 1), 3);
+
+  return (
+    <>
+      {/* Desktop: flexible row (1, 2, or 3 cards) */}
+      <div
+        className={styles.capabilityGrid}
+        data-count={desktopCount}
+      >
+        {capabilities.map((capability) => (
+          <CapabilityCard
+            capability={capability}
+            key={capability.service.id}
+          />
+        ))}
+      </div>
+
+      {/* Mobile: infinitely looped side-scroll rail with peeking neighbors & center scaling */}
+      <div
+        aria-label="Capabilities carousel"
+        className={styles.capabilityRail}
+        ref={trackRef}
+        role="region"
+      >
+        {loopedCapabilities.map((capability, index) => {
+          const isClone =
+            index < capabilities.length || index >= capabilities.length * 2;
+
+          return (
+            <CapabilityCard
+              ariaHiddenClone={isClone}
+              capability={capability}
+              isMobileCard
+              key={`${capability.service.id}-${index}`}
+            />
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function CapabilityCard({
   capability,
-  index,
-}: Readonly<{ capability: HomepageCapability; index: number }>) {
+  isMobileCard = false,
+  ariaHiddenClone = false,
+}: Readonly<{
+  capability: HomepageCapability;
+  isMobileCard?: boolean;
+  ariaHiddenClone?: boolean;
+}>) {
   const { service } = capability;
+  const headingId = isMobileCard
+    ? undefined
+    : `homepage-capability-${service.slug}`;
 
   return (
     <article
-      aria-labelledby={`homepage-capability-${service.slug}`}
-      className={styles.capability}
+      aria-hidden={ariaHiddenClone || undefined}
+      aria-labelledby={headingId}
+      className={styles.capabilityCard}
+      data-mobile-card={isMobileCard ? "" : undefined}
     >
-      <div className={styles.capabilityCopy}>
-        <div className={styles.capabilityHeading}>
-          <span aria-hidden="true" className={styles.capabilityNumber}>
-            {formatSectionNumber(index + 1)}
-          </span>
-          <h3
-            className={styles.capabilityTitle}
-            id={`homepage-capability-${service.slug}`}
-          >
-            {service.title}
-          </h3>
-        </div>
-        <p className={styles.capabilitySummary}>{service.summary}</p>
+      {capability.image ? (
+        <figure className={styles.capabilityVisual}>
+          <Image
+            alt={ariaHiddenClone ? "" : (capability.image.alt ?? service.title)}
+            className={styles.capabilityImage}
+            height={capability.image.height}
+            loading="lazy"
+            sizes="(max-width: 48rem) 76vw, (max-width: 80rem) 32vw, 26rem"
+            src={capability.image.src}
+            width={capability.image.width}
+          />
+        </figure>
+      ) : null}
+
+      <div className={styles.capabilityBody}>
+        <h3 className={styles.capabilityTitle} id={headingId}>
+          {service.title}
+        </h3>
         <p className={styles.capabilityDescription}>{service.description}</p>
-
-        {service.customerNeeds[0] ? (
-          <div className={styles.relevance}>
-            <p className={styles.detailLabel}>Relevant when</p>
-            <p>{service.customerNeeds[0]}</p>
-          </div>
-        ) : null}
-
-        {service.practicalApplications.length > 0 ? (
-          <div className={styles.offerings}>
-            <p className={styles.detailLabel}>Selected applications</p>
-            <ul className={styles.applicationList}>
-              {service.practicalApplications.map((application) => (
-                <li key={application}>{application}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
 
         <TextLink
           className={styles.serviceLink}
@@ -114,20 +233,6 @@ function CapabilityRow({
           Explore this capability
         </TextLink>
       </div>
-
-      {capability.image ? (
-        <figure className={styles.capabilityVisual}>
-          <Image
-            alt={capability.image.alt ?? service.title}
-            className={styles.capabilityImage}
-            height={capability.image.height}
-            loading="lazy"
-            sizes="(max-width: 48rem) 100vw, (max-width: 80rem) 48vw, 40rem"
-            src={capability.image.src}
-            width={capability.image.width}
-          />
-        </figure>
-      ) : null}
     </article>
   );
 }
